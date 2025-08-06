@@ -1,0 +1,77 @@
+import { Section } from "@/components/ui/section";
+import { Card, CardContent } from "@/components/ui/card";
+import { Linkedin } from "lucide-react";
+
+export const TeamSection = () => {
+  const team = [
+    {
+      name: "Gabriella Lima",
+      role: "Sucesso do Cliente e Operações",
+      description: "Experiência com relacionamento B2B, SaaS e estruturação de times de sucesso do cliente. Atua como ponte entre cliente e solução, com foco em resultados, clareza de processos e engajamento.",
+      linkedin: "#"
+    },
+    {
+      name: "Fernando Lima", 
+      role: "Desenvolvimento e Inovação",
+      description: "Responsável por estratégias de BI, integração de dados e aplicações de IA. Atua na modelagem técnica e criação de soluções inteligentes para performance, marketing e negócios.",
+      linkedin: "#"
+    },
+    {
+      name: "Leandro Ferreira",
+      role: "Infraestrutura e Arquitetura de Dados", 
+      description: "Especialista em engenharia de dados e automações. Pesquisa e define ferramentas conforme o contexto do cliente, equilibrando custo, funcionalidade e escalabilidade com foco em soluções sustentáveis.",
+      linkedin: "#"
+    }
+  ];
+
+  return (
+    <Section className="bg-background" id="time">
+      <div className="container mx-auto px-4">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+              Sobre o <span className="text-accent">Time</span>
+            </h2>
+            <p className="text-lg text-muted-foreground">
+              Time multidisciplinar com experiência em dados, tecnologia e relacionamento
+            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {team.map((member, index) => (
+              <Card key={index} className="group hover:shadow-card transition-all duration-300 border-border/50">
+                <CardContent className="p-6 text-center">
+                  <div className="w-24 h-24 mx-auto mb-4 bg-gradient-to-br from-accent/20 to-primary/20 rounded-full flex items-center justify-center">
+                    <span className="text-2xl font-bold text-accent">
+                      {member.name.split(' ').map(n => n[0]).join('')}
+                    </span>
+                  </div>
+                  
+                  <h3 className="font-bold text-foreground mb-1 text-lg">
+                    {member.name}
+                  </h3>
+                  
+                  <p className="text-accent font-medium mb-4 text-sm">
+                    {member.role}
+                  </p>
+                  
+                  <p className="text-muted-foreground text-sm leading-relaxed mb-6">
+                    {member.description}
+                  </p>
+                  
+                  <a 
+                    href={member.linkedin}
+                    className="inline-flex items-center text-accent hover:text-accent/80 transition-colors duration-300"
+                  >
+                    <Linkedin className="w-5 h-5 mr-2" />
+                    LinkedIn
+                  </a>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </div>
+    </Section>
+  );
+};

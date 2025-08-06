@@ -1,0 +1,63 @@
+import { Section } from "@/components/ui/section";
+import { Card, CardContent } from "@/components/ui/card";
+import { AlertCircle, Clock, HelpCircle, Settings } from "lucide-react";
+
+export const ProblemsSection = () => {
+  const problems = [
+    {
+      icon: AlertCircle,
+      title: "Muitos dados, pouco uso real",
+      description: "Você coleta informações mas não consegue transformá-las em insights práticos"
+    },
+    {
+      icon: Clock,
+      title: "Relatórios manuais e demorados",
+      description: "Horas perdidas criando relatórios que poderiam ser automatizados"
+    },
+    {
+      icon: HelpCircle,
+      title: "Falta de clareza para tomar decisões",
+      description: "Decisões importantes tomadas com base na intuição ao invés de dados"
+    },
+    {
+      icon: Settings,
+      title: "Ferramentas que não se adaptam ao seu negócio",
+      description: "Soluções genéricas que não atendem às suas necessidades específicas"
+    }
+  ];
+
+  return (
+    <Section className="bg-muted/30">
+      <div className="container mx-auto px-4">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+              Você enfrenta algum desses <span className="text-accent">desafios</span>?
+            </h2>
+          </div>
+          
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {problems.map((problem, index) => {
+              const IconComponent = problem.icon;
+              return (
+                <Card key={index} className="group hover:shadow-card transition-all duration-300 border-border/50">
+                  <CardContent className="p-6 text-center">
+                    <div className="w-16 h-16 mx-auto mb-4 bg-accent/10 rounded-full flex items-center justify-center group-hover:bg-accent/20 transition-colors duration-300">
+                      <IconComponent className="w-8 h-8 text-accent" />
+                    </div>
+                    <h3 className="font-semibold text-foreground mb-3 text-lg">
+                      {problem.title}
+                    </h3>
+                    <p className="text-muted-foreground text-sm leading-relaxed">
+                      {problem.description}
+                    </p>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </Section>
+  );
+};
