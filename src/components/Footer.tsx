@@ -1,4 +1,4 @@
-import { Linkedin, Mail, Phone } from "lucide-react";
+import { Linkedin, Mail, Phone, Instagram } from "lucide-react";
 
 export const Footer = () => {
   const quickLinks = [
@@ -27,6 +27,9 @@ export const Footer = () => {
               <a href="#" className="text-white/60 hover:text-accent transition-colors duration-300">
                 <Linkedin className="w-5 h-5" />
               </a>
+              <a href="#" className="text-white/60 hover:text-accent transition-colors duration-300">
+                <Instagram className="w-5 h-5" />
+              </a>
             </div>
           </div>
           
@@ -53,11 +56,11 @@ export const Footer = () => {
             <div className="space-y-3">
               <div className="flex items-center space-x-3">
                 <Mail className="w-4 h-4 text-accent" />
-                <span className="text-white/80">contato@ruup.com.br</span>
+                <span className="text-white/80">gabriella.lima@ruup.com.br</span>
               </div>
               <div className="flex items-center space-x-3">
                 <Phone className="w-4 h-4 text-accent" />
-                <span className="text-white/80">+55 (11) 99999-9999</span>
+                <span className="text-white/80">+55 61 99202-9996</span>
               </div>
             </div>
           </div>
@@ -68,7 +71,7 @@ export const Footer = () => {
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
             <div className="text-white/60 text-sm">
               <p>RUUP Inteligência de Dados e Transformação Digital</p>
-              <p>CNPJ: 00.000.000/0001-00</p>
+              <p>CNPJ: 58.139.944/0001-24</p>
             </div>
             <div className="text-white/60 text-sm text-center md:text-right">
               <p>Consultoria em dados • Business Intelligence • Automação de processos</p>

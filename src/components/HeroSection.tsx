@@ -3,7 +3,7 @@ import { Section } from "@/components/ui/section";
 
 export const HeroSection = () => {
   return (
-    <Section className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary to-primary-light relative overflow-hidden">
+    <Section className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary to-primary-light relative overflow-hidden pt-16">
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-10">
         <img 
