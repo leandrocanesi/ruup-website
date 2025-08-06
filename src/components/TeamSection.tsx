@@ -8,19 +8,19 @@ export const TeamSection = () => {
       name: "Gabriella Lima",
       role: "Sucesso do Cliente e Operações",
       description: "Experiência com relacionamento B2B, SaaS e estruturação de times de sucesso do cliente. Atua como ponte entre cliente e solução, com foco em resultados, clareza de processos e engajamento.",
-      linkedin: "#"
+      linkedin: "https://www.linkedin.com/in/gabriellancl/"
     },
     {
       name: "Fernando Lima", 
       role: "Desenvolvimento e Inovação",
       description: "Responsável por estratégias de BI, integração de dados e aplicações de IA. Atua na modelagem técnica e criação de soluções inteligentes para performance, marketing e negócios.",
-      linkedin: "#"
+      linkedin: "https://www.linkedin.com/in/fernandonlima"
     },
     {
       name: "Leandro Ferreira",
       role: "Infraestrutura e Arquitetura de Dados", 
       description: "Especialista em engenharia de dados e automações. Pesquisa e define ferramentas conforme o contexto do cliente, equilibrando custo, funcionalidade e escalabilidade com foco em soluções sustentáveis.",
-      linkedin: "#"
+      linkedin: "https://www.linkedin.com/in/lcanesi"
     }
   ];
 
@@ -59,10 +59,12 @@ export const TeamSection = () => {
                     {member.description}
                   </p>
                   
-                  <a 
-                    href={member.linkedin}
-                    className="inline-flex items-center text-accent hover:text-accent/80 transition-colors duration-300"
-                  >
+                   <a 
+                     href={member.linkedin}
+                     target="_blank"
+                     rel="noopener noreferrer"
+                     className="inline-flex items-center text-accent hover:text-accent/80 transition-colors duration-300"
+                   >
                     <Linkedin className="w-5 h-5 mr-2" />
                     LinkedIn
                   </a>

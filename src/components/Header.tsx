@@ -29,7 +29,20 @@ export const Header = () => {
           </div>
           
           {/* Navigation Menu */}
-          <NavigationMenu>
+          <nav className="hidden md:flex space-x-8">
+            {navigationItems.map((item, index) => (
+              <a
+                key={index}
+                href={item.href}
+                className="text-primary hover:text-accent transition-colors duration-300 font-medium"
+              >
+                {item.name}
+              </a>
+            ))}
+          </nav>
+          
+          {/* Mobile Menu */}
+          <NavigationMenu className="md:hidden">
             <NavigationMenuList>
               <NavigationMenuItem>
                 <NavigationMenuTrigger className="text-primary hover:text-accent">

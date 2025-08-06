@@ -24,10 +24,20 @@ export const Footer = () => {
               Transformamos dados em decisões estratégicas.
             </p>
             <div className="flex space-x-4">
-              <a href="#" className="text-white/60 hover:text-accent transition-colors duration-300">
+              <a 
+                href="https://www.linkedin.com/company/ruup-inteligencia/" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="text-white/60 hover:text-accent transition-colors duration-300"
+              >
                 <Linkedin className="w-5 h-5" />
               </a>
-              <a href="#" className="text-white/60 hover:text-accent transition-colors duration-300">
+              <a 
+                href="https://www.instagram.com/ruup.inteligencia/" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="text-white/60 hover:text-accent transition-colors duration-300"
+              >
                 <Instagram className="w-5 h-5" />
               </a>
             </div>
