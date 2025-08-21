@@ -16,7 +16,7 @@ export const Header = () => {
   ];
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-200">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-primary backdrop-blur-sm border-b border-primary">
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
@@ -34,7 +34,7 @@ export const Header = () => {
               <a
                 key={index}
                 href={item.href}
-                className="text-primary hover:text-accent transition-colors duration-300 font-medium"
+                className="text-white hover:text-accent transition-colors duration-300 font-medium"
               >
                 {item.name}
               </a>
@@ -45,16 +45,16 @@ export const Header = () => {
           <NavigationMenu className="md:hidden">
             <NavigationMenuList>
               <NavigationMenuItem>
-                <NavigationMenuTrigger className="text-primary hover:text-accent">
+                <NavigationMenuTrigger className="text-white hover:text-accent">
                   Menu
                 </NavigationMenuTrigger>
                 <NavigationMenuContent>
-                  <div className="w-48 p-2">
+                  <div className="w-48 p-2 bg-primary">
                     {navigationItems.map((item, index) => (
                       <NavigationMenuLink key={index} asChild>
                         <a
                           href={item.href}
-                          className="block px-4 py-2 text-sm text-primary hover:text-accent hover:bg-gray-50 rounded-md transition-colors"
+                          className="block px-4 py-2 text-sm text-white hover:text-accent hover:bg-white/10 rounded-md transition-colors"
                         >
                           {item.name}
                         </a>
