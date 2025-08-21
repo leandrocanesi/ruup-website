@@ -9,7 +9,7 @@ export const TeamSection = () => {
       role: "Sucesso do Cliente e Operações",
       description: "Experiência com relacionamento B2B, SaaS e estruturação de times de sucesso do cliente. Atua como ponte entre cliente e solução, com foco em resultados, clareza de processos e engajamento.",
       linkedin: "https://www.linkedin.com/in/gabriellancl/",
-      image: "/lovable-uploads/63f3f126-0213-4e08-8a5a-8eed6dd17b28.png"
+      image: "/lovable-uploads/d7d83be9-123b-46a5-bd48-b94cf76c7109.png"
     },
     {
       name: "Leandro Ferreira",
@@ -49,7 +49,7 @@ export const TeamSection = () => {
                       <img 
                         src={member.image} 
                         alt={`${member.name} - ${member.role}`}
-                        className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-300"
+                        className="w-full h-full object-cover transition-all duration-300"
                       />
                     ) : (
                       <div className="w-full h-full bg-gradient-to-br from-primary to-accent flex items-center justify-center">
