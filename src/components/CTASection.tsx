@@ -80,7 +80,7 @@ export const CTASection = () => {
                       rows={4}
                       className="bg-white/20 border-white/30 text-white placeholder:text-white/70"
                     />
-                    <div className="text-center text-white/70 text-sm">ou</div>
+                    <div className="text-center text-white/70 text-sm">ou, se preferir:</div>
                     <div>
                       <Label htmlFor="audio" className="text-white/90 text-sm mb-1 block">
                         Envie um áudio explicando seu projeto
