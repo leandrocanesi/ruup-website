@@ -12,18 +12,18 @@ export const TeamSection = () => {
       image: "/lovable-uploads/ed0c2279-44db-4015-bc29-6a6ea105836c.png"
     },
     {
-      name: "Fernando Lima", 
-      role: "Desenvolvimento e Inovação",
-      description: "Responsável por estratégias de BI, integração de dados e aplicações de IA. Atua na modelagem técnica e criação de soluções inteligentes para performance, marketing e negócios.",
-      linkedin: "https://www.linkedin.com/in/fernandonlima",
-      image: "/lovable-uploads/bca0c78a-b810-41fe-a222-9ca8a25cb737.png"
-    },
-    {
       name: "Leandro Ferreira",
       role: "Infraestrutura e Arquitetura de Dados", 
       description: "Especialista em engenharia de dados e automações. Pesquisa e define ferramentas conforme o contexto do cliente, equilibrando custo, funcionalidade e escalabilidade com foco em soluções sustentáveis.",
       linkedin: "https://www.linkedin.com/in/lcanesi",
       image: "/lovable-uploads/e1391fc9-84a1-4663-828c-1197975c4110.png"
+    },
+    {
+      name: "Fernando Lima", 
+      role: "Desenvolvimento e Inovação",
+      description: "Responsável por estratégias de BI, integração de dados e aplicações de IA. Atua na modelagem técnica e criação de soluções inteligentes para performance, marketing e negócios.",
+      linkedin: "https://www.linkedin.com/in/fernandonlima",
+      image: "/lovable-uploads/bca0c78a-b810-41fe-a222-9ca8a25cb737.png"
     }
   ];
 
