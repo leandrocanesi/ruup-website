@@ -1,16 +1,10 @@
 import { Button } from "@/components/ui/button";
 import { Section } from "@/components/ui/section";
-
 export const HeroSection = () => {
-  return (
-    <Section className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary to-primary-light relative overflow-hidden pt-16">
+  return <Section className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary to-primary-light relative overflow-hidden pt-16">
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-10">
-        <img 
-          src="/lovable-uploads/d88b36df-fd4d-4ec2-9384-aee3acf83bcc.png" 
-          alt="" 
-          className="w-full h-full object-cover"
-        />
+        <img src="/lovable-uploads/d88b36df-fd4d-4ec2-9384-aee3acf83bcc.png" alt="" className="w-full h-full object-cover" />
       </div>
       
       <div className="container mx-auto px-4 relative z-10">
@@ -28,21 +22,13 @@ export const HeroSection = () => {
           </p>
           
           {/* CTA Button */}
-          <Button 
-            size="lg"
-            className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold px-8 py-4 text-lg transition-all duration-300 transform hover:scale-105 shadow-xl hover:shadow-glow"
-          >
+          <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold px-8 py-4 text-lg transition-all duration-300 transform hover:scale-105 shadow-xl hover:shadow-glow">
             Fale com a gente
           </Button>
         </div>
       </div>
       <div className="absolute bottom-20 left-10 opacity-20">
-        <img 
-          src="/lovable-uploads/f11d0a51-4fe0-4051-b712-f01feea3c073.png" 
-          alt="" 
-          className="w-12 h-4"
-        />
+        
       </div>
-    </Section>
-  );
+    </Section>;
 };
