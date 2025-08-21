@@ -9,21 +9,21 @@ export const TeamSection = () => {
       role: "Sucesso do Cliente e Operações",
       description: "Experiência com relacionamento B2B, SaaS e estruturação de times de sucesso do cliente. Atua como ponte entre cliente e solução, com foco em resultados, clareza de processos e engajamento.",
       linkedin: "https://www.linkedin.com/in/gabriellancl/",
-      image: "/lovable-uploads/990a4b1c-4e61-4c0d-9d16-1f81b7636c1d.png"
+      initials: "GL"
     },
     {
       name: "Leandro Ferreira",
       role: "Infraestrutura e Arquitetura de Dados", 
       description: "Especialista em engenharia de dados e automações. Pesquisa e define ferramentas conforme o contexto do cliente, equilibrando custo, funcionalidade e escalabilidade com foco em soluções sustentáveis.",
       linkedin: "https://www.linkedin.com/in/lcanesi",
-      image: "/lovable-uploads/e1391fc9-84a1-4663-828c-1197975c4110.png"
+      initials: "LF"
     },
     {
       name: "Fernando Lima", 
       role: "Desenvolvimento e Inovação",
       description: "Responsável por estratégias de BI, integração de dados e aplicações de IA. Atua na modelagem técnica e criação de soluções inteligentes para performance, marketing e negócios.",
       linkedin: "https://www.linkedin.com/in/fernandonlima",
-      image: "/lovable-uploads/bca0c78a-b810-41fe-a222-9ca8a25cb737.png"
+      initials: "FL"
     }
   ];
 
@@ -44,12 +44,10 @@ export const TeamSection = () => {
             {team.map((member, index) => (
               <Card key={index} className="group hover:shadow-card transition-all duration-300 border-border/50">
                 <CardContent className="p-6 text-center">
-                  <div className="w-24 h-24 mx-auto mb-4 rounded-full overflow-hidden">
-                    <img 
-                      src={member.image} 
-                      alt={`${member.name} - ${member.role}`}
-                      className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-300"
-                    />
+                  <div className="w-24 h-24 mx-auto mb-4 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+                    <span className="text-primary-foreground font-bold text-xl">
+                      {member.initials}
+                    </span>
                   </div>
                   
                   <h3 className="font-bold text-foreground mb-1 text-lg">
