@@ -22,9 +22,9 @@ export const Header = () => {
           {/* Logo */}
           <div className="flex-shrink-0">
             <img 
-              src="/lovable-uploads/f6d26ee6-af74-4210-a5d6-93bdcc23fd8c.png" 
+              src="/lovable-uploads/9ddc32a0-3daa-49de-afa9-c26608cba8da.png" 
               alt="RUUP Logo" 
-              className="h-8 md:h-12 lg:h-16"
+              className="h-12 md:h-16 lg:h-20"
             />
           </div>
           
