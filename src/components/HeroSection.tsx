@@ -22,7 +22,15 @@ export const HeroSection = () => {
           </p>
           
           {/* CTA Button */}
-          <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold px-8 py-4 text-lg transition-all duration-300 transform hover:scale-105 shadow-xl hover:shadow-glow">
+          <Button 
+            size="lg" 
+            className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold px-8 py-4 text-lg transition-all duration-300 transform hover:scale-105 shadow-xl hover:shadow-glow"
+            onClick={() => {
+              document.getElementById('contato')?.scrollIntoView({ 
+                behavior: 'smooth' 
+              });
+            }}
+          >
             Fale com a gente
           </Button>
         </div>
