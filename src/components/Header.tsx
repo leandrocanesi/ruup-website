@@ -24,7 +24,7 @@ export const Header = () => {
             <img 
               src="/lovable-uploads/9ddc32a0-3daa-49de-afa9-c26608cba8da.png" 
               alt="RUUP Logo" 
-              className="h-8"
+              className="h-12"
             />
           </div>
           
