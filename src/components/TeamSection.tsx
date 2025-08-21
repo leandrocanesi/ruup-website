@@ -9,7 +9,7 @@ export const TeamSection = () => {
       role: "Sucesso do Cliente e Operações",
       description: "Experiência com relacionamento B2B, SaaS e estruturação de times de sucesso do cliente. Atua como ponte entre cliente e solução, com foco em resultados, clareza de processos e engajamento.",
       linkedin: "https://www.linkedin.com/in/gabriellancl/",
-      initials: "GL"
+      image: "/lovable-uploads/63f3f126-0213-4e08-8a5a-8eed6dd17b28.png"
     },
     {
       name: "Leandro Ferreira",
@@ -44,10 +44,20 @@ export const TeamSection = () => {
             {team.map((member, index) => (
               <Card key={index} className="group hover:shadow-card transition-all duration-300 border-border/50">
                 <CardContent className="p-6 text-center">
-                  <div className="w-24 h-24 mx-auto mb-4 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center">
-                    <span className="text-primary-foreground font-bold text-xl">
-                      {member.initials}
-                    </span>
+                  <div className="w-24 h-24 mx-auto mb-4 rounded-full overflow-hidden">
+                    {member.image ? (
+                      <img 
+                        src={member.image} 
+                        alt={`${member.name} - ${member.role}`}
+                        className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-300"
+                      />
+                    ) : (
+                      <div className="w-full h-full bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+                        <span className="text-primary-foreground font-bold text-xl">
+                          {member.initials}
+                        </span>
+                      </div>
+                    )}
                   </div>
                   
                   <h3 className="font-bold text-foreground mb-1 text-lg">
