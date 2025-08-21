@@ -36,15 +36,6 @@ export const HeroSection = () => {
           </Button>
         </div>
       </div>
-      
-      {/* Decorative Elements */}
-      <div className="absolute top-10 right-10 opacity-20">
-        <img 
-          src="/lovable-uploads/b2d288b2-5f84-4327-bf71-5c3f2d8af391.png" 
-          alt="" 
-          className="w-16 h-16"
-        />
-      </div>
       <div className="absolute bottom-20 left-10 opacity-20">
         <img 
           src="/lovable-uploads/f11d0a51-4fe0-4051-b712-f01feea3c073.png" 
