@@ -72,13 +72,27 @@ export const CTASection = () => {
                 </div>
                 
                 <div>
-                  <Label htmlFor="message" className="text-white mb-2 block">Mensagem</Label>
-                  <Textarea 
-                    id="message"
-                    placeholder="Conte-nos sobre seu desafio com dados..."
-                    rows={4}
-                    className="bg-white/20 border-white/30 text-white placeholder:text-white/70"
-                  />
+                  <Label className="text-white mb-2 block">Mensagem</Label>
+                  <div className="space-y-3">
+                    <Textarea 
+                      id="message"
+                      placeholder="Conte-nos sobre seu desafio com dados..."
+                      rows={4}
+                      className="bg-white/20 border-white/30 text-white placeholder:text-white/70"
+                    />
+                    <div className="text-center text-white/70 text-sm">ou</div>
+                    <div>
+                      <Label htmlFor="audio" className="text-white/90 text-sm mb-1 block">
+                        Envie um áudio explicando seu projeto
+                      </Label>
+                      <Input
+                        id="audio"
+                        type="file"
+                        accept="audio/*"
+                        className="bg-white/20 border-white/30 text-white file:bg-white/30 file:text-white file:border-0 file:rounded-md file:px-3 file:py-1 file:mr-3"
+                      />
+                    </div>
+                  </div>
                 </div>
                 
                 <div className="text-center">
