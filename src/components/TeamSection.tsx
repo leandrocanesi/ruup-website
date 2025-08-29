@@ -25,7 +25,7 @@ export const TeamSection = () => {
       description: "Responsável por estratégias de BI, integração de dados e aplicações de IA. Atua na modelagem técnica e criação de soluções inteligentes para performance, marketing e negócios.",
       linkedin: "https://www.linkedin.com/in/fernandonlima",
       initials: "FL",
-      image: "/lovable-uploads/d7d83be9-123b-46a5-bd48-b94cf76c7109.png"
+      image: "/lovable-uploads/8acc2825-4b42-4fe9-94fe-13002615d43e.png"
     }
   ];
 
