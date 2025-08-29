@@ -1,43 +1,33 @@
 import { Linkedin, Mail, Phone, Instagram } from "lucide-react";
-
 export const Footer = () => {
-  const quickLinks = [
-    { name: "Serviços", href: "#servicos" },
-    { name: "Quem Somos", href: "#sobre" },
-    { name: "Time", href: "#time" },
-    { name: "Contato", href: "#contato" }
-  ];
-
-  return (
-    <footer className="bg-primary text-white py-12">
+  const quickLinks = [{
+    name: "Serviços",
+    href: "#servicos"
+  }, {
+    name: "Quem Somos",
+    href: "#sobre"
+  }, {
+    name: "Time",
+    href: "#time"
+  }, {
+    name: "Contato",
+    href: "#contato"
+  }];
+  return <footer className="bg-primary text-white py-12">
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-3 gap-8">
           {/* Logo and Description */}
           <div>
-            <img 
-              src="/lovable-uploads/9ddc32a0-3daa-49de-afa9-c26608cba8da.png" 
-              alt="RUUP Logo" 
-              className="h-12 mb-4"
-            />
+            <img src="/lovable-uploads/9ddc32a0-3daa-49de-afa9-c26608cba8da.png" alt="RUUP Logo" className="h-12 mb-4" />
             <p className="text-white/80 leading-relaxed mb-4">
               Consultoria em inteligência de dados e transformação digital. 
               Transformamos dados em decisões estratégicas.
             </p>
             <div className="flex space-x-4">
-              <a 
-                href="https://www.linkedin.com/company/ruup-inteligencia/" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="text-white/60 hover:text-accent transition-colors duration-300"
-              >
+              <a href="https://www.linkedin.com/company/ruup-inteligencia/" target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-accent transition-colors duration-300">
                 <Linkedin className="w-5 h-5" />
               </a>
-              <a 
-                href="https://www.instagram.com/ruup.inteligencia/" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="text-white/60 hover:text-accent transition-colors duration-300"
-              >
+              <a href="https://www.instagram.com/ruup.inteligencia/" target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-accent transition-colors duration-300">
                 <Instagram className="w-5 h-5" />
               </a>
             </div>
@@ -47,16 +37,11 @@ export const Footer = () => {
           <div>
             <h3 className="font-semibold text-lg mb-4">Links Rápidos</h3>
             <ul className="space-y-2">
-              {quickLinks.map((link, index) => (
-                <li key={index}>
-                  <a 
-                    href={link.href}
-                    className="text-white/80 hover:text-accent transition-colors duration-300"
-                  >
+              {quickLinks.map((link, index) => <li key={index}>
+                  <a href={link.href} className="text-white/80 hover:text-accent transition-colors duration-300">
                     {link.name}
                   </a>
-                </li>
-              ))}
+                </li>)}
             </ul>
           </div>
           
@@ -85,11 +70,10 @@ export const Footer = () => {
             </div>
             <div className="text-white/60 text-sm text-center md:text-right">
               <p>Consultoria em dados • Business Intelligence • Automação de processos</p>
-              <p>Transformação digital • Consultoria em inteligência artificial</p>
+              <p>Transformação digital • Consultoria em inteligência artificial • Desenvolvimento de soluções digitais</p>
             </div>
           </div>
         </div>
       </div>
-    </footer>
-  );
+    </footer>;
 };
