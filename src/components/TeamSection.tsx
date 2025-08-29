@@ -17,7 +17,7 @@ export const TeamSection = () => {
       description: "Especialista em engenharia de dados e automações. Pesquisa e define ferramentas conforme o contexto do cliente, equilibrando custo, funcionalidade e escalabilidade com foco em soluções sustentáveis.",
       linkedin: "https://www.linkedin.com/in/lcanesi",
       initials: "LF",
-      image: "/lovable-uploads/d7d83be9-123b-46a5-bd48-b94cf76c7109.png"
+      image: "/lovable-uploads/9fa6c20f-abd7-4237-9548-7a4d96119701.png"
     },
     {
       name: "Fernando Lima", 
