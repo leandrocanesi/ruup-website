@@ -28,6 +28,11 @@ export const ServicesSection = () => {
       icon: Brain,
       title: "Aplicações de Inteligência Artificial",
       description: "IA aplicada de forma ética e estratégica, apenas quando realmente faz sentido"
+    },
+    {
+      icon: Smartphone,
+      title: "Desenvolvimento de Soluções Digitais",
+      description: "Criação de aplicações web e mobile personalizadas para otimizar seus processos"
     }
   ];
 
