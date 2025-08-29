@@ -32,7 +32,7 @@ export const ServicesSection = () => {
     {
       icon: Smartphone,
       title: "Desenvolvimento de Soluções Digitais",
-      description: "Criação de aplicações web e mobile personalizadas para otimizar seus processos"
+      description: "Criação de aplicações web personalizadas"
     }
   ];
 
