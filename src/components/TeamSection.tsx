@@ -9,7 +9,7 @@ export const TeamSection = () => {
       role: "Sucesso do Cliente e Operações",
       description: "Experiência com relacionamento B2B, SaaS e estruturação de times de sucesso do cliente. Atua como ponte entre cliente e solução, com foco em resultados, clareza de processos e engajamento.",
       linkedin: "https://www.linkedin.com/in/gabriellancl/",
-      image: "/lovable-uploads/d7d83be9-123b-46a5-bd48-b94cf76c7109.png"
+      image: "/lovable-uploads/90847894-7c3b-46bc-9620-6b1a82585228.png"
     },
     {
       name: "Leandro Ferreira",
