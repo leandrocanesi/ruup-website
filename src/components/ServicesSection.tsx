@@ -1,6 +1,6 @@
 import { Section } from "@/components/ui/section";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Database, BarChart, Cog, Smartphone, Brain } from "lucide-react";
+import { Database, BarChart, Cog, Smartphone, Brain, Code } from "lucide-react";
 
 export const ServicesSection = () => {
   const services = [
@@ -30,7 +30,7 @@ export const ServicesSection = () => {
       description: "IA aplicada de forma ética e estratégica, apenas quando realmente faz sentido"
     },
     {
-      icon: Smartphone,
+      icon: Code,
       title: "Desenvolvimento de Soluções Digitais",
       description: "Criação de aplicações web personalizadas"
     }
