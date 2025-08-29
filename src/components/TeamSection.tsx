@@ -16,14 +16,16 @@ export const TeamSection = () => {
       role: "Infraestrutura e Arquitetura de Dados", 
       description: "Especialista em engenharia de dados e automações. Pesquisa e define ferramentas conforme o contexto do cliente, equilibrando custo, funcionalidade e escalabilidade com foco em soluções sustentáveis.",
       linkedin: "https://www.linkedin.com/in/lcanesi",
-      initials: "LF"
+      initials: "LF",
+      image: "/lovable-uploads/d7d83be9-123b-46a5-bd48-b94cf76c7109.png"
     },
     {
       name: "Fernando Lima", 
       role: "Desenvolvimento e Inovação",
       description: "Responsável por estratégias de BI, integração de dados e aplicações de IA. Atua na modelagem técnica e criação de soluções inteligentes para performance, marketing e negócios.",
       linkedin: "https://www.linkedin.com/in/fernandonlima",
-      initials: "FL"
+      initials: "FL",
+      image: "/lovable-uploads/d7d83be9-123b-46a5-bd48-b94cf76c7109.png"
     }
   ];
 
