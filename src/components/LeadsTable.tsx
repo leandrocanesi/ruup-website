@@ -112,7 +112,7 @@ export const LeadsTable = () => {
   if (loading) {
     return (
       <div className="flex justify-center items-center p-8">
-        <RefreshCw className="h-8 w-8 animate-spin text-white" />
+        <RefreshCw className="h-8 w-8 animate-spin text-muted-foreground" />
       </div>
     );
   }
@@ -120,53 +120,49 @@ export const LeadsTable = () => {
   return (
     <div className="space-y-4">
       <div className="flex justify-between items-center">
-        <p className="text-white/80">
-          Total de leads: <span className="font-semibold">{leads.length}</span>
+        <p className="text-muted-foreground">
+          Total de leads: <span className="font-semibold text-foreground">{leads.length}</span>
         </p>
         <Button
           onClick={fetchLeads}
           variant="outline"
           size="sm"
-          className="border-white/30 text-white hover:bg-white/10"
         >
           <RefreshCw className="h-4 w-4 mr-2" />
           Atualizar
         </Button>
       </div>
 
-      <div className="bg-white/5 rounded-lg overflow-hidden">
+      <div className="border rounded-lg overflow-hidden">
         <Table>
           <TableHeader>
-            <TableRow className="border-white/10 hover:bg-white/5">
-              <TableHead className="text-white font-semibold">Nome</TableHead>
-              <TableHead className="text-white font-semibold">E-mail</TableHead>
-              <TableHead className="text-white font-semibold">Telefone</TableHead>
-              <TableHead className="text-white font-semibold">Empresa</TableHead>
-              <TableHead className="text-white font-semibold">Mensagem</TableHead>
-              <TableHead className="text-white font-semibold">Áudio</TableHead>
-              <TableHead className="text-white font-semibold">Data</TableHead>
+            <TableRow>
+              <TableHead>Nome</TableHead>
+              <TableHead>E-mail</TableHead>
+              <TableHead>Telefone</TableHead>
+              <TableHead>Empresa</TableHead>
+              <TableHead>Mensagem</TableHead>
+              <TableHead>Áudio</TableHead>
+              <TableHead>Data</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {leads.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={7} className="text-center text-white/70 py-8">
+                <TableCell colSpan={7} className="text-center text-muted-foreground py-8">
                   Nenhum lead encontrado
                 </TableCell>
               </TableRow>
             ) : (
               leads.map((lead) => (
-                <TableRow
-                  key={lead.id}
-                  className="border-white/10 hover:bg-white/5"
-                >
-                  <TableCell className="text-white font-medium">
+                <TableRow key={lead.id}>
+                  <TableCell className="font-medium">
                     {lead.name}
                   </TableCell>
-                  <TableCell className="text-white/90">{lead.email}</TableCell>
-                  <TableCell className="text-white/90">{lead.phone}</TableCell>
-                  <TableCell className="text-white/90">{lead.company}</TableCell>
-                  <TableCell className="text-white/90 max-w-xs">
+                  <TableCell>{lead.email}</TableCell>
+                  <TableCell>{lead.phone}</TableCell>
+                  <TableCell>{lead.company}</TableCell>
+                  <TableCell className="max-w-xs">
                     <div className="truncate" title={lead.message}>
                       {lead.message}
                     </div>
@@ -178,7 +174,7 @@ export const LeadsTable = () => {
                           onClick={() => handlePlayAudio(lead.audio_filename!)}
                           size="sm"
                           variant="outline"
-                          className="border-white/30 text-white hover:bg-white/10 p-2"
+                          className="p-2"
                         >
                           <Play className="h-3 w-3" />
                         </Button>
@@ -186,18 +182,18 @@ export const LeadsTable = () => {
                           onClick={() => handleDownloadAudio(lead.audio_filename!)}
                           size="sm"
                           variant="outline"
-                          className="border-white/30 text-white hover:bg-white/10 p-2"
+                          className="p-2"
                         >
                           <Download className="h-3 w-3" />
                         </Button>
                       </div>
                     ) : (
-                      <Badge variant="secondary" className="bg-white/20 text-white/80">
+                      <Badge variant="secondary">
                         Sem áudio
                       </Badge>
                     )}
                   </TableCell>
-                  <TableCell className="text-white/90">
+                  <TableCell className="text-muted-foreground">
                     {formatDistanceToNow(new Date(lead.created_at), {
                       addSuffix: true,
                       locale: ptBR,
