@@ -13,6 +13,7 @@ export default function Auth() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [isSignUp, setIsSignUp] = useState(false);
   const navigate = useNavigate();
   const { toast } = useToast();
 
@@ -66,6 +67,42 @@ export default function Auth() {
     }
   };
 
+  const handleSignUp = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+
+    try {
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          emailRedirectTo: `${window.location.origin}/auth`
+        }
+      });
+
+      if (error) {
+        throw error;
+      }
+
+      if (data.user) {
+        toast({
+          title: "Registro realizado com sucesso!",
+          description: "Verifique seu email para confirmar a conta e depois faça login.",
+        });
+        setIsSignUp(false);
+        setPassword('');
+      }
+    } catch (error: any) {
+      toast({
+        title: "Erro no registro",
+        description: error.message || "Ocorreu um erro durante o registro.",
+        variant: "destructive",
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-primary to-primary-light flex items-center justify-center p-4">
       <Card className="w-full max-w-md bg-white/10 backdrop-blur border-white/20">
@@ -75,7 +112,7 @@ export default function Auth() {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handleSignIn} className="space-y-4">
+          <form onSubmit={isSignUp ? handleSignUp : handleSignIn} className="space-y-4">
             <div>
               <Label htmlFor="email" className="text-white">
                 E-mail
@@ -85,7 +122,7 @@ export default function Auth() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@ruup.com.br"
+                placeholder="gabriella.lima@ruup.com.br"
                 className="bg-white/20 border-white/30 text-white placeholder:text-white/70"
                 required
               />
@@ -124,8 +161,27 @@ export default function Auth() {
               className="w-full bg-accent hover:bg-accent/90 text-accent-foreground"
               disabled={loading}
             >
-              {loading ? "Entrando..." : "Entrar"}
+              {loading 
+                ? (isSignUp ? "Registrando..." : "Entrando...") 
+                : (isSignUp ? "Registrar" : "Entrar")
+              }
             </Button>
+            <div className="text-center">
+              <Button
+                type="button"
+                variant="ghost"
+                onClick={() => {
+                  setIsSignUp(!isSignUp);
+                  setPassword('');
+                }}
+                className="text-white/70 hover:text-white hover:bg-transparent"
+              >
+                {isSignUp 
+                  ? "Já tem conta? Fazer login" 
+                  : "Não tem conta? Registrar"
+                }
+              </Button>
+            </div>
           </form>
         </CardContent>
       </Card>
