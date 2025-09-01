@@ -122,7 +122,7 @@ export default function Auth() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="gabriella.lima@ruup.com.br"
+                placeholder="usuario@empresa.com"
                 className="bg-white/20 border-white/30 text-white placeholder:text-white/70"
                 required
               />
