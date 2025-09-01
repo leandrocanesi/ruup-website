@@ -28,11 +28,46 @@ export const CTASection = () => {
     message: ''
   });
   const [submitting, setSubmitting] = useState(false);
+  const [leadId, setLeadId] = useState<string | null>(null);
   const { toast } = useToast();
 
-  const handleFormSubmit = (e: React.FormEvent) => {
+  const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setCurrentStep('audio');
+    
+    if (submitting) return;
+    setSubmitting(true);
+    
+    try {
+      // Save lead to database immediately
+      const { data, error } = await supabase
+        .from('leads')
+        .insert({
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          company: formData.company,
+          message: formData.message,
+          audio_filename: null
+        })
+        .select('id')
+        .single();
+        
+      if (error) {
+        throw error;
+      }
+      
+      setLeadId(data.id);
+      setCurrentStep('audio');
+      
+    } catch (error: any) {
+      toast({
+        title: "Erro ao enviar dados",
+        description: error.message || "Ocorreu um erro. Tente novamente.",
+        variant: "destructive",
+      });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleInputChange = (field: keyof FormData, value: string) => {
@@ -45,51 +80,31 @@ export const CTASection = () => {
 
 
   const handleContinueWithAudio = async () => {
-    await submitLead(true);
-  };
-
-  const handleContinueWithoutAudio = async () => {
-    await submitLead(false);
-  };
-
-  const submitLead = async (includeAudio: boolean) => {
-    if (submitting) return;
+    if (submitting || !leadId || !formData.audio) return;
     
     setSubmitting(true);
     
     try {
-      let audioFilename = null;
+      // Upload audio file
+      const fileExt = formData.audio.name.split('.').pop();
+      const fileName = `${Date.now()}_${Math.random().toString(36).substring(2)}.${fileExt}`;
       
-      // Upload audio file if provided and requested
-      if (includeAudio && formData.audio) {
-        const fileExt = formData.audio.name.split('.').pop();
-        const fileName = `${Date.now()}_${Math.random().toString(36).substring(2)}.${fileExt}`;
+      const { error: uploadError } = await supabase.storage
+        .from('lead-audios')
+        .upload(fileName, formData.audio);
         
-        const { error: uploadError } = await supabase.storage
-          .from('lead-audios')
-          .upload(fileName, formData.audio);
-          
-        if (uploadError) {
-          throw uploadError;
-        }
-        
-        audioFilename = fileName;
+      if (uploadError) {
+        throw uploadError;
       }
       
-      // Save lead to database
-      const { error: insertError } = await supabase
+      // Update lead with audio filename
+      const { error: updateError } = await supabase
         .from('leads')
-        .insert({
-          name: formData.name,
-          email: formData.email,
-          phone: formData.phone,
-          company: formData.company,
-          message: formData.message,
-          audio_filename: audioFilename
-        });
+        .update({ audio_filename: fileName })
+        .eq('id', leadId);
         
-      if (insertError) {
-        throw insertError;
+      if (updateError) {
+        throw updateError;
       }
       
       toast({
@@ -100,7 +115,7 @@ export const CTASection = () => {
       setCurrentStep('confirmation');
     } catch (error: any) {
       toast({
-        title: "Erro ao enviar dados",
+        title: "Erro ao enviar áudio",
         description: error.message || "Ocorreu um erro. Tente novamente.",
         variant: "destructive",
       });
@@ -108,6 +123,16 @@ export const CTASection = () => {
       setSubmitting(false);
     }
   };
+
+  const handleContinueWithoutAudio = async () => {
+    // Data already saved, just show confirmation
+    toast({
+      title: "Sucesso!",
+      description: "Seus dados foram enviados com sucesso. Entraremos em contato em breve!",
+    });
+    setCurrentStep('confirmation');
+  };
+
 
   const renderFormStep = () => (
     <Card className="bg-white/10 backdrop-blur border-white/20">
@@ -182,8 +207,9 @@ export const CTASection = () => {
               type="submit"
               size="lg"
               className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold px-8 py-4 text-lg transition-all duration-300 transform hover:scale-105"
+              disabled={submitting}
             >
-              Continuar
+              {submitting ? "Enviando..." : "Continuar"}
             </Button>
           </div>
         </form>
@@ -282,6 +308,7 @@ export const CTASection = () => {
           onClick={() => {
             setCurrentStep('form');
             setFormData({ name: '', phone: '', email: '', company: '', message: '' });
+            setLeadId(null);
           }}
           size="lg"
           className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold px-8 py-3"

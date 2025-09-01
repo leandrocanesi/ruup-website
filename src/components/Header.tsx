@@ -39,13 +39,6 @@ export const Header = () => {
                 {item.name}
               </a>
             ))}
-            <a
-              href="/auth"
-              className="text-white/70 hover:text-white transition-colors duration-300 text-sm ml-4"
-              title="Área Restrita"
-            >
-              Admin
-            </a>
           </nav>
           
           {/* Mobile Menu */}
@@ -67,14 +60,6 @@ export const Header = () => {
                         </a>
                       </NavigationMenuLink>
                     ))}
-                    <NavigationMenuLink asChild>
-                      <a
-                        href="/auth"
-                        className="block px-4 py-2 text-sm text-white/70 hover:text-white hover:bg-white/10 rounded-md transition-colors border-t border-white/20 mt-2 pt-2"
-                      >
-                        Admin
-                      </a>
-                    </NavigationMenuLink>
                   </div>
                 </NavigationMenuContent>
               </NavigationMenuItem>
