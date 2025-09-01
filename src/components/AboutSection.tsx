@@ -15,7 +15,7 @@ export const AboutSection = () => {
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-8">
-            <span className="text-accent">Consultoria em Inteligência de Dados</span> e Transformação Digital
+            Quem somos
           </h2>
           
           <p className="text-lg text-muted-foreground leading-relaxed mb-12">

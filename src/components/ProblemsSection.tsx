@@ -32,7 +32,7 @@ export const ProblemsSection = () => {
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-              Desafios em <span className="text-accent">Análise de Dados</span> e Automação de Processos
+              Problemas que resolvemos
             </h2>
           </div>
           
