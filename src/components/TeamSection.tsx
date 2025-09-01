@@ -5,6 +5,14 @@ import { Linkedin } from "lucide-react";
 export const TeamSection = () => {
   const team = [
     {
+      name: "Fernando Lima", 
+      role: "Desenvolvimento e Inovação",
+      description: "Responsável por estratégias de BI, integração de dados e aplicações de IA. Atua na modelagem técnica e criação de soluções inteligentes para performance, marketing e negócios.",
+      linkedin: "https://www.linkedin.com/in/fernandonlima",
+      initials: "FL",
+      image: "/lovable-uploads/8acc2825-4b42-4fe9-94fe-13002615d43e.png"
+    },
+    {
       name: "Gabriella Lima",
       role: "Sucesso do Cliente e Operações",
       description: "Experiência com relacionamento B2B, SaaS e estruturação de times de sucesso do cliente. Atua como ponte entre cliente e solução, com foco em resultados, clareza de processos e engajamento.",
@@ -18,14 +26,6 @@ export const TeamSection = () => {
       linkedin: "https://www.linkedin.com/in/lcanesi",
       initials: "LF",
       image: "/lovable-uploads/9fa6c20f-abd7-4237-9548-7a4d96119701.png"
-    },
-    {
-      name: "Fernando Lima", 
-      role: "Desenvolvimento e Inovação",
-      description: "Responsável por estratégias de BI, integração de dados e aplicações de IA. Atua na modelagem técnica e criação de soluções inteligentes para performance, marketing e negócios.",
-      linkedin: "https://www.linkedin.com/in/fernandonlima",
-      initials: "FL",
-      image: "/lovable-uploads/8acc2825-4b42-4fe9-94fe-13002615d43e.png"
     }
   ];
 
