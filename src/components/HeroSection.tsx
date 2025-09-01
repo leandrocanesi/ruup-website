@@ -4,7 +4,7 @@ export const HeroSection = () => {
   return <Section className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary to-primary-light relative overflow-hidden pt-16">
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-10">
-        <img src="/lovable-uploads/d88b36df-fd4d-4ec2-9384-aee3acf83bcc.png" alt="" className="w-full h-full object-cover" />
+        <img src="/lovable-uploads/d88b36df-fd4d-4ec2-9384-aee3acf83bcc.png" alt="Padrão de tecnologia e dados representando transformação digital e inteligência de dados" className="w-full h-full object-cover" />
       </div>
       
       <div className="container mx-auto px-4 relative z-10">
@@ -12,13 +12,13 @@ export const HeroSection = () => {
           
           {/* Headlines */}
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">
-            Transformamos dados em{" "}
-            <span className="text-accent">decisões estratégicas</span>
+            Consultoria em <span className="text-accent">Inteligência de Dados</span> e{" "}
+            <span className="text-accent">Transformação Digital</span>
           </h1>
           
           <p className="text-xl md:text-2xl text-white/90 mb-8 max-w-3xl mx-auto leading-relaxed">
-            Consultoria em dados, automação e tecnologia, com soluções sob medida 
-            para pequenas e médias empresas.
+            Transformamos dados em decisões estratégicas. Dashboard empresarial, automação de processos 
+            e consultoria especializada para pequenas e médias empresas.
           </p>
           
           {/* CTA Button */}
