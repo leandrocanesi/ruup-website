@@ -6,6 +6,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { CheckCircle, Upload } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/hooks/use-toast";
 
 interface FormData {
   name: string;
@@ -25,6 +27,8 @@ export const CTASection = () => {
     company: '',
     message: ''
   });
+  const [submitting, setSubmitting] = useState(false);
+  const { toast } = useToast();
 
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -39,12 +43,70 @@ export const CTASection = () => {
     setFormData(prev => ({ ...prev, audio: file }));
   };
 
-  const handleContinueWithoutAudio = () => {
-    setCurrentStep('confirmation');
+
+  const handleContinueWithAudio = async () => {
+    await submitLead(true);
   };
 
-  const handleContinueWithAudio = () => {
-    setCurrentStep('confirmation');
+  const handleContinueWithoutAudio = async () => {
+    await submitLead(false);
+  };
+
+  const submitLead = async (includeAudio: boolean) => {
+    if (submitting) return;
+    
+    setSubmitting(true);
+    
+    try {
+      let audioFilename = null;
+      
+      // Upload audio file if provided and requested
+      if (includeAudio && formData.audio) {
+        const fileExt = formData.audio.name.split('.').pop();
+        const fileName = `${Date.now()}_${Math.random().toString(36).substring(2)}.${fileExt}`;
+        
+        const { error: uploadError } = await supabase.storage
+          .from('lead-audios')
+          .upload(fileName, formData.audio);
+          
+        if (uploadError) {
+          throw uploadError;
+        }
+        
+        audioFilename = fileName;
+      }
+      
+      // Save lead to database
+      const { error: insertError } = await supabase
+        .from('leads')
+        .insert({
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          company: formData.company,
+          message: formData.message,
+          audio_filename: audioFilename
+        });
+        
+      if (insertError) {
+        throw insertError;
+      }
+      
+      toast({
+        title: "Sucesso!",
+        description: "Seus dados foram enviados com sucesso. Entraremos em contato em breve!",
+      });
+      
+      setCurrentStep('confirmation');
+    } catch (error: any) {
+      toast({
+        title: "Erro ao enviar dados",
+        description: error.message || "Ocorreu um erro. Tente novamente.",
+        variant: "destructive",
+      });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const renderFormStep = () => (
@@ -176,17 +238,18 @@ export const CTASection = () => {
             onClick={handleContinueWithAudio}
             size="lg"
             className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold px-8 py-3"
-            disabled={!formData.audio}
+            disabled={!formData.audio || submitting}
           >
-            Inserir áudio
+            {submitting ? "Enviando..." : "Inserir áudio"}
           </Button>
           <Button 
             onClick={handleContinueWithoutAudio}
             variant="outline"
             size="lg"
             className="border-white/30 text-white hover:bg-white/10 font-semibold px-8 py-3"
+            disabled={submitting}
           >
-            Continuar sem áudio
+            {submitting ? "Enviando..." : "Continuar sem áudio"}
           </Button>
         </div>
       </CardContent>
