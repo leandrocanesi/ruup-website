@@ -7,6 +7,7 @@ import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import Auth from "./pages/Auth";
 import { DashboardLayout } from "./components/DashboardLayout";
+import { AnalyticsProvider } from "./components/AnalyticsProvider";
 import LeadsPage from "./pages/dashboard/LeadsPage";
 import MainPage from "./pages/dashboard/MainPage";
 import FinancialPage from "./pages/dashboard/FinancialPage";
@@ -22,7 +23,8 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
-        <Routes>
+        <AnalyticsProvider>
+          <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/auth" element={<Auth />} />
           <Route path="/dashboard" element={<DashboardLayout />}>
@@ -36,7 +38,8 @@ const App = () => (
           </Route>
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
-        </Routes>
+          </Routes>
+        </AnalyticsProvider>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>

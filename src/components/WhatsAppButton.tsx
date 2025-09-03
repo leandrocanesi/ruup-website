@@ -1,10 +1,15 @@
 import { MessageCircle } from "lucide-react";
+import { useAnalytics } from "@/hooks/useAnalytics";
 
 export const WhatsAppButton = () => {
+  const { trackContact } = useAnalytics();
   const whatsappNumber = "5561992029996";
   const message = "Olá! Gostaria de saber mais sobre os serviços da RUUP.";
   
   const handleWhatsAppClick = () => {
+    // Track the contact attempt
+    trackContact('whatsapp');
+    
     const encodedMessage = encodeURIComponent(message);
     const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
     window.open(whatsappUrl, '_blank');
