@@ -210,9 +210,7 @@ export default function ProductFeedback() {
                       <Camera className="w-5 h-5" />
                       <span>Se possível, anexe prints, rascunhos ou a tela em questão.</span>
                     </div>
-                    <p>
-                      Isso ajuda bastante nossos desenvolvedores a entenderem exatamente o que precisa ser ajustado.
-                    </p>
+                    <p>Isso ajuda nossos desenvolvedores a entenderem exatamente o que precisa ser ajustado.</p>
                   </div>
 
                   <p className="mb-4">
