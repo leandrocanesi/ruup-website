@@ -255,7 +255,7 @@ export default function ProductFeedback() {
                     <p>Exemplos de prints para facilitar o entendimento:</p>
                     <ul className="list-disc list-inside space-y-1 ml-4">
                       <li>Local na tela onde deve ser realizado o ajuste;</li>
-                      <li>Referências visuais de outros dashboards;</li>
+                      <li>Referências visuais de outras plataformas/telas;</li>
                       <li>Rascunhos digitais ou manuscritos do que se espera.</li>
                     </ul>
                     <p className="font-medium">
