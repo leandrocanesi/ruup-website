@@ -254,7 +254,7 @@ export default function ProductFeedback() {
                   <div className="text-white/80 text-sm space-y-1">
                     <p>Exemplos de prints para facilitar o entendimento:</p>
                     <ul className="list-disc list-inside space-y-1 ml-4">
-                      <li>Local no dashboard onde deve ser realizado o ajuste;</li>
+                      <li>Local na tela onde deve ser realizado o ajuste;</li>
                       <li>Referências visuais de outros dashboards;</li>
                       <li>Rascunhos digitais ou manuscritos do que se espera.</li>
                     </ul>
