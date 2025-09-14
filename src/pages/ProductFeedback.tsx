@@ -10,30 +10,29 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
-
 const feedbackSchema = z.object({
   email: z.string().email('Por favor, insira um e-mail válido'),
-  adjustmentSuggestion: z.string().min(10, 'Por favor, descreva o ajuste com pelo menos 10 caracteres'),
+  adjustmentSuggestion: z.string().min(10, 'Por favor, descreva o ajuste com pelo menos 10 caracteres')
 });
-
 type FeedbackForm = z.infer<typeof feedbackSchema>;
-
 export default function ProductFeedback() {
   const [images, setImages] = useState<File[]>([]);
   const [imagePreviewUrls, setImagePreviewUrls] = useState<string[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
-  const { toast } = useToast();
-
+  const {
+    toast
+  } = useToast();
   const {
     register,
     handleSubmit,
-    formState: { errors },
-    reset,
+    formState: {
+      errors
+    },
+    reset
   } = useForm<FeedbackForm>({
-    resolver: zodResolver(feedbackSchema),
+    resolver: zodResolver(feedbackSchema)
   });
-
   const handleImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(event.target.files || []);
     const validFiles = files.filter(file => {
@@ -41,15 +40,13 @@ export default function ProductFeedback() {
       const isValidSize = file.size <= 10 * 1024 * 1024; // 10MB
       return isValidType && isValidSize;
     });
-
     if (validFiles.length !== files.length) {
       toast({
         title: "Alguns arquivos não foram aceitos",
         description: "Apenas imagens até 10MB são permitidas",
-        variant: "destructive",
+        variant: "destructive"
       });
     }
-
     const newImages = [...images, ...validFiles];
     setImages(newImages);
 
@@ -62,106 +59,81 @@ export default function ProductFeedback() {
       reader.readAsDataURL(file);
     });
   };
-
   const removeImage = (index: number) => {
     const newImages = images.filter((_, i) => i !== index);
     const newPreviewUrls = imagePreviewUrls.filter((_, i) => i !== index);
     setImages(newImages);
     setImagePreviewUrls(newPreviewUrls);
   };
-
   const uploadImages = async (): Promise<string[]> => {
     const uploadedUrls: string[] = [];
-
     for (const image of images) {
       const fileExt = image.name.split('.').pop();
       const fileName = `${Math.random()}.${fileExt}`;
       const filePath = `${Date.now()}-${fileName}`;
-
-      const { error } = await supabase.storage
-        .from('feedback-images')
-        .upload(filePath, image);
-
+      const {
+        error
+      } = await supabase.storage.from('feedback-images').upload(filePath, image);
       if (error) {
         console.error('Error uploading image:', error);
         throw error;
       }
-
-      const { data } = supabase.storage
-        .from('feedback-images')
-        .getPublicUrl(filePath);
-
+      const {
+        data
+      } = supabase.storage.from('feedback-images').getPublicUrl(filePath);
       uploadedUrls.push(data.publicUrl);
     }
-
     return uploadedUrls;
   };
-
   const onSubmit = async (data: FeedbackForm) => {
     setIsSubmitting(true);
-
     try {
       let imageUrls: string[] = [];
-
       if (images.length > 0) {
         imageUrls = await uploadImages();
       }
-
-      const { error } = await supabase
-        .from('product_feedbacks')
-        .insert({
-          email: data.email,
-          adjustment_suggestion: data.adjustmentSuggestion,
-          image_urls: imageUrls.length > 0 ? imageUrls : null,
-        });
-
+      const {
+        error
+      } = await supabase.from('product_feedbacks').insert({
+        email: data.email,
+        adjustment_suggestion: data.adjustmentSuggestion,
+        image_urls: imageUrls.length > 0 ? imageUrls : null
+      });
       if (error) throw error;
-
       setIsSuccess(true);
       reset();
       setImages([]);
       setImagePreviewUrls([]);
-
       toast({
         title: "Feedback enviado com sucesso!",
-        description: "Obrigado pelo seu feedback. Entraremos em contato em breve.",
+        description: "Obrigado pelo seu feedback. Entraremos em contato em breve."
       });
-
     } catch (error) {
       console.error('Error submitting feedback:', error);
       toast({
         title: "Erro ao enviar feedback",
         description: "Por favor, tente novamente mais tarde.",
-        variant: "destructive",
+        variant: "destructive"
       });
     } finally {
       setIsSubmitting(false);
     }
   };
-
   if (isSuccess) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-primary to-primary-light relative overflow-hidden">
+    return <div className="min-h-screen bg-gradient-to-br from-primary to-primary-light relative overflow-hidden">
         {/* Background Pattern */}
-        <div 
-          className="absolute inset-0 opacity-10"
-          style={{
-            backgroundImage: `url('/lovable-uploads/d88b36df-fd4d-4ec2-9384-aee3acf83bcc.png')`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            backgroundRepeat: 'no-repeat'
-          }}
-        />
+        <div className="absolute inset-0 opacity-10" style={{
+        backgroundImage: `url('/lovable-uploads/d88b36df-fd4d-4ec2-9384-aee3acf83bcc.png')`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat'
+      }} />
         
         {/* Header */}
         <header className="relative z-10 bg-primary/80 backdrop-blur-sm border-b border-white/20">
           <div className="container mx-auto px-4">
             <div className="flex items-center justify-center h-16">
-              <img 
-                src="/lovable-uploads/9ddc32a0-3daa-49de-afa9-c26608cba8da.png" 
-                alt="RUUP Logo" 
-                className="h-12 md:h-16 lg:h-20"
-              />
+              <img src="/lovable-uploads/9ddc32a0-3daa-49de-afa9-c26608cba8da.png" alt="RUUP Logo" className="h-12 md:h-16 lg:h-20" />
             </div>
           </div>
         </header>
@@ -176,45 +148,32 @@ export default function ProductFeedback() {
                 <p className="text-lg mb-6">
                   Obrigado pelo seu feedback! Recebemos sua solicitação e nossa equipe entrará em contato em breve.
                 </p>
-                <Button 
-                  onClick={() => {
-                    setIsSuccess(false);
-                    window.scrollTo(0, 0);
-                  }}
-                  className="bg-accent hover:bg-accent/90 text-white font-semibold"
-                >
+                <Button onClick={() => {
+                setIsSuccess(false);
+                window.scrollTo(0, 0);
+              }} className="bg-accent hover:bg-accent/90 text-white font-semibold">
                   Enviar Novo Feedback
                 </Button>
               </CardContent>
             </Card>
           </div>
         </div>
-      </div>
-    );
+      </div>;
   }
-
-  return (
-    <div className="min-h-screen bg-gradient-to-br from-primary to-primary-light relative overflow-hidden">
+  return <div className="min-h-screen bg-gradient-to-br from-primary to-primary-light relative overflow-hidden">
       {/* Background Pattern */}
-      <div 
-        className="absolute inset-0 opacity-10"
-        style={{
-          backgroundImage: `url('/lovable-uploads/d88b36df-fd4d-4ec2-9384-aee3acf83bcc.png')`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat'
-        }}
-      />
+      <div className="absolute inset-0 opacity-10" style={{
+      backgroundImage: `url('/lovable-uploads/d88b36df-fd4d-4ec2-9384-aee3acf83bcc.png')`,
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+      backgroundRepeat: 'no-repeat'
+    }} />
       
       {/* Header */}
       <header className="relative z-10 bg-primary/80 backdrop-blur-sm border-b border-white/20">
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-center h-16">
-            <img 
-              src="/lovable-uploads/9ddc32a0-3daa-49de-afa9-c26608cba8da.png" 
-              alt="RUUP Logo" 
-              className="h-12 md:h-16 lg:h-20"
-            />
+            <img src="/lovable-uploads/9ddc32a0-3daa-49de-afa9-c26608cba8da.png" alt="RUUP Logo" className="h-12 md:h-16 lg:h-20" />
           </div>
         </div>
       </header>
@@ -225,7 +184,7 @@ export default function ProductFeedback() {
           <Card className="bg-white/10 backdrop-blur border-white/20">
             <CardContent className="p-8">
               <div className="text-white mb-8">
-                <h1 className="text-3xl font-bold mb-6 text-center">Solicitações de produto RUUP</h1>
+                <h1 className="text-3xl font-bold mb-6 text-center">Solicitações de produto</h1>
                 
                 <div className="prose prose-invert max-w-none">
                   <p className="text-lg mb-4">
@@ -273,16 +232,8 @@ export default function ProductFeedback() {
                   <Label htmlFor="email" className="text-white font-medium">
                     Email do cliente/respondente *
                   </Label>
-                  <Input
-                    id="email"
-                    type="email"
-                    {...register('email')}
-                    className="bg-white/20 border-white/30 text-white placeholder:text-white/70 focus:ring-accent focus:border-accent"
-                    placeholder="seu@email.com"
-                  />
-                  {errors.email && (
-                    <p className="text-red-300 text-sm">{errors.email.message}</p>
-                  )}
+                  <Input id="email" type="email" {...register('email')} className="bg-white/20 border-white/30 text-white placeholder:text-white/70 focus:ring-accent focus:border-accent" placeholder="seu@email.com" />
+                  {errors.email && <p className="text-red-300 text-sm">{errors.email.message}</p>}
                 </div>
 
                 {/* Adjustment Suggestion Field */}
@@ -293,15 +244,8 @@ export default function ProductFeedback() {
                   <p className="text-white/80 text-sm">
                     Descreva o que precisa ser ajustado. Se possível, dê detalhes informando a tela à qual o feedback se refere.
                   </p>
-                  <Textarea
-                    id="adjustmentSuggestion"
-                    {...register('adjustmentSuggestion')}
-                    className="bg-white/20 border-white/30 text-white placeholder:text-white/70 focus:ring-accent focus:border-accent min-h-[120px]"
-                    placeholder="Descreva detalhadamente o ajuste necessário..."
-                  />
-                  {errors.adjustmentSuggestion && (
-                    <p className="text-red-300 text-sm">{errors.adjustmentSuggestion.message}</p>
-                  )}
+                  <Textarea id="adjustmentSuggestion" {...register('adjustmentSuggestion')} className="bg-white/20 border-white/30 text-white placeholder:text-white/70 focus:ring-accent focus:border-accent min-h-[120px]" placeholder="Descreva detalhadamente o ajuste necessário..." />
+                  {errors.adjustmentSuggestion && <p className="text-red-300 text-sm">{errors.adjustmentSuggestion.message}</p>}
                 </div>
 
                 {/* Image Upload Field */}
@@ -320,18 +264,8 @@ export default function ProductFeedback() {
                   </div>
                   
                   <div className="border-2 border-dashed border-white/30 rounded-lg p-6 text-center">
-                    <input
-                      type="file"
-                      multiple
-                      accept="image/*"
-                      onChange={handleImageUpload}
-                      className="hidden"
-                      id="image-upload"
-                    />
-                    <Label 
-                      htmlFor="image-upload" 
-                      className="cursor-pointer flex flex-col items-center space-y-2 text-white hover:text-accent transition-colors"
-                    >
+                    <input type="file" multiple accept="image/*" onChange={handleImageUpload} className="hidden" id="image-upload" />
+                    <Label htmlFor="image-upload" className="cursor-pointer flex flex-col items-center space-y-2 text-white hover:text-accent transition-colors">
                       <Upload className="w-8 h-8" />
                       <span>Clique para selecionar imagens</span>
                       <span className="text-sm text-white/70">PNG, JPG até 10MB cada</span>
@@ -339,35 +273,19 @@ export default function ProductFeedback() {
                   </div>
 
                   {/* Image Previews */}
-                  {imagePreviewUrls.length > 0 && (
-                    <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-4">
-                      {imagePreviewUrls.map((url, index) => (
-                        <div key={index} className="relative group">
-                          <img
-                            src={url}
-                            alt={`Preview ${index + 1}`}
-                            className="w-full h-24 object-cover rounded-lg border border-white/30"
-                          />
-                          <button
-                            type="button"
-                            onClick={() => removeImage(index)}
-                            className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity"
-                          >
+                  {imagePreviewUrls.length > 0 && <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-4">
+                      {imagePreviewUrls.map((url, index) => <div key={index} className="relative group">
+                          <img src={url} alt={`Preview ${index + 1}`} className="w-full h-24 object-cover rounded-lg border border-white/30" />
+                          <button type="button" onClick={() => removeImage(index)} className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity">
                             <X className="w-4 h-4" />
                           </button>
-                        </div>
-                      ))}
-                    </div>
-                  )}
+                        </div>)}
+                    </div>}
                 </div>
 
                 {/* Submit Button */}
                 <div className="pt-6">
-                  <Button 
-                    type="submit" 
-                    disabled={isSubmitting}
-                    className="w-full bg-accent hover:bg-accent/90 text-white font-semibold py-3 text-lg"
-                  >
+                  <Button type="submit" disabled={isSubmitting} className="w-full bg-accent hover:bg-accent/90 text-white font-semibold py-3 text-lg">
                     {isSubmitting ? 'Enviando...' : 'Enviar Feedback'}
                   </Button>
                 </div>
@@ -376,6 +294,5 @@ export default function ProductFeedback() {
           </Card>
         </div>
       </div>
-    </div>
-  );
+    </div>;
 }
