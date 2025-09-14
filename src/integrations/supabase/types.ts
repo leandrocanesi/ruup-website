@@ -68,6 +68,30 @@ export type Database = {
         }
         Relationships: []
       }
+      product_feedbacks: {
+        Row: {
+          adjustment_suggestion: string
+          created_at: string
+          email: string
+          id: string
+          image_urls: string[] | null
+        }
+        Insert: {
+          adjustment_suggestion: string
+          created_at?: string
+          email: string
+          id?: string
+          image_urls?: string[] | null
+        }
+        Update: {
+          adjustment_suggestion?: string
+          created_at?: string
+          email?: string
+          id?: string
+          image_urls?: string[] | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

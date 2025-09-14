@@ -14,6 +14,7 @@ import FinancialPage from "./pages/dashboard/FinancialPage";
 import NPSPage from "./pages/dashboard/NPSPage";
 import UsersPage from "./pages/dashboard/UsersPage";
 import TasksPage from "./pages/dashboard/TasksPage";
+import ProductFeedback from "./pages/ProductFeedback";
 
 const queryClient = new QueryClient();
 
@@ -27,6 +28,7 @@ const App = () => (
           <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/auth" element={<Auth />} />
+          <Route path="/feedback" element={<ProductFeedback />} />
           <Route path="/dashboard" element={<DashboardLayout />}>
             <Route index element={<Navigate to="/dashboard/leads" replace />} />
             <Route path="leads" element={<LeadsPage />} />
