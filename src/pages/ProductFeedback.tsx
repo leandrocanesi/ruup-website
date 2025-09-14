@@ -221,7 +221,7 @@ export default function ProductFeedback() {
 
                   <div className="flex items-center gap-2 text-accent font-semibold">
                     <Phone className="w-5 h-5" />
-                    <span>Qualquer dúvida, estamos à disposição: 📞 61 99202-9996 (Gabriella)</span>
+                    <span>Qualquer dúvida, estamos à disposição: 61 99202-9996 (Gabriella)</span>
                   </div>
                 </div>
               </div>
