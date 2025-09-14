@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Upload, X, CheckCircle, Phone } from 'lucide-react';
+import { Upload, X, CheckCircle, Phone, AlertCircle, Camera } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -237,14 +237,20 @@ export default function ProductFeedback() {
                   </p>
 
                   <div className="bg-white/10 rounded-lg p-4 mb-4">
-                    <p className="font-semibold mb-2">📌 Importante:</p>
+                    <div className="flex items-center gap-2 font-semibold mb-2">
+                      <AlertCircle className="w-5 h-5" />
+                      <span>Importante:</span>
+                    </div>
                     <p>
                       Para facilitar o nosso processo interno e garantir agilidade no atendimento, pedimos que cada feedback ou solicitação seja enviado separadamente, preenchendo um formulário por vez.
                     </p>
                   </div>
 
                   <div className="bg-white/10 rounded-lg p-4 mb-6">
-                    <p className="font-semibold mb-2">📷 Se possível, anexe prints, rascunhos ou a tela em questão.</p>
+                    <div className="flex items-center gap-2 font-semibold mb-2">
+                      <Camera className="w-5 h-5" />
+                      <span>Se possível, anexe prints, rascunhos ou a tela em questão.</span>
+                    </div>
                     <p>
                       Isso ajuda bastante nossos desenvolvedores a entenderem exatamente o que precisa ser ajustado.
                     </p>
@@ -256,7 +262,7 @@ export default function ProductFeedback() {
 
                   <div className="flex items-center gap-2 text-accent font-semibold">
                     <Phone className="w-5 h-5" />
-                    <span>Qualquer dúvida, estamos à disposição: 📞61 99202-9996 (Gabriella)</span>
+                    <span>Qualquer dúvida, estamos à disposição: 📞 61 99202-9996 (Gabriella)</span>
                   </div>
                 </div>
               </div>
