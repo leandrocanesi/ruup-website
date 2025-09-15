@@ -15,21 +15,14 @@ export const HeroSection = () => {
             Transformamos dados em <span className="text-accent">decisões estratégicas</span>
           </h1>
           
-          <p className="text-xl md:text-2xl text-white/90 mb-8 max-w-3xl mx-auto leading-relaxed">
-            Transformamos dados em decisões estratégicas. Dashboard empresarial, automação de processos 
-            e consultoria especializada para pequenas e médias empresas.
-          </p>
+          <p className="text-xl md:text-2xl text-white/90 mb-8 max-w-3xl mx-auto leading-relaxed">Desenvolvimento de webapp, dashboard empresarial, automação de processos e consultoria especializada para pequenas e médias empresas.</p>
           
           {/* CTA Button */}
-          <Button 
-            size="lg" 
-            className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold px-8 py-4 text-lg transition-all duration-300 transform hover:scale-105 shadow-xl hover:shadow-glow"
-            onClick={() => {
-              document.getElementById('contato')?.scrollIntoView({ 
-                behavior: 'smooth' 
-              });
-            }}
-          >
+          <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold px-8 py-4 text-lg transition-all duration-300 transform hover:scale-105 shadow-xl hover:shadow-glow" onClick={() => {
+          document.getElementById('contato')?.scrollIntoView({
+            behavior: 'smooth'
+          });
+        }}>
             Fale com a gente
           </Button>
         </div>
