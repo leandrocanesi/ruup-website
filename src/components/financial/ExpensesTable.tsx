@@ -441,9 +441,9 @@ export function ExpensesTable({ selectedMonth }: ExpensesTableProps) {
                   </>
                 ) : (
                   <>
-                    <TableCell>{format(new Date(expense.due_date), "dd/MM/yyyy", { locale: ptBR })}</TableCell>
+                    <TableCell>{format(parseDateFromDB(expense.due_date)!, "dd/MM/yyyy", { locale: ptBR })}</TableCell>
                     <TableCell>
-                      {expense.payment_date ? format(new Date(expense.payment_date), "dd/MM/yyyy", { locale: ptBR }) : "-"}
+                      {expense.payment_date ? format(parseDateFromDB(expense.payment_date)!, "dd/MM/yyyy", { locale: ptBR }) : "-"}
                     </TableCell>
                     <TableCell className="font-medium">{formatCurrency(Number(expense.amount))}</TableCell>
                     <TableCell>{expense.description}</TableCell>

@@ -465,12 +465,12 @@ export function RevenuesTable({ selectedMonth }: RevenuesTableProps) {
                   </>
                 ) : (
                   <>
-                    <TableCell>{format(new Date(revenue.due_date), "dd/MM/yyyy", { locale: ptBR })}</TableCell>
+                    <TableCell>{format(parseDateFromDB(revenue.due_date)!, "dd/MM/yyyy", { locale: ptBR })}</TableCell>
                     <TableCell>
-                      {revenue.payment_date ? format(new Date(revenue.payment_date), "dd/MM/yyyy", { locale: ptBR }) : "-"}
+                      {revenue.payment_date ? format(parseDateFromDB(revenue.payment_date)!, "dd/MM/yyyy", { locale: ptBR }) : "-"}
                     </TableCell>
                     <TableCell>
-                      {revenue.invoice_date ? format(new Date(revenue.invoice_date), "dd/MM/yyyy", { locale: ptBR }) : "-"}
+                      {revenue.invoice_date ? format(parseDateFromDB(revenue.invoice_date)!, "dd/MM/yyyy", { locale: ptBR }) : "-"}
                     </TableCell>
                     <TableCell className="font-medium">{formatCurrency(Number(revenue.amount))}</TableCell>
                     <TableCell>{revenue.client?.name || "-"}</TableCell>
