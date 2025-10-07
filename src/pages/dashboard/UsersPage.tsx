@@ -1,5 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { UserCog } from "lucide-react";
+import { UsersTable } from "@/components/users/UsersTable";
 
 export default function UsersPage() {
   return (
@@ -19,14 +20,7 @@ export default function UsersPage() {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="text-center py-12">
-            <UserCog className="h-16 w-16 text-muted-foreground mx-auto mb-4" />
-            <h3 className="text-xl font-semibold mb-2">Em Desenvolvimento</h3>
-            <p className="text-muted-foreground max-w-md mx-auto">
-              O módulo de usuários está sendo desenvolvido e incluirá gestão de perfis, 
-              controle de permissões e administração de acessos ao sistema.
-            </p>
-          </div>
+          <UsersTable />
         </CardContent>
       </Card>
     </div>

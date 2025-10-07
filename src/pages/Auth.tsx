@@ -49,6 +49,31 @@ export default function Auth() {
           return;
         }
 
+        // Check user status in user_management
+        const { data: userManagement } = await supabase
+          .from("user_management")
+          .select("status")
+          .eq("user_id", data.user.id)
+          .single();
+
+        if (userManagement?.status !== 'approved') {
+          await supabase.auth.signOut();
+          
+          let message = "Seu acesso está pendente de aprovação.";
+          if (userManagement?.status === 'suspended') {
+            message = "Seu acesso foi suspenso. Entre em contato com o administrador.";
+          } else if (userManagement?.status === 'pending_verification') {
+            message = "Por favor, confirme seu email antes de fazer login.";
+          }
+          
+          toast({
+            title: "Acesso negado",
+            description: message,
+            variant: "destructive",
+          });
+          return;
+        }
+
         toast({
           title: "Login realizado com sucesso!",
           description: "Redirecionando para o dashboard...",

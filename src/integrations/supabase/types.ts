@@ -208,6 +208,45 @@ export type Database = {
           },
         ]
       }
+      user_management: {
+        Row: {
+          approved_at: string | null
+          approved_by: string | null
+          created_at: string
+          email: string
+          id: string
+          last_sign_in_at: string | null
+          status: Database["public"]["Enums"]["user_status"]
+          suspended_at: string | null
+          suspended_by: string | null
+          user_id: string
+        }
+        Insert: {
+          approved_at?: string | null
+          approved_by?: string | null
+          created_at?: string
+          email: string
+          id?: string
+          last_sign_in_at?: string | null
+          status?: Database["public"]["Enums"]["user_status"]
+          suspended_at?: string | null
+          suspended_by?: string | null
+          user_id: string
+        }
+        Update: {
+          approved_at?: string | null
+          approved_by?: string | null
+          created_at?: string
+          email?: string
+          id?: string
+          last_sign_in_at?: string | null
+          status?: Database["public"]["Enums"]["user_status"]
+          suspended_at?: string | null
+          suspended_by?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -227,6 +266,11 @@ export type Database = {
         | "Lucro"
       expense_recurrence: "Mensal" | "Parcelado" | "Único" | "Anual"
       financial_status: "Planejado" | "Pago"
+      user_status:
+        | "pending_verification"
+        | "verified"
+        | "approved"
+        | "suspended"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -366,6 +410,12 @@ export const Constants = {
       ],
       expense_recurrence: ["Mensal", "Parcelado", "Único", "Anual"],
       financial_status: ["Planejado", "Pago"],
+      user_status: [
+        "pending_verification",
+        "verified",
+        "approved",
+        "suspended",
+      ],
     },
   },
 } as const
