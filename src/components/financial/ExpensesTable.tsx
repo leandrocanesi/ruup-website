@@ -20,8 +20,8 @@ import {
 } from "@/components/ui/table";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { CalendarIcon, ExternalLink, Plus, Trash2 } from "lucide-react";
-import { format, startOfMonth, endOfMonth, startOfYear, endOfYear } from "date-fns";
+import { CalendarIcon, ExternalLink, Plus, Trash2, Copy } from "lucide-react";
+import { format, startOfMonth, endOfMonth, startOfYear, endOfYear, addMonths, isSameDay } from "date-fns";
 import { DateRange } from "react-day-picker";
 import { ptBR } from "date-fns/locale";
 import { toast } from "sonner";
@@ -177,6 +177,105 @@ export function ExpensesTable({
     });
   };
 
+  const updateInstallmentInDescription = (description: string): string => {
+    const installmentPattern = /(\d{1,2})\/(\d{1,2})/g;
+    
+    return description.replace(installmentPattern, (match, current, total) => {
+      const currentNum = parseInt(current, 10);
+      const totalNum = parseInt(total, 10);
+      
+      if (currentNum < totalNum) {
+        const newCurrent = (currentNum + 1).toString().padStart(current.length, '0');
+        return `${newCurrent}/${total}`;
+      }
+      
+      return match;
+    });
+  };
+
+  const handleReplicateMonthlyExpenses = async () => {
+    if (filterType !== 'month') {
+      toast.error("Esta função só está disponível na visão mensal");
+      return;
+    }
+
+    const expensesToReplicate = expenses?.filter(
+      exp => exp.recurrence === "Mensal" || exp.recurrence === "Parcelado"
+    );
+
+    if (!expensesToReplicate || expensesToReplicate.length === 0) {
+      toast.info("Nenhuma despesa mensal ou parcelada encontrada para replicar");
+      return;
+    }
+
+    const nextMonth = addMonths(selectedMonth, 1);
+    const nextMonthStart = formatDateForDB(startOfMonth(nextMonth));
+    const nextMonthEnd = formatDateForDB(endOfMonth(nextMonth));
+
+    const { data: existingExpenses } = await supabase
+      .from("expenses")
+      .select("description, due_date")
+      .gte("due_date", nextMonthStart)
+      .lte("due_date", nextMonthEnd);
+
+    const newExpenses = [];
+    const duplicates = [];
+
+    for (const expense of expensesToReplicate) {
+      const currentDueDate = parseDateFromDB(expense.due_date)!;
+      const newDueDate = addMonths(currentDueDate, 1);
+      
+      let newDescription = expense.description;
+      if (expense.recurrence === "Parcelado") {
+        newDescription = updateInstallmentInDescription(expense.description);
+      }
+
+      const isDuplicate = existingExpenses?.some(
+        ex => ex.description === newDescription && 
+        isSameDay(parseDateFromDB(ex.due_date)!, newDueDate)
+      );
+
+      if (isDuplicate) {
+        duplicates.push(expense.description);
+        continue;
+      }
+
+      newExpenses.push({
+        due_date: formatDateForDB(newDueDate),
+        amount: expense.amount,
+        description: newDescription,
+        recurrence: expense.recurrence,
+        category: expense.category,
+        status: "Planejado",
+        payment_date: null,
+        receipt_url: null,
+      });
+    }
+
+    if (newExpenses.length > 0) {
+      const { error } = await supabase
+        .from("expenses")
+        .insert(newExpenses);
+
+      if (error) {
+        toast.error("Erro ao replicar despesas");
+        return;
+      }
+
+      toast.success(
+        `${newExpenses.length} despesa(s) replicada(s) para ${format(nextMonth, "MMMM/yyyy", { locale: ptBR })}`
+      );
+      
+      queryClient.invalidateQueries({ queryKey: ["expenses"] });
+    }
+
+    if (duplicates.length > 0) {
+      toast.warning(
+        `${duplicates.length} despesa(s) já existem no próximo mês: ${duplicates.join(", ")}`
+      );
+    }
+  };
+
   const formatCurrency = (value: number) => {
     return new Intl.NumberFormat("pt-BR", {
       style: "currency",
@@ -190,10 +289,22 @@ export function ExpensesTable({
 
   return (
     <div className="space-y-4">
-      <Button onClick={handleAddNew} className="w-full sm:w-auto">
-        <Plus className="mr-2 h-4 w-4" />
-        Nova Despesa
-      </Button>
+      <div className="flex gap-2">
+        <Button onClick={handleAddNew} className="w-full sm:w-auto">
+          <Plus className="mr-2 h-4 w-4" />
+          Nova Despesa
+        </Button>
+        
+        <Button 
+          onClick={handleReplicateMonthlyExpenses} 
+          variant="outline"
+          className="w-full sm:w-auto"
+          disabled={filterType !== 'month'}
+        >
+          <Copy className="mr-2 h-4 w-4" />
+          Replicar Despesas Mensais
+        </Button>
+      </div>
 
       <div className="border rounded-lg">
         <Table>
