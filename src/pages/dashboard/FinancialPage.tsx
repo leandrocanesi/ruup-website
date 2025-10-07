@@ -8,7 +8,7 @@ import { MonthlyTabsNavigator } from "@/components/financial/MonthlyTabsNavigato
 
 export default function FinancialPage() {
   const [selectedMonth, setSelectedMonth] = useState<Date>(new Date());
-  const [filterType, setFilterType] = useState<'month' | 'year' | 'future'>('month');
+  const [filterType, setFilterType] = useState<'month' | 'year' | 'future'>('year');
   const [customDateRange, setCustomDateRange] = useState<DateRange | undefined>();
 
   const handleViewTypeChange = (type: 'month' | 'year' | 'future', range?: DateRange) => {
