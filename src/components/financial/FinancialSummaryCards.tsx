@@ -2,35 +2,65 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { DollarSign, TrendingUp, TrendingDown, Wallet } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { DateRange } from "react-day-picker";
 
-export function FinancialSummaryCards() {
+interface FinancialSummaryCardsProps {
+  dateRange: DateRange | undefined;
+}
+
+export function FinancialSummaryCards({ dateRange }: FinancialSummaryCardsProps) {
   const { data: expenses } = useQuery({
-    queryKey: ["expenses"],
+    queryKey: ["expenses", dateRange],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from("expenses")
-        .select("*");
+      let query = supabase.from("expenses").select("*");
+      
+      if (dateRange?.from) {
+        query = query.gte('due_date', dateRange.from.toISOString().split('T')[0]);
+      }
+      if (dateRange?.to) {
+        query = query.lte('due_date', dateRange.to.toISOString().split('T')[0]);
+      }
+      
+      const { data, error } = await query;
       if (error) throw error;
       return data;
     },
   });
 
   const { data: revenues } = useQuery({
-    queryKey: ["revenues"],
+    queryKey: ["revenues", dateRange],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from("revenues")
-        .select("*");
+      let query = supabase.from("revenues").select("*");
+      
+      if (dateRange?.from) {
+        query = query.gte('due_date', dateRange.from.toISOString().split('T')[0]);
+      }
+      if (dateRange?.to) {
+        query = query.lte('due_date', dateRange.to.toISOString().split('T')[0]);
+      }
+      
+      const { data, error } = await query;
       if (error) throw error;
       return data;
     },
   });
 
-  const totalRevenues = revenues?.reduce((sum, r) => sum + Number(r.amount), 0) || 0;
-  const totalExpenses = expenses?.reduce((sum, e) => sum + Number(e.amount), 0) || 0;
-  const balance = totalRevenues - totalExpenses;
-  
+  // Receitas pagas (valor principal)
   const paidRevenues = revenues?.filter(r => r.status === "Pago").reduce((sum, r) => sum + Number(r.amount), 0) || 0;
+  
+  // Previsão total de receitas (pagas + planejadas)
+  const forecastRevenues = revenues?.reduce((sum, r) => sum + Number(r.amount), 0) || 0;
+  
+  // Despesas pagas (valor principal)
+  const paidExpenses = expenses?.filter(e => e.status === "Pago").reduce((sum, e) => sum + Number(e.amount), 0) || 0;
+  
+  // Previsão total de despesas (pagas + planejadas)
+  const forecastExpenses = expenses?.reduce((sum, e) => sum + Number(e.amount), 0) || 0;
+  
+  // Saldo (apenas valores pagos)
+  const balance = paidRevenues - paidExpenses;
+  
+  // Receitas planejadas (aguardando pagamento)
   const plannedRevenues = revenues?.filter(r => r.status === "Planejado").reduce((sum, r) => sum + Number(r.amount), 0) || 0;
 
   const formatCurrency = (value: number) => {
@@ -48,9 +78,9 @@ export function FinancialSummaryCards() {
           <TrendingUp className="h-4 w-4 text-green-600" />
         </CardHeader>
         <CardContent>
-          <div className="text-2xl font-bold text-green-600">{formatCurrency(totalRevenues)}</div>
+          <div className="text-2xl font-bold text-green-600">{formatCurrency(paidRevenues)}</div>
           <p className="text-xs text-muted-foreground">
-            Pagas: {formatCurrency(paidRevenues)}
+            Previsão: {formatCurrency(forecastRevenues)}
           </p>
         </CardContent>
       </Card>
@@ -61,9 +91,9 @@ export function FinancialSummaryCards() {
           <TrendingDown className="h-4 w-4 text-red-600" />
         </CardHeader>
         <CardContent>
-          <div className="text-2xl font-bold text-red-600">{formatCurrency(totalExpenses)}</div>
+          <div className="text-2xl font-bold text-red-600">{formatCurrency(paidExpenses)}</div>
           <p className="text-xs text-muted-foreground">
-            {expenses?.length || 0} lançamentos
+            Previsão: {formatCurrency(forecastExpenses)}
           </p>
         </CardContent>
       </Card>
@@ -78,7 +108,7 @@ export function FinancialSummaryCards() {
             {formatCurrency(balance)}
           </div>
           <p className="text-xs text-muted-foreground">
-            Receitas - Despesas
+            Receitas Pagas - Despesas Pagas
           </p>
         </CardContent>
       </Card>
