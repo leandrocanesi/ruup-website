@@ -24,16 +24,11 @@ import {
 } from "@/components/ui/sidebar";
 import { Button } from "@/components/ui/button";
 
-const menuItems = [
+const activeMenuItems = [
   {
     title: "Gestão de Leads",
     url: "/dashboard/leads",
     icon: Users,
-  },
-  {
-    title: "Dashboard Principal",
-    url: "/dashboard/main",
-    icon: BarChart3,
   },
   {
     title: "Financeiro",
@@ -41,14 +36,22 @@ const menuItems = [
     icon: DollarSign,
   },
   {
-    title: "NPS",
-    url: "/dashboard/nps",
-    icon: Heart,
-  },
-  {
     title: "Usuários",
     url: "/dashboard/users",
     icon: UserCog,
+  },
+];
+
+const comingSoonItems = [
+  {
+    title: "Dashboard Principal",
+    url: "/dashboard/main",
+    icon: BarChart3,
+  },
+  {
+    title: "NPS",
+    url: "/dashboard/nps",
+    icon: Heart,
   },
   {
     title: "Tarefas",
@@ -87,13 +90,40 @@ export function AppSidebar() {
           <SidebarGroupLabel>Navegação</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {menuItems.map((item) => (
+              {activeMenuItems.map((item) => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton asChild>
                     <NavLink
                       to={item.url}
                       className={({ isActive }) =>
                         `flex items-center gap-3 rounded-lg px-3 py-2 transition-all hover:text-primary ${
+                          isActive
+                            ? "bg-muted text-primary font-medium"
+                            : "text-muted-foreground hover:text-primary"
+                        }`
+                      }
+                    >
+                      <item.icon className="h-4 w-4" />
+                      {!collapsed && <span>{item.title}</span>}
+                    </NavLink>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
+        <SidebarGroup>
+          <SidebarGroupLabel>Em Breve</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {comingSoonItems.map((item) => (
+                <SidebarMenuItem key={item.title}>
+                  <SidebarMenuButton asChild>
+                    <NavLink
+                      to={item.url}
+                      className={({ isActive }) =>
+                        `flex items-center gap-3 rounded-lg px-3 py-2 transition-all opacity-60 ${
                           isActive
                             ? "bg-muted text-primary font-medium"
                             : "text-muted-foreground hover:text-primary"
