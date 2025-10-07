@@ -15,6 +15,15 @@ export default function FinancialPage() {
   });
 
   const [selectedMonth, setSelectedMonth] = useState<Date>(new Date());
+  const [filterType, setFilterType] = useState<'month' | 'year' | 'future'>('month');
+  const [customDateRange, setCustomDateRange] = useState<DateRange | undefined>();
+
+  const handleViewTypeChange = (type: 'month' | 'year' | 'future', range?: DateRange) => {
+    setFilterType(type);
+    if (range) {
+      setCustomDateRange(range);
+    }
+  };
 
   return (
     <div className="space-y-6">
@@ -32,7 +41,11 @@ export default function FinancialPage() {
 
       <MonthlyTabsNavigator 
         selectedMonth={selectedMonth} 
-        onMonthChange={setSelectedMonth} 
+        onMonthChange={(date) => {
+          setSelectedMonth(date);
+          setFilterType('month');
+        }}
+        onViewTypeChange={handleViewTypeChange}
       />
 
       <Tabs defaultValue="revenues" className="w-full">
@@ -42,11 +55,19 @@ export default function FinancialPage() {
         </TabsList>
         
         <TabsContent value="revenues" className="mt-6">
-          <RevenuesTable selectedMonth={selectedMonth} />
+          <RevenuesTable 
+            selectedMonth={selectedMonth}
+            filterType={filterType}
+            customDateRange={customDateRange}
+          />
         </TabsContent>
         
         <TabsContent value="expenses" className="mt-6">
-          <ExpensesTable selectedMonth={selectedMonth} />
+          <ExpensesTable 
+            selectedMonth={selectedMonth}
+            filterType={filterType}
+            customDateRange={customDateRange}
+          />
         </TabsContent>
       </Tabs>
     </div>

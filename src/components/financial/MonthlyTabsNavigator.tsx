@@ -9,19 +9,24 @@ import { Calendar } from "@/components/ui/calendar";
 import { ptBR } from "@/lib/date-locale";
 import { cn } from "@/lib/utils";
 
+type ViewType = 'month' | 'year' | 'future';
+
 interface MonthlyTabsNavigatorProps {
   selectedMonth: Date;
   onMonthChange: (date: Date) => void;
+  onViewTypeChange?: (type: ViewType, range?: DateRange) => void;
   onCustomRangeSelect?: (range: DateRange) => void;
 }
 
 export function MonthlyTabsNavigator({ 
   selectedMonth, 
   onMonthChange,
+  onViewTypeChange,
   onCustomRangeSelect 
 }: MonthlyTabsNavigatorProps) {
   const [customRange, setCustomRange] = useState<DateRange | undefined>();
   const [isPopoverOpen, setIsPopoverOpen] = useState(false);
+  const [activeView, setActiveView] = useState<ViewType>('month');
 
   // Gerar os últimos 6 meses
   const generateLast6Months = () => {
@@ -41,6 +46,25 @@ export function MonthlyTabsNavigator({
   };
 
   const months = generateLast6Months();
+
+  const specialTabs = [
+    { 
+      label: "2025", 
+      type: 'year' as ViewType,
+      getValue: () => ({
+        from: startOfYear(new Date()),
+        to: endOfYear(new Date())
+      })
+    },
+    { 
+      label: "FUTUROS", 
+      type: 'future' as ViewType,
+      getValue: () => ({
+        from: new Date(),
+        to: new Date(2099, 11, 31)
+      })
+    }
+  ];
 
   const quickPeriods = [
     { 
@@ -99,13 +123,17 @@ export function MonthlyTabsNavigator({
       <div className="flex-1 flex gap-1">
         {months.map((month) => {
           const isActive = 
+            activeView === 'month' &&
             month.date.getMonth() === selectedMonth.getMonth() &&
             month.date.getFullYear() === selectedMonth.getFullYear();
           
           return (
             <button
               key={month.label}
-              onClick={() => onMonthChange(month.date)}
+              onClick={() => {
+                setActiveView('month');
+                onMonthChange(month.date);
+              }}
               className={cn(
                 "px-4 py-2 text-sm font-medium transition-colors",
                 "hover:bg-muted/50 rounded-t-md",
@@ -115,6 +143,34 @@ export function MonthlyTabsNavigator({
               )}
             >
               {month.label}
+            </button>
+          );
+        })}
+
+        {/* Separador visual */}
+        <div className="w-px h-8 bg-border mx-2" />
+
+        {/* Tabs especiais: 2025 e FUTUROS */}
+        {specialTabs.map((tab) => {
+          const isActive = activeView === tab.type;
+          
+          return (
+            <button
+              key={tab.label}
+              onClick={() => {
+                setActiveView(tab.type);
+                const range = tab.getValue();
+                onViewTypeChange?.(tab.type, range);
+              }}
+              className={cn(
+                "px-4 py-2 text-sm font-medium transition-colors",
+                "hover:bg-muted/50 rounded-t-md",
+                isActive 
+                  ? "bg-background border-b-2 border-primary text-foreground" 
+                  : "text-muted-foreground"
+              )}
+            >
+              {tab.label}
             </button>
           );
         })}

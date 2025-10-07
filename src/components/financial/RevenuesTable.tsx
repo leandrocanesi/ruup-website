@@ -21,7 +21,8 @@ import {
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { CalendarIcon, Plus, Trash2, UserPlus } from "lucide-react";
-import { format, startOfMonth, endOfMonth } from "date-fns";
+import { format, startOfMonth, endOfMonth, startOfYear, endOfYear } from "date-fns";
+import { DateRange } from "react-day-picker";
 import { ptBR } from "date-fns/locale";
 import { toast } from "sonner";
 import { cn, formatDateForDB, parseDateFromDB } from "@/lib/utils";
@@ -29,29 +30,57 @@ import { ClientDialog } from "./ClientDialog";
 
 interface RevenuesTableProps {
   selectedMonth: Date;
+  filterType?: 'month' | 'year' | 'future';
+  customDateRange?: DateRange;
 }
 
-export function RevenuesTable({ selectedMonth }: RevenuesTableProps) {
+export function RevenuesTable({ 
+  selectedMonth, 
+  filterType = 'month',
+  customDateRange 
+}: RevenuesTableProps) {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editData, setEditData] = useState<any>({});
   const [clientDialogOpen, setClientDialogOpen] = useState(false);
   const queryClient = useQueryClient();
 
-  const monthStart = formatDateForDB(startOfMonth(selectedMonth));
-  const monthEnd = formatDateForDB(endOfMonth(selectedMonth));
+  // Determinar o range baseado no tipo de filtro
+  let dateStart: string | undefined;
+  let dateEnd: string | undefined;
+
+  if (filterType === 'month') {
+    dateStart = formatDateForDB(startOfMonth(selectedMonth));
+    dateEnd = formatDateForDB(endOfMonth(selectedMonth));
+  } else if (filterType === 'year') {
+    dateStart = formatDateForDB(startOfYear(new Date()));
+    dateEnd = formatDateForDB(endOfYear(new Date()));
+  } else if (filterType === 'future') {
+    dateStart = formatDateForDB(new Date());
+    dateEnd = formatDateForDB(new Date(2099, 11, 31));
+  } else if (customDateRange?.from && customDateRange?.to) {
+    dateStart = formatDateForDB(customDateRange.from);
+    dateEnd = formatDateForDB(customDateRange.to);
+  }
 
   const { data: revenues, isLoading } = useQuery({
-    queryKey: ["revenues-table", monthStart, monthEnd],
+    queryKey: ["revenues-table", filterType, dateStart, dateEnd],
     queryFn: async () => {
-      const { data, error } = await supabase
+      let query = supabase
         .from("revenues")
         .select(`
           *,
           client:clients(id, name)
         `)
-        .gte("due_date", monthStart)
-        .lte("due_date", monthEnd)
         .order("due_date", { ascending: false });
+
+      if (dateStart) {
+        query = query.gte("due_date", dateStart);
+      }
+      if (dateEnd) {
+        query = query.lte("due_date", dateEnd);
+      }
+
+      const { data, error } = await query;
       if (error) throw error;
       return data;
     },
