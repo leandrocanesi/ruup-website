@@ -116,10 +116,16 @@ export function RevenuesTable() {
   };
 
   const handleSave = () => {
+    // Garantir consistência entre payment_date e status
+    const consistentData = {
+      ...editData,
+      status: editData.payment_date ? "Pago" : "Planejado"
+    };
+    
     if (editingId === "new") {
-      createMutation.mutate(editData);
+      createMutation.mutate(consistentData);
     } else if (editingId) {
-      updateMutation.mutate({ id: editingId, updates: editData });
+      updateMutation.mutate({ id: editingId, updates: consistentData });
     }
   };
 
@@ -220,7 +226,11 @@ export function RevenuesTable() {
                         mode="single"
                         selected={editData.payment_date ? new Date(editData.payment_date) : undefined}
                         onSelect={(date) =>
-                          setEditData({ ...editData, payment_date: date?.toISOString().split("T")[0] })
+                          setEditData({ 
+                            ...editData, 
+                            payment_date: date?.toISOString().split("T")[0],
+                            status: date ? "Pago" : "Planejado"
+                          })
                         }
                         className={cn("p-3 pointer-events-auto")}
                       />
@@ -349,7 +359,11 @@ export function RevenuesTable() {
                             mode="single"
                             selected={editData.payment_date ? new Date(editData.payment_date) : undefined}
                             onSelect={(date) =>
-                              setEditData({ ...editData, payment_date: date?.toISOString().split("T")[0] })
+                              setEditData({ 
+                                ...editData, 
+                                payment_date: date?.toISOString().split("T")[0],
+                                status: date ? "Pago" : "Planejado"
+                              })
                             }
                             className={cn("p-3 pointer-events-auto")}
                           />
