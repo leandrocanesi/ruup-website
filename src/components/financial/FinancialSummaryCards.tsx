@@ -4,22 +4,41 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { DateRange } from "react-day-picker";
 import { formatDateForDB } from "@/lib/utils";
+import { startOfMonth, endOfMonth, startOfYear, endOfYear } from "date-fns";
 
 interface FinancialSummaryCardsProps {
-  dateRange: DateRange | undefined;
+  selectedMonth: Date;
+  filterType: 'month' | 'year' | 'future';
+  customDateRange?: DateRange;
 }
 
-export function FinancialSummaryCards({ dateRange }: FinancialSummaryCardsProps) {
+export function FinancialSummaryCards({ selectedMonth, filterType, customDateRange }: FinancialSummaryCardsProps) {
+  let dateStart: string | undefined;
+  let dateEnd: string | undefined;
+
+  if (filterType === 'month') {
+    dateStart = formatDateForDB(startOfMonth(selectedMonth));
+    dateEnd = formatDateForDB(endOfMonth(selectedMonth));
+  } else if (filterType === 'year') {
+    dateStart = formatDateForDB(startOfYear(new Date()));
+    dateEnd = formatDateForDB(endOfYear(new Date()));
+  } else if (filterType === 'future') {
+    dateStart = formatDateForDB(new Date());
+    dateEnd = formatDateForDB(new Date(2099, 11, 31));
+  } else if (customDateRange?.from && customDateRange?.to) {
+    dateStart = formatDateForDB(customDateRange.from);
+    dateEnd = formatDateForDB(customDateRange.to);
+  }
   const { data: expenses } = useQuery({
-    queryKey: ["expenses-summary", dateRange],
+    queryKey: ["expenses-summary", dateStart, dateEnd],
     queryFn: async () => {
       let query = supabase.from("expenses").select("*");
       
-      if (dateRange?.from) {
-        query = query.gte('due_date', formatDateForDB(dateRange.from));
+      if (dateStart) {
+        query = query.gte('due_date', dateStart);
       }
-      if (dateRange?.to) {
-        query = query.lte('due_date', formatDateForDB(dateRange.to));
+      if (dateEnd) {
+        query = query.lte('due_date', dateEnd);
       }
       
       const { data, error } = await query;
@@ -29,15 +48,15 @@ export function FinancialSummaryCards({ dateRange }: FinancialSummaryCardsProps)
   });
 
   const { data: revenues } = useQuery({
-    queryKey: ["revenues-summary", dateRange],
+    queryKey: ["revenues-summary", dateStart, dateEnd],
     queryFn: async () => {
       let query = supabase.from("revenues").select("*");
       
-      if (dateRange?.from) {
-        query = query.gte('due_date', formatDateForDB(dateRange.from));
+      if (dateStart) {
+        query = query.gte('due_date', dateStart);
       }
-      if (dateRange?.to) {
-        query = query.lte('due_date', formatDateForDB(dateRange.to));
+      if (dateEnd) {
+        query = query.lte('due_date', dateEnd);
       }
       
       const { data, error } = await query;

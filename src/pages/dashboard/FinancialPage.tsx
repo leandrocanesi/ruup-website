@@ -1,19 +1,12 @@
 import { useState } from "react";
-import { startOfYear, endOfYear } from "date-fns";
 import { DateRange } from "react-day-picker";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { FinancialSummaryCards } from "@/components/financial/FinancialSummaryCards";
 import { ExpensesTable } from "@/components/financial/ExpensesTable";
 import { RevenuesTable } from "@/components/financial/RevenuesTable";
-import { DateRangePicker } from "@/components/financial/DateRangePicker";
 import { MonthlyTabsNavigator } from "@/components/financial/MonthlyTabsNavigator";
 
 export default function FinancialPage() {
-  const [dateRange, setDateRange] = useState<DateRange | undefined>({
-    from: startOfYear(new Date()),
-    to: endOfYear(new Date()),
-  });
-
   const [selectedMonth, setSelectedMonth] = useState<Date>(new Date());
   const [filterType, setFilterType] = useState<'month' | 'year' | 'future'>('month');
   const [customDateRange, setCustomDateRange] = useState<DateRange | undefined>();
@@ -27,17 +20,18 @@ export default function FinancialPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-start">
-        <div>
-          <h1 className="text-2xl font-bold text-foreground">Financeiro</h1>
-          <p className="text-muted-foreground">
-            Controle financeiro e relatórios de receita e despesas
-          </p>
-        </div>
-        <DateRangePicker dateRange={dateRange} onDateRangeChange={setDateRange} />
+      <div>
+        <h1 className="text-2xl font-bold text-foreground">Financeiro</h1>
+        <p className="text-muted-foreground">
+          Controle financeiro e relatórios de receita e despesas
+        </p>
       </div>
 
-      <FinancialSummaryCards dateRange={dateRange} />
+      <FinancialSummaryCards 
+        selectedMonth={selectedMonth}
+        filterType={filterType}
+        customDateRange={customDateRange}
+      />
 
       <MonthlyTabsNavigator 
         selectedMonth={selectedMonth} 
