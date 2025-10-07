@@ -17,6 +17,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
+  TableFooter,
 } from "@/components/ui/table";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -536,6 +537,19 @@ export function RevenuesTable({
               </TableRow>
             ))}
           </TableBody>
+          <TableFooter>
+            <TableRow>
+              <TableCell colSpan={3} className="text-right font-semibold">
+                Total Geral:
+              </TableCell>
+              <TableCell className="font-bold text-lg">
+                {formatCurrency(
+                  revenues?.reduce((sum, revenue) => sum + Number(revenue.amount), 0) || 0
+                )}
+              </TableCell>
+              <TableCell colSpan={5}></TableCell>
+            </TableRow>
+          </TableFooter>
         </Table>
       </div>
     </div>
