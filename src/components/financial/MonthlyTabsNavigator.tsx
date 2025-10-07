@@ -115,6 +115,7 @@ export function MonthlyTabsNavigator({
     const range = period.getValue();
     setCustomRange(range);
     onCustomRangeSelect?.(range);
+    setIsPopoverOpen(false);
   };
 
   return (
@@ -212,8 +213,9 @@ export function MonthlyTabsNavigator({
               selected={customRange}
               onSelect={(range) => {
                 setCustomRange(range);
-                if (range) {
+                if (range?.from && range?.to) {
                   onCustomRangeSelect?.(range);
+                  setIsPopoverOpen(false);
                 }
               }}
               numberOfMonths={2}

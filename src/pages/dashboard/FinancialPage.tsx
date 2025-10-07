@@ -18,6 +18,11 @@ export default function FinancialPage() {
     }
   };
 
+  const handleCustomRangeSelect = (range: DateRange) => {
+    setCustomDateRange(range);
+    setFilterType('month');
+  };
+
   return (
     <div className="space-y-6">
       <div>
@@ -40,6 +45,7 @@ export default function FinancialPage() {
           setFilterType('month');
         }}
         onViewTypeChange={handleViewTypeChange}
+        onCustomRangeSelect={handleCustomRangeSelect}
       />
 
       <Tabs defaultValue="revenues" className="w-full">
