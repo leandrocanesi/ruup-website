@@ -21,20 +21,27 @@ import {
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { CalendarIcon, Plus, Trash2, UserPlus } from "lucide-react";
-import { format } from "date-fns";
+import { format, startOfMonth, endOfMonth } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { toast } from "sonner";
 import { cn, formatDateForDB, parseDateFromDB } from "@/lib/utils";
 import { ClientDialog } from "./ClientDialog";
 
-export function RevenuesTable() {
+interface RevenuesTableProps {
+  selectedMonth: Date;
+}
+
+export function RevenuesTable({ selectedMonth }: RevenuesTableProps) {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editData, setEditData] = useState<any>({});
   const [clientDialogOpen, setClientDialogOpen] = useState(false);
   const queryClient = useQueryClient();
 
+  const monthStart = formatDateForDB(startOfMonth(selectedMonth));
+  const monthEnd = formatDateForDB(endOfMonth(selectedMonth));
+
   const { data: revenues, isLoading } = useQuery({
-    queryKey: ["revenues"],
+    queryKey: ["revenues-table", monthStart, monthEnd],
     queryFn: async () => {
       const { data, error } = await supabase
         .from("revenues")
@@ -42,6 +49,8 @@ export function RevenuesTable() {
           *,
           client:clients(id, name)
         `)
+        .gte("due_date", monthStart)
+        .lte("due_date", monthEnd)
         .order("due_date", { ascending: false });
       if (error) throw error;
       return data;

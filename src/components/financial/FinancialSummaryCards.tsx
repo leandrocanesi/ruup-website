@@ -3,6 +3,7 @@ import { DollarSign, TrendingUp, TrendingDown, Wallet } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { DateRange } from "react-day-picker";
+import { formatDateForDB } from "@/lib/utils";
 
 interface FinancialSummaryCardsProps {
   dateRange: DateRange | undefined;
@@ -10,15 +11,15 @@ interface FinancialSummaryCardsProps {
 
 export function FinancialSummaryCards({ dateRange }: FinancialSummaryCardsProps) {
   const { data: expenses } = useQuery({
-    queryKey: ["expenses", dateRange],
+    queryKey: ["expenses-summary", dateRange],
     queryFn: async () => {
       let query = supabase.from("expenses").select("*");
       
       if (dateRange?.from) {
-        query = query.gte('due_date', dateRange.from.toISOString().split('T')[0]);
+        query = query.gte('due_date', formatDateForDB(dateRange.from));
       }
       if (dateRange?.to) {
-        query = query.lte('due_date', dateRange.to.toISOString().split('T')[0]);
+        query = query.lte('due_date', formatDateForDB(dateRange.to));
       }
       
       const { data, error } = await query;
@@ -28,15 +29,15 @@ export function FinancialSummaryCards({ dateRange }: FinancialSummaryCardsProps)
   });
 
   const { data: revenues } = useQuery({
-    queryKey: ["revenues", dateRange],
+    queryKey: ["revenues-summary", dateRange],
     queryFn: async () => {
       let query = supabase.from("revenues").select("*");
       
       if (dateRange?.from) {
-        query = query.gte('due_date', dateRange.from.toISOString().split('T')[0]);
+        query = query.gte('due_date', formatDateForDB(dateRange.from));
       }
       if (dateRange?.to) {
-        query = query.lte('due_date', dateRange.to.toISOString().split('T')[0]);
+        query = query.lte('due_date', formatDateForDB(dateRange.to));
       }
       
       const { data, error } = await query;

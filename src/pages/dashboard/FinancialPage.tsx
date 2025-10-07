@@ -6,12 +6,15 @@ import { FinancialSummaryCards } from "@/components/financial/FinancialSummaryCa
 import { ExpensesTable } from "@/components/financial/ExpensesTable";
 import { RevenuesTable } from "@/components/financial/RevenuesTable";
 import { DateRangePicker } from "@/components/financial/DateRangePicker";
+import { MonthNavigator } from "@/components/financial/MonthNavigator";
 
 export default function FinancialPage() {
   const [dateRange, setDateRange] = useState<DateRange | undefined>({
     from: startOfYear(new Date()),
     to: endOfYear(new Date()),
   });
+
+  const [selectedMonth, setSelectedMonth] = useState<Date>(new Date());
 
   return (
     <div className="space-y-6">
@@ -27,6 +30,11 @@ export default function FinancialPage() {
 
       <FinancialSummaryCards dateRange={dateRange} />
 
+      <MonthNavigator 
+        selectedMonth={selectedMonth} 
+        onMonthChange={setSelectedMonth} 
+      />
+
       <Tabs defaultValue="revenues" className="w-full">
         <TabsList className="grid w-full max-w-md grid-cols-2">
           <TabsTrigger value="revenues">Receitas</TabsTrigger>
@@ -34,11 +42,11 @@ export default function FinancialPage() {
         </TabsList>
         
         <TabsContent value="revenues" className="mt-6">
-          <RevenuesTable />
+          <RevenuesTable selectedMonth={selectedMonth} />
         </TabsContent>
         
         <TabsContent value="expenses" className="mt-6">
-          <ExpensesTable />
+          <ExpensesTable selectedMonth={selectedMonth} />
         </TabsContent>
       </Tabs>
     </div>

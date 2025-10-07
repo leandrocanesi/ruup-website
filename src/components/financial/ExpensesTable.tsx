@@ -21,7 +21,7 @@ import {
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { CalendarIcon, ExternalLink, Plus, Trash2 } from "lucide-react";
-import { format } from "date-fns";
+import { format, startOfMonth, endOfMonth } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { toast } from "sonner";
 import { cn, formatDateForDB, parseDateFromDB } from "@/lib/utils";
@@ -39,17 +39,26 @@ const EXPENSE_CATEGORIES = [
 
 const RECURRENCE_OPTIONS = ["Mensal", "Parcelado", "Único", "Anual"];
 
-export function ExpensesTable() {
+interface ExpensesTableProps {
+  selectedMonth: Date;
+}
+
+export function ExpensesTable({ selectedMonth }: ExpensesTableProps) {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editData, setEditData] = useState<any>({});
   const queryClient = useQueryClient();
 
+  const monthStart = formatDateForDB(startOfMonth(selectedMonth));
+  const monthEnd = formatDateForDB(endOfMonth(selectedMonth));
+
   const { data: expenses, isLoading } = useQuery({
-    queryKey: ["expenses"],
+    queryKey: ["expenses-table", monthStart, monthEnd],
     queryFn: async () => {
       const { data, error } = await supabase
         .from("expenses")
         .select("*")
+        .gte("due_date", monthStart)
+        .lte("due_date", monthEnd)
         .order("due_date", { ascending: false });
       if (error) throw error;
       return data;
