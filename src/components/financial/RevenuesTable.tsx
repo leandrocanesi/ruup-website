@@ -24,7 +24,7 @@ import { CalendarIcon, Plus, Trash2, UserPlus } from "lucide-react";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { toast } from "sonner";
-import { cn } from "@/lib/utils";
+import { cn, formatDateForDB, parseDateFromDB } from "@/lib/utils";
 import { ClientDialog } from "./ClientDialog";
 
 export function RevenuesTable() {
@@ -137,7 +137,7 @@ export function RevenuesTable() {
   const handleAddNew = () => {
     setEditingId("new");
     setEditData({
-      due_date: new Date().toISOString().split("T")[0],
+      due_date: formatDateForDB(new Date()),
       amount: 0,
       client_id: clients?.[0]?.id || "",
       project: "",
@@ -198,15 +198,15 @@ export function RevenuesTable() {
                     <PopoverTrigger asChild>
                       <Button variant="outline" size="sm">
                         <CalendarIcon className="mr-2 h-4 w-4" />
-                        {editData.due_date ? format(new Date(editData.due_date), "dd/MM/yyyy", { locale: ptBR }) : "Selecione"}
+                        {editData.due_date ? format(parseDateFromDB(editData.due_date)!, "dd/MM/yyyy", { locale: ptBR }) : "Selecione"}
                       </Button>
                     </PopoverTrigger>
                     <PopoverContent className="w-auto p-0">
                       <Calendar
                         mode="single"
-                        selected={editData.due_date ? new Date(editData.due_date) : undefined}
+                        selected={parseDateFromDB(editData.due_date)}
                         onSelect={(date) =>
-                          setEditData({ ...editData, due_date: date?.toISOString().split("T")[0] })
+                          setEditData({ ...editData, due_date: formatDateForDB(date) })
                         }
                         className={cn("p-3 pointer-events-auto")}
                       />
@@ -218,17 +218,17 @@ export function RevenuesTable() {
                     <PopoverTrigger asChild>
                       <Button variant="outline" size="sm">
                         <CalendarIcon className="mr-2 h-4 w-4" />
-                        {editData.payment_date ? format(new Date(editData.payment_date), "dd/MM/yyyy", { locale: ptBR }) : "Opcional"}
+                        {editData.payment_date ? format(parseDateFromDB(editData.payment_date)!, "dd/MM/yyyy", { locale: ptBR }) : "Opcional"}
                       </Button>
                     </PopoverTrigger>
                     <PopoverContent className="w-auto p-0">
                       <Calendar
                         mode="single"
-                        selected={editData.payment_date ? new Date(editData.payment_date) : undefined}
+                        selected={parseDateFromDB(editData.payment_date)}
                         onSelect={(date) =>
                           setEditData({ 
                             ...editData, 
-                            payment_date: date?.toISOString().split("T")[0],
+                            payment_date: formatDateForDB(date),
                             status: date ? "Pago" : "Planejado"
                           })
                         }
@@ -242,15 +242,15 @@ export function RevenuesTable() {
                     <PopoverTrigger asChild>
                       <Button variant="outline" size="sm">
                         <CalendarIcon className="mr-2 h-4 w-4" />
-                        {editData.invoice_date ? format(new Date(editData.invoice_date), "dd/MM/yyyy", { locale: ptBR }) : "Opcional"}
+                        {editData.invoice_date ? format(parseDateFromDB(editData.invoice_date)!, "dd/MM/yyyy", { locale: ptBR }) : "Opcional"}
                       </Button>
                     </PopoverTrigger>
                     <PopoverContent className="w-auto p-0">
                       <Calendar
                         mode="single"
-                        selected={editData.invoice_date ? new Date(editData.invoice_date) : undefined}
+                        selected={parseDateFromDB(editData.invoice_date)}
                         onSelect={(date) =>
-                          setEditData({ ...editData, invoice_date: date?.toISOString().split("T")[0] })
+                          setEditData({ ...editData, invoice_date: formatDateForDB(date) })
                         }
                         className={cn("p-3 pointer-events-auto")}
                       />
@@ -331,15 +331,15 @@ export function RevenuesTable() {
                         <PopoverTrigger asChild>
                           <Button variant="outline" size="sm">
                             <CalendarIcon className="mr-2 h-4 w-4" />
-                            {format(new Date(editData.due_date), "dd/MM/yyyy", { locale: ptBR })}
+                            {format(parseDateFromDB(editData.due_date)!, "dd/MM/yyyy", { locale: ptBR })}
                           </Button>
                         </PopoverTrigger>
                         <PopoverContent className="w-auto p-0">
                           <Calendar
                             mode="single"
-                            selected={new Date(editData.due_date)}
+                            selected={parseDateFromDB(editData.due_date)}
                             onSelect={(date) =>
-                              setEditData({ ...editData, due_date: date?.toISOString().split("T")[0] })
+                              setEditData({ ...editData, due_date: formatDateForDB(date) })
                             }
                             className={cn("p-3 pointer-events-auto")}
                           />
@@ -351,17 +351,17 @@ export function RevenuesTable() {
                         <PopoverTrigger asChild>
                           <Button variant="outline" size="sm">
                             <CalendarIcon className="mr-2 h-4 w-4" />
-                            {editData.payment_date ? format(new Date(editData.payment_date), "dd/MM/yyyy", { locale: ptBR }) : "Opcional"}
+                            {editData.payment_date ? format(parseDateFromDB(editData.payment_date)!, "dd/MM/yyyy", { locale: ptBR }) : "Opcional"}
                           </Button>
                         </PopoverTrigger>
                         <PopoverContent className="w-auto p-0">
                           <Calendar
                             mode="single"
-                            selected={editData.payment_date ? new Date(editData.payment_date) : undefined}
+                            selected={parseDateFromDB(editData.payment_date)}
                             onSelect={(date) =>
                               setEditData({ 
                                 ...editData, 
-                                payment_date: date?.toISOString().split("T")[0],
+                                payment_date: formatDateForDB(date),
                                 status: date ? "Pago" : "Planejado"
                               })
                             }
@@ -375,15 +375,15 @@ export function RevenuesTable() {
                         <PopoverTrigger asChild>
                           <Button variant="outline" size="sm">
                             <CalendarIcon className="mr-2 h-4 w-4" />
-                            {editData.invoice_date ? format(new Date(editData.invoice_date), "dd/MM/yyyy", { locale: ptBR }) : "Opcional"}
+                            {editData.invoice_date ? format(parseDateFromDB(editData.invoice_date)!, "dd/MM/yyyy", { locale: ptBR }) : "Opcional"}
                           </Button>
                         </PopoverTrigger>
                         <PopoverContent className="w-auto p-0">
                           <Calendar
                             mode="single"
-                            selected={editData.invoice_date ? new Date(editData.invoice_date) : undefined}
+                            selected={parseDateFromDB(editData.invoice_date)}
                             onSelect={(date) =>
-                              setEditData({ ...editData, invoice_date: date?.toISOString().split("T")[0] })
+                              setEditData({ ...editData, invoice_date: formatDateForDB(date) })
                             }
                             className={cn("p-3 pointer-events-auto")}
                           />
