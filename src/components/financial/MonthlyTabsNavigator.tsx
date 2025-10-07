@@ -1,0 +1,172 @@
+import { useState } from "react";
+import { format, startOfYear, endOfYear, startOfMonth, endOfMonth } from "date-fns";
+import { Calendar as CalendarIcon } from "lucide-react";
+import { DateRange } from "react-day-picker";
+import { Button } from "@/components/ui/button";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Separator } from "@/components/ui/separator";
+import { Calendar } from "@/components/ui/calendar";
+import { ptBR } from "@/lib/date-locale";
+import { cn } from "@/lib/utils";
+
+interface MonthlyTabsNavigatorProps {
+  selectedMonth: Date;
+  onMonthChange: (date: Date) => void;
+  onCustomRangeSelect?: (range: DateRange) => void;
+}
+
+export function MonthlyTabsNavigator({ 
+  selectedMonth, 
+  onMonthChange,
+  onCustomRangeSelect 
+}: MonthlyTabsNavigatorProps) {
+  const [customRange, setCustomRange] = useState<DateRange | undefined>();
+  const [isPopoverOpen, setIsPopoverOpen] = useState(false);
+
+  // Gerar os últimos 6 meses
+  const generateLast6Months = () => {
+    const months = [];
+    const today = new Date();
+    
+    for (let i = 5; i >= 0; i--) {
+      const date = new Date(today.getFullYear(), today.getMonth() - i, 1);
+      months.push({
+        date,
+        label: format(date, "MMM", { locale: ptBR }).toUpperCase().slice(0, 3),
+        fullDate: date,
+      });
+    }
+    
+    return months;
+  };
+
+  const months = generateLast6Months();
+
+  const quickPeriods = [
+    { 
+      label: "Ano corrente", 
+      getValue: () => ({ 
+        from: startOfYear(new Date()), 
+        to: endOfYear(new Date()) 
+      })
+    },
+    { 
+      label: "Q1", 
+      getValue: () => ({ 
+        from: new Date(new Date().getFullYear(), 0, 1), 
+        to: new Date(new Date().getFullYear(), 2, 31) 
+      })
+    },
+    { 
+      label: "Q2", 
+      getValue: () => ({ 
+        from: new Date(new Date().getFullYear(), 3, 1), 
+        to: new Date(new Date().getFullYear(), 5, 30) 
+      })
+    },
+    { 
+      label: "Q3", 
+      getValue: () => ({ 
+        from: new Date(new Date().getFullYear(), 6, 1), 
+        to: new Date(new Date().getFullYear(), 8, 30) 
+      })
+    },
+    { 
+      label: "Q4", 
+      getValue: () => ({ 
+        from: new Date(new Date().getFullYear(), 9, 1), 
+        to: new Date(new Date().getFullYear(), 11, 31) 
+      })
+    },
+    { 
+      label: "Todo o período", 
+      getValue: () => ({ 
+        from: new Date(2020, 0, 1),
+        to: new Date() 
+      })
+    },
+  ];
+
+  const handleQuickPeriodClick = (period: typeof quickPeriods[0]) => {
+    const range = period.getValue();
+    setCustomRange(range);
+    onCustomRangeSelect?.(range);
+  };
+
+  return (
+    <div className="flex items-center gap-2 border-b">
+      {/* Tabs dos últimos 6 meses */}
+      <div className="flex-1 flex gap-1">
+        {months.map((month) => {
+          const isActive = 
+            month.date.getMonth() === selectedMonth.getMonth() &&
+            month.date.getFullYear() === selectedMonth.getFullYear();
+          
+          return (
+            <button
+              key={month.label}
+              onClick={() => onMonthChange(month.date)}
+              className={cn(
+                "px-4 py-2 text-sm font-medium transition-colors",
+                "hover:bg-muted/50 rounded-t-md",
+                isActive 
+                  ? "bg-background border-b-2 border-primary text-foreground" 
+                  : "text-muted-foreground"
+              )}
+            >
+              {month.label}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Botão Calendário */}
+      <Popover open={isPopoverOpen} onOpenChange={setIsPopoverOpen}>
+        <PopoverTrigger asChild>
+          <Button variant="ghost" size="icon" className="h-10 w-10">
+            <CalendarIcon className="h-4 w-4" />
+          </Button>
+        </PopoverTrigger>
+        
+        <PopoverContent className="w-auto p-4" align="end">
+          {/* Botões de período rápido */}
+          <div className="space-y-2 mb-4">
+            <p className="text-sm font-medium mb-2">Períodos rápidos</p>
+            <div className="grid grid-cols-2 gap-2">
+              {quickPeriods.map((period) => (
+                <Button
+                  key={period.label}
+                  variant="outline"
+                  size="sm"
+                  onClick={() => handleQuickPeriodClick(period)}
+                >
+                  {period.label}
+                </Button>
+              ))}
+            </div>
+          </div>
+
+          <Separator className="my-4" />
+
+          {/* Seletor de datas customizado */}
+          <div className="space-y-2">
+            <p className="text-sm font-medium">Período personalizado</p>
+            <Calendar
+              mode="range"
+              selected={customRange}
+              onSelect={(range) => {
+                setCustomRange(range);
+                if (range) {
+                  onCustomRangeSelect?.(range);
+                }
+              }}
+              numberOfMonths={2}
+              className="rounded-md border pointer-events-auto"
+              locale={ptBR}
+            />
+          </div>
+        </PopoverContent>
+      </Popover>
+    </div>
+  );
+}

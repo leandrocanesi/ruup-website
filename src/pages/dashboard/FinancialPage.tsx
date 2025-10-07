@@ -6,7 +6,7 @@ import { FinancialSummaryCards } from "@/components/financial/FinancialSummaryCa
 import { ExpensesTable } from "@/components/financial/ExpensesTable";
 import { RevenuesTable } from "@/components/financial/RevenuesTable";
 import { DateRangePicker } from "@/components/financial/DateRangePicker";
-import { MonthNavigator } from "@/components/financial/MonthNavigator";
+import { MonthlyTabsNavigator } from "@/components/financial/MonthlyTabsNavigator";
 
 export default function FinancialPage() {
   const [dateRange, setDateRange] = useState<DateRange | undefined>({
@@ -30,7 +30,7 @@ export default function FinancialPage() {
 
       <FinancialSummaryCards dateRange={dateRange} />
 
-      <MonthNavigator 
+      <MonthlyTabsNavigator 
         selectedMonth={selectedMonth} 
         onMonthChange={setSelectedMonth} 
       />
