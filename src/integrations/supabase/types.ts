@@ -35,6 +35,72 @@ export type Database = {
         }
         Relationships: []
       }
+      clients: {
+        Row: {
+          cnpj: string | null
+          created_at: string
+          id: string
+          name: string
+          updated_at: string
+        }
+        Insert: {
+          cnpj?: string | null
+          created_at?: string
+          id?: string
+          name: string
+          updated_at?: string
+        }
+        Update: {
+          cnpj?: string | null
+          created_at?: string
+          id?: string
+          name?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      expenses: {
+        Row: {
+          amount: number
+          category: Database["public"]["Enums"]["expense_category"]
+          created_at: string
+          description: string
+          due_date: string
+          id: string
+          payment_date: string | null
+          receipt_url: string | null
+          recurrence: Database["public"]["Enums"]["expense_recurrence"]
+          status: Database["public"]["Enums"]["financial_status"]
+          updated_at: string
+        }
+        Insert: {
+          amount: number
+          category: Database["public"]["Enums"]["expense_category"]
+          created_at?: string
+          description: string
+          due_date: string
+          id?: string
+          payment_date?: string | null
+          receipt_url?: string | null
+          recurrence: Database["public"]["Enums"]["expense_recurrence"]
+          status?: Database["public"]["Enums"]["financial_status"]
+          updated_at?: string
+        }
+        Update: {
+          amount?: number
+          category?: Database["public"]["Enums"]["expense_category"]
+          created_at?: string
+          description?: string
+          due_date?: string
+          id?: string
+          payment_date?: string | null
+          receipt_url?: string | null
+          recurrence?: Database["public"]["Enums"]["expense_recurrence"]
+          status?: Database["public"]["Enums"]["financial_status"]
+          updated_at?: string
+        }
+        Relationships: []
+      }
       leads: {
         Row: {
           audio_filename: string | null
@@ -92,6 +158,56 @@ export type Database = {
         }
         Relationships: []
       }
+      revenues: {
+        Row: {
+          amount: number
+          client_id: string
+          created_at: string
+          due_date: string
+          id: string
+          installment: string | null
+          invoice_date: string | null
+          payment_date: string | null
+          project: string
+          status: Database["public"]["Enums"]["financial_status"]
+          updated_at: string
+        }
+        Insert: {
+          amount: number
+          client_id: string
+          created_at?: string
+          due_date: string
+          id?: string
+          installment?: string | null
+          invoice_date?: string | null
+          payment_date?: string | null
+          project: string
+          status?: Database["public"]["Enums"]["financial_status"]
+          updated_at?: string
+        }
+        Update: {
+          amount?: number
+          client_id?: string
+          created_at?: string
+          due_date?: string
+          id?: string
+          installment?: string | null
+          invoice_date?: string | null
+          payment_date?: string | null
+          project?: string
+          status?: Database["public"]["Enums"]["financial_status"]
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "revenues_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "clients"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
@@ -100,7 +216,17 @@ export type Database = {
       [_ in never]: never
     }
     Enums: {
-      [_ in never]: never
+      expense_category:
+        | "Contabilidade"
+        | "Plataformas"
+        | "Encargos"
+        | "Pró-labore"
+        | "Marketing"
+        | "Terceirizados"
+        | "Planejado"
+        | "Lucro"
+      expense_recurrence: "Mensal" | "Parcelado" | "Único" | "Anual"
+      financial_status: "Planejado" | "Pago"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -227,6 +353,19 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      expense_category: [
+        "Contabilidade",
+        "Plataformas",
+        "Encargos",
+        "Pró-labore",
+        "Marketing",
+        "Terceirizados",
+        "Planejado",
+        "Lucro",
+      ],
+      expense_recurrence: ["Mensal", "Parcelado", "Único", "Anual"],
+      financial_status: ["Planejado", "Pago"],
+    },
   },
 } as const

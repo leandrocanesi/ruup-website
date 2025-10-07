@@ -1,5 +1,7 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { DollarSign } from "lucide-react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { FinancialSummaryCards } from "@/components/financial/FinancialSummaryCards";
+import { ExpensesTable } from "@/components/financial/ExpensesTable";
+import { RevenuesTable } from "@/components/financial/RevenuesTable";
 
 export default function FinancialPage() {
   return (
@@ -7,28 +9,26 @@ export default function FinancialPage() {
       <div>
         <h1 className="text-2xl font-bold text-foreground">Financeiro</h1>
         <p className="text-muted-foreground">
-          Controle financeiro e relatórios de receita
+          Controle financeiro e relatórios de receita e despesas
         </p>
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <DollarSign className="h-5 w-5" />
-            Módulo Financeiro
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="text-center py-12">
-            <DollarSign className="h-16 w-16 text-muted-foreground mx-auto mb-4" />
-            <h3 className="text-xl font-semibold mb-2">Em Desenvolvimento</h3>
-            <p className="text-muted-foreground max-w-md mx-auto">
-              O módulo financeiro está sendo desenvolvido e incluirá controle de receitas, 
-              despesas, relatórios financeiros e análises de desempenho econômico.
-            </p>
-          </div>
-        </CardContent>
-      </Card>
+      <FinancialSummaryCards />
+
+      <Tabs defaultValue="revenues" className="w-full">
+        <TabsList className="grid w-full max-w-md grid-cols-2">
+          <TabsTrigger value="revenues">Receitas</TabsTrigger>
+          <TabsTrigger value="expenses">Despesas</TabsTrigger>
+        </TabsList>
+        
+        <TabsContent value="revenues" className="mt-6">
+          <RevenuesTable />
+        </TabsContent>
+        
+        <TabsContent value="expenses" className="mt-6">
+          <ExpensesTable />
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }
