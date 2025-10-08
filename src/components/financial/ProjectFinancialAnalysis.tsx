@@ -76,35 +76,71 @@ export function ProjectFinancialAnalysis({
       // Buscar receitas e despesas para cada projeto
       const projectsWithFinancials = await Promise.all(
         projectsData.map(async (project) => {
-          // Receitas
-          let revenuesQuery = supabase
+          // Buscar receitas PAGAS
+          let paidRevenuesQuery = supabase
             .from("revenues")
             .select("amount")
             .eq("project_id", project.id)
             .eq("status", "Pago");
 
           if (startDate && endDate) {
-            revenuesQuery = revenuesQuery
+            paidRevenuesQuery = paidRevenuesQuery
               .gte("payment_date", startDate)
               .lte("payment_date", endDate);
           }
 
-          const { data: revenues } = await revenuesQuery;
+          const { data: paidRevenues } = await paidRevenuesQuery;
 
-          // Despesas totais
-          let expensesQuery = supabase
+          // Buscar receitas PLANEJADAS
+          let plannedRevenuesQuery = supabase
+            .from("revenues")
+            .select("amount")
+            .eq("project_id", project.id)
+            .eq("status", "Planejado");
+
+          if (startDate && endDate) {
+            plannedRevenuesQuery = plannedRevenuesQuery
+              .gte("due_date", startDate)
+              .lte("due_date", endDate);
+          }
+
+          const { data: plannedRevenues } = await plannedRevenuesQuery;
+
+          // Combinar receitas
+          const revenues = [...(paidRevenues || []), ...(plannedRevenues || [])];
+
+          // Buscar despesas PAGAS
+          let paidExpensesQuery = supabase
             .from("expenses")
             .select("amount, category")
             .eq("project_id", project.id)
             .eq("status", "Pago");
 
           if (startDate && endDate) {
-            expensesQuery = expensesQuery
+            paidExpensesQuery = paidExpensesQuery
               .gte("payment_date", startDate)
               .lte("payment_date", endDate);
           }
 
-          const { data: expenses } = await expensesQuery;
+          const { data: paidExpenses } = await paidExpensesQuery;
+
+          // Buscar despesas PLANEJADAS
+          let plannedExpensesQuery = supabase
+            .from("expenses")
+            .select("amount, category")
+            .eq("project_id", project.id)
+            .eq("status", "Planejado");
+
+          if (startDate && endDate) {
+            plannedExpensesQuery = plannedExpensesQuery
+              .gte("due_date", startDate)
+              .lte("due_date", endDate);
+          }
+
+          const { data: plannedExpenses } = await plannedExpensesQuery;
+
+          // Combinar despesas
+          const expenses = [...(paidExpenses || []), ...(plannedExpenses || [])];
 
           const totalRevenues = revenues?.reduce((sum, r) => sum + Number(r.amount), 0) || 0;
           const totalExpenses = expenses?.reduce((sum, e) => sum + Number(e.amount), 0) || 0;
