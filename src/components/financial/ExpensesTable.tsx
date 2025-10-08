@@ -135,8 +135,9 @@ export function ExpensesTable({
       toast.success("Despesa atualizada");
       setEditingId(null);
     },
-    onError: () => {
-      toast.error("Erro ao atualizar despesa");
+    onError: (error: any) => {
+      console.error("Erro ao atualizar despesa:", error);
+      toast.error(`Erro ao atualizar despesa: ${error.message || "Erro desconhecido"}`);
     },
   });
 
@@ -175,16 +176,35 @@ export function ExpensesTable({
   };
 
   const handleSave = () => {
+    // Validar campos obrigatórios
+    if (!editData.due_date || !editData.description || !editData.amount) {
+      toast.error("Preencha todos os campos obrigatórios");
+      return;
+    }
+
+    // Validar amount
+    const amount = typeof editData.amount === 'string' ? parseFloat(editData.amount) : editData.amount;
+    if (isNaN(amount) || amount <= 0) {
+      toast.error("Valor deve ser um número válido maior que zero");
+      return;
+    }
+
     // Garantir consistência entre payment_date e status
     const consistentData = {
       ...editData,
+      amount, // Usar o amount convertido
       status: editData.payment_date ? "Pago" : "Planejado"
     };
     
+    // Remover campos aninhados que não existem na tabela expenses
+    const { project, ...cleanData } = consistentData;
+    
+    console.log("Salvando despesa com dados:", cleanData);
+    
     if (editingId === "new") {
-      createMutation.mutate(consistentData);
+      createMutation.mutate(cleanData);
     } else if (editingId) {
-      updateMutation.mutate({ id: editingId, updates: consistentData });
+      updateMutation.mutate({ id: editingId, updates: cleanData });
     }
   };
 
@@ -402,7 +422,7 @@ export function ExpensesTable({
                     type="number"
                     step="0.01"
                     value={editData.amount}
-                    onChange={(e) => setEditData({ ...editData, amount: e.target.value })}
+                    onChange={(e) => setEditData({ ...editData, amount: parseFloat(e.target.value) || 0 })}
                     className="w-32"
                   />
                 </TableCell>
@@ -535,7 +555,7 @@ export function ExpensesTable({
                         type="number"
                         step="0.01"
                         value={editData.amount}
-                        onChange={(e) => setEditData({ ...editData, amount: e.target.value })}
+                        onChange={(e) => setEditData({ ...editData, amount: parseFloat(e.target.value) || 0 })}
                         className="w-32"
                       />
                     </TableCell>
