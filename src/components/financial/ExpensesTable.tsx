@@ -74,13 +74,33 @@ export function ExpensesTable({
     dateEnd = formatDateForDB(customDateRange.to);
   }
 
+  const sortFinancialData = (data: any[]) => {
+    return [...data].sort((a, b) => {
+      // 1. Pagos primeiro, Planejados depois
+      if (a.status === 'Pago' && b.status !== 'Pago') return -1;
+      if (a.status !== 'Pago' && b.status === 'Pago') return 1;
+      
+      // 2. Dentro de cada grupo, ordenar por data
+      if (a.status === 'Pago' && b.status === 'Pago') {
+        // Pagos: ordenar por payment_date (mais antigo primeiro)
+        const dateA = new Date(a.payment_date || a.due_date).getTime();
+        const dateB = new Date(b.payment_date || b.due_date).getTime();
+        return dateA - dateB;
+      } else {
+        // Planejados: ordenar por due_date (mais antigo primeiro)
+        const dateA = new Date(a.due_date).getTime();
+        const dateB = new Date(b.due_date).getTime();
+        return dateA - dateB;
+      }
+    });
+  };
+
   const { data: expenses, isLoading } = useQuery({
     queryKey: ["expenses-table", filterType, dateStart, dateEnd],
     queryFn: async () => {
       let query = supabase
         .from("expenses")
-        .select("*")
-        .order("due_date", { ascending: false });
+        .select("*");
 
       if (dateStart) {
         query = query.gte("due_date", dateStart);
@@ -91,7 +111,7 @@ export function ExpensesTable({
 
       const { data, error } = await query;
       if (error) throw error;
-      return data;
+      return sortFinancialData(data || []);
     },
   });
 
@@ -104,7 +124,7 @@ export function ExpensesTable({
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["expenses"] });
+      queryClient.invalidateQueries({ queryKey: ["expenses-table"] });
       toast.success("Despesa atualizada");
       setEditingId(null);
     },
@@ -119,7 +139,7 @@ export function ExpensesTable({
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["expenses"] });
+      queryClient.invalidateQueries({ queryKey: ["expenses-table"] });
       toast.success("Despesa excluída");
     },
     onError: () => {
@@ -133,7 +153,7 @@ export function ExpensesTable({
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["expenses"] });
+      queryClient.invalidateQueries({ queryKey: ["expenses-table"] });
       toast.success("Despesa criada");
       setEditingId(null);
     },
@@ -267,7 +287,7 @@ export function ExpensesTable({
         `${newExpenses.length} despesa(s) replicada(s) para ${format(nextMonth, "MMMM/yyyy", { locale: ptBR })}`
       );
       
-      queryClient.invalidateQueries({ queryKey: ["expenses"] });
+      queryClient.invalidateQueries({ queryKey: ["expenses-table"] });
     }
 
     if (duplicates.length > 0) {

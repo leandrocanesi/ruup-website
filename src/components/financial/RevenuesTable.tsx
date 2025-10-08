@@ -63,6 +63,27 @@ export function RevenuesTable({
     dateEnd = formatDateForDB(customDateRange.to);
   }
 
+  const sortFinancialData = (data: any[]) => {
+    return [...data].sort((a, b) => {
+      // 1. Pagos primeiro, Planejados depois
+      if (a.status === 'Pago' && b.status !== 'Pago') return -1;
+      if (a.status !== 'Pago' && b.status === 'Pago') return 1;
+      
+      // 2. Dentro de cada grupo, ordenar por data
+      if (a.status === 'Pago' && b.status === 'Pago') {
+        // Pagos: ordenar por payment_date (mais antigo primeiro)
+        const dateA = new Date(a.payment_date || a.due_date).getTime();
+        const dateB = new Date(b.payment_date || b.due_date).getTime();
+        return dateA - dateB;
+      } else {
+        // Planejados: ordenar por due_date (mais antigo primeiro)
+        const dateA = new Date(a.due_date).getTime();
+        const dateB = new Date(b.due_date).getTime();
+        return dateA - dateB;
+      }
+    });
+  };
+
   const { data: revenues, isLoading } = useQuery({
     queryKey: ["revenues-table", filterType, dateStart, dateEnd],
     queryFn: async () => {
@@ -71,8 +92,7 @@ export function RevenuesTable({
         .select(`
           *,
           client:clients(id, name)
-        `)
-        .order("due_date", { ascending: false });
+        `);
 
       if (dateStart) {
         query = query.gte("due_date", dateStart);
@@ -83,7 +103,7 @@ export function RevenuesTable({
 
       const { data, error } = await query;
       if (error) throw error;
-      return data;
+      return sortFinancialData(data || []);
     },
   });
 
@@ -108,7 +128,7 @@ export function RevenuesTable({
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["revenues"] });
+      queryClient.invalidateQueries({ queryKey: ["revenues-table"] });
       toast.success("Receita atualizada");
       setEditingId(null);
     },
@@ -123,7 +143,7 @@ export function RevenuesTable({
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["revenues"] });
+      queryClient.invalidateQueries({ queryKey: ["revenues-table"] });
       toast.success("Receita excluída");
     },
     onError: () => {
@@ -137,7 +157,7 @@ export function RevenuesTable({
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["revenues"] });
+      queryClient.invalidateQueries({ queryKey: ["revenues-table"] });
       toast.success("Receita criada");
       setEditingId(null);
     },
