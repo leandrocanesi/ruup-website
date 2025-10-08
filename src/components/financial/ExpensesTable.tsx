@@ -21,7 +21,9 @@ import {
 } from "@/components/ui/table";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { CalendarIcon, ExternalLink, Plus, Trash2, Copy } from "lucide-react";
+import { CalendarIcon, ExternalLink, Plus, Trash2, Copy, Link2, FolderKanban } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { ProjectAssociationDialog } from "./ProjectAssociationDialog";
 import { format, startOfMonth, endOfMonth, startOfYear, endOfYear, addMonths, isSameDay } from "date-fns";
 import { DateRange } from "react-day-picker";
 import { ptBR } from "date-fns/locale";
@@ -54,6 +56,8 @@ export function ExpensesTable({
 }: ExpensesTableProps) {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editData, setEditData] = useState<any>({});
+  const [projectAssociationOpen, setProjectAssociationOpen] = useState(false);
+  const [associatingExpenseId, setAssociatingExpenseId] = useState<string | null>(null);
   const queryClient = useQueryClient();
 
   // Determinar o range baseado no tipo de filtro
@@ -100,7 +104,10 @@ export function ExpensesTable({
     queryFn: async () => {
       let query = supabase
         .from("expenses")
-        .select("*");
+        .select(`
+          *,
+          project:projects(id, name, client_id)
+        `);
 
       if (dateStart) {
         query = query.gte("due_date", dateStart);
@@ -337,9 +344,10 @@ export function ExpensesTable({
               <TableHead>Descrição</TableHead>
               <TableHead>Recorrência</TableHead>
               <TableHead>Categoria</TableHead>
+              <TableHead>Projeto</TableHead>
               <TableHead>Status</TableHead>
               <TableHead>Comprovante</TableHead>
-              <TableHead className="w-[100px]">Ações</TableHead>
+              <TableHead className="w-[180px]">Ações</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -437,6 +445,9 @@ export function ExpensesTable({
                       ))}
                     </SelectContent>
                   </Select>
+                </TableCell>
+                <TableCell>
+                  <span className="text-muted-foreground text-sm">-</span>
                 </TableCell>
                 <TableCell>
                   <Select
@@ -569,6 +580,9 @@ export function ExpensesTable({
                       </Select>
                     </TableCell>
                     <TableCell>
+                      <span className="text-muted-foreground text-sm">-</span>
+                    </TableCell>
+                    <TableCell>
                       <Select
                         value={editData.status}
                         onValueChange={(value) => setEditData({ ...editData, status: value })}
@@ -615,6 +629,16 @@ export function ExpensesTable({
                       </span>
                     </TableCell>
                     <TableCell>
+                      {expense.project ? (
+                        <Badge variant="outline" className="gap-1">
+                          <FolderKanban className="h-3 w-3" />
+                          {expense.project.name}
+                        </Badge>
+                      ) : (
+                        <span className="text-muted-foreground text-sm">-</span>
+                      )}
+                    </TableCell>
+                    <TableCell>
                       <span
                         className={cn(
                           "inline-flex items-center rounded-full px-2 py-1 text-xs font-medium",
@@ -639,6 +663,17 @@ export function ExpensesTable({
                     </TableCell>
                     <TableCell>
                       <div className="flex gap-2">
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => {
+                            setAssociatingExpenseId(expense.id);
+                            setProjectAssociationOpen(true);
+                          }}
+                          title="Associar projeto"
+                        >
+                          <Link2 className="h-4 w-4" />
+                        </Button>
                         <Button size="sm" variant="outline" onClick={() => handleEdit(expense)}>
                           Editar
                         </Button>
@@ -671,6 +706,18 @@ export function ExpensesTable({
           </TableFooter>
         </Table>
       </div>
+
+      <ProjectAssociationDialog
+        open={projectAssociationOpen}
+        onOpenChange={setProjectAssociationOpen}
+        expenseId={associatingExpenseId}
+        currentProjectId={
+          expenses?.find((exp) => exp.id === associatingExpenseId)?.project_id
+        }
+        onSuccess={() => {
+          setAssociatingExpenseId(null);
+        }}
+      />
     </div>
   );
 }
