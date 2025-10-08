@@ -3,6 +3,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
 import {
   Select,
   SelectContent,
@@ -21,13 +22,15 @@ import {
 } from "@/components/ui/table";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { CalendarIcon, Plus, Trash2, UserPlus } from "lucide-react";
+import { CalendarIcon, Plus, Trash2, UserPlus, Copy, FolderPlus } from "lucide-react";
 import { format, startOfMonth, endOfMonth, startOfYear, endOfYear } from "date-fns";
 import { DateRange } from "react-day-picker";
 import { ptBR } from "date-fns/locale";
 import { toast } from "sonner";
 import { cn, formatDateForDB, parseDateFromDB } from "@/lib/utils";
 import { ClientDialog } from "./ClientDialog";
+import { ProjectDialog } from "./ProjectDialog";
+import { ProjectSplitDialog } from "./ProjectSplitDialog";
 
 interface RevenuesTableProps {
   selectedMonth: Date;
@@ -43,6 +46,8 @@ export function RevenuesTable({
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editData, setEditData] = useState<any>({});
   const [clientDialogOpen, setClientDialogOpen] = useState(false);
+  const [projectDialogOpen, setProjectDialogOpen] = useState(false);
+  const [projectSplitDialogOpen, setProjectSplitDialogOpen] = useState(false);
   const queryClient = useQueryClient();
 
   // Determinar o range baseado no tipo de filtro
@@ -91,7 +96,8 @@ export function RevenuesTable({
         .from("revenues")
         .select(`
           *,
-          client:clients(id, name)
+          client:clients(id, name),
+          project:projects(id, name, client_id)
         `);
 
       if (dateStart) {
@@ -104,6 +110,18 @@ export function RevenuesTable({
       const { data, error } = await query;
       if (error) throw error;
       return sortFinancialData(data || []);
+    },
+  });
+
+  const { data: projects } = useQuery({
+    queryKey: ["projects"],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("projects")
+        .select("*, client:clients(name)")
+        .order("name");
+      if (error) throw error;
+      return data;
     },
   });
 
@@ -171,6 +189,7 @@ export function RevenuesTable({
     setEditData({
       ...revenue,
       client_id: revenue.client?.id || revenue.client_id,
+      project_id: revenue.project?.id || revenue.project_id,
     });
   };
 
@@ -199,9 +218,39 @@ export function RevenuesTable({
       due_date: formatDateForDB(new Date()),
       amount: 0,
       client_id: clients?.[0]?.id || "",
-      project: "",
+      project_id: "",
       status: "Planejado",
     });
+  };
+
+  const handleProjectSplitSave = async (splits: any[]) => {
+    const groupId = crypto.randomUUID();
+    
+    const records = splits.map(split => ({
+      due_date: editData.due_date,
+      amount: split.amount,
+      client_id: editData.client_id,
+      project_id: split.project_id,
+      project: "", // Campo legado, manter vazio
+      status: editData.status || "Planejado",
+      payment_date: editData.payment_date,
+      invoice_date: editData.invoice_date,
+      installment: editData.installment,
+      group_id: groupId,
+    }));
+    
+    const { error } = await supabase
+      .from("revenues")
+      .insert(records);
+      
+    if (!error) {
+      toast.success(`Receita dividida entre ${splits.length} projetos`);
+      queryClient.invalidateQueries({ queryKey: ["revenues-table"] });
+      setEditingId(null);
+      setEditData({});
+    } else {
+      toast.error("Erro ao dividir receita");
+    }
   };
 
   const formatCurrency = (value: number) => {
@@ -233,6 +282,21 @@ export function RevenuesTable({
       </div>
 
       <ClientDialog open={clientDialogOpen} onOpenChange={setClientDialogOpen} />
+      <ProjectDialog 
+        open={projectDialogOpen} 
+        onOpenChange={setProjectDialogOpen}
+        onSuccess={(projectId) => {
+          setEditData({ ...editData, project_id: projectId });
+          setProjectDialogOpen(false);
+        }}
+      />
+      <ProjectSplitDialog
+        open={projectSplitDialogOpen}
+        onOpenChange={setProjectSplitDialogOpen}
+        totalAmount={editData.amount || 0}
+        clientId={editData.client_id}
+        onSave={handleProjectSplitSave}
+      />
 
       <div className="border rounded-lg">
         <Table>
@@ -343,10 +407,47 @@ export function RevenuesTable({
                   </Select>
                 </TableCell>
                 <TableCell>
-                  <Input
-                    value={editData.project}
-                    onChange={(e) => setEditData({ ...editData, project: e.target.value })}
-                  />
+                  <Select
+                    value={editData.project_id}
+                    onValueChange={(value) => {
+                      if (value === "NEW_PROJECT") {
+                        setProjectDialogOpen(true);
+                      } else if (value === "SPLIT_PROJECTS") {
+                        if (!editData.amount || editData.amount <= 0) {
+                          toast.error("Informe o valor antes de dividir");
+                          return;
+                        }
+                        setProjectSplitDialogOpen(true);
+                      } else {
+                        setEditData({ ...editData, project_id: value, project: "" });
+                      }
+                    }}
+                  >
+                    <SelectTrigger className="w-48">
+                      <SelectValue placeholder="Selecione" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="NEW_PROJECT">
+                        <div className="flex items-center">
+                          <FolderPlus className="mr-2 h-4 w-4" />
+                          Novo Projeto
+                        </div>
+                      </SelectItem>
+                      <SelectItem value="SPLIT_PROJECTS">
+                        <div className="flex items-center">
+                          <Copy className="mr-2 h-4 w-4" />
+                          Dividir entre Projetos
+                        </div>
+                      </SelectItem>
+                      {projects
+                        ?.filter(p => p.client_id === editData.client_id)
+                        .map(project => (
+                          <SelectItem key={project.id} value={project.id}>
+                            {project.name}
+                          </SelectItem>
+                        ))}
+                    </SelectContent>
+                  </Select>
                 </TableCell>
                 <TableCell>
                   <Input
@@ -476,10 +577,35 @@ export function RevenuesTable({
                       </Select>
                     </TableCell>
                     <TableCell>
-                      <Input
-                        value={editData.project}
-                        onChange={(e) => setEditData({ ...editData, project: e.target.value })}
-                      />
+                      <Select
+                        value={editData.project_id}
+                        onValueChange={(value) => {
+                          if (value === "NEW_PROJECT") {
+                            setProjectDialogOpen(true);
+                          } else {
+                            setEditData({ ...editData, project_id: value, project: "" });
+                          }
+                        }}
+                      >
+                        <SelectTrigger className="w-48">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="NEW_PROJECT">
+                            <div className="flex items-center">
+                              <FolderPlus className="mr-2 h-4 w-4" />
+                              Novo Projeto
+                            </div>
+                          </SelectItem>
+                          {projects
+                            ?.filter(p => p.client_id === editData.client_id)
+                            .map(project => (
+                              <SelectItem key={project.id} value={project.id}>
+                                {project.name}
+                              </SelectItem>
+                            ))}
+                        </SelectContent>
+                      </Select>
                     </TableCell>
                     <TableCell>
                       <Input
@@ -524,7 +650,10 @@ export function RevenuesTable({
                     </TableCell>
                     <TableCell className="font-medium">{formatCurrency(Number(revenue.amount))}</TableCell>
                     <TableCell>{revenue.client?.name || "-"}</TableCell>
-                    <TableCell>{revenue.project}</TableCell>
+                    <TableCell>
+                      {revenue.group_id && <Badge variant="outline" className="mr-2">Dividido</Badge>}
+                      {revenue.project?.name || revenue.project || "-"}
+                    </TableCell>
                     <TableCell>{revenue.installment || "-"}</TableCell>
                     <TableCell>
                       <span

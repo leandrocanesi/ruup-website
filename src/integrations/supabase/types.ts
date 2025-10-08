@@ -66,8 +66,10 @@ export type Database = {
           created_at: string
           description: string
           due_date: string
+          group_id: string | null
           id: string
           payment_date: string | null
+          project_id: string | null
           receipt_url: string | null
           recurrence: Database["public"]["Enums"]["expense_recurrence"]
           status: Database["public"]["Enums"]["financial_status"]
@@ -79,8 +81,10 @@ export type Database = {
           created_at?: string
           description: string
           due_date: string
+          group_id?: string | null
           id?: string
           payment_date?: string | null
+          project_id?: string | null
           receipt_url?: string | null
           recurrence: Database["public"]["Enums"]["expense_recurrence"]
           status?: Database["public"]["Enums"]["financial_status"]
@@ -92,14 +96,24 @@ export type Database = {
           created_at?: string
           description?: string
           due_date?: string
+          group_id?: string | null
           id?: string
           payment_date?: string | null
+          project_id?: string | null
           receipt_url?: string | null
           recurrence?: Database["public"]["Enums"]["expense_recurrence"]
           status?: Database["public"]["Enums"]["financial_status"]
           updated_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "expenses_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       leads: {
         Row: {
@@ -158,17 +172,60 @@ export type Database = {
         }
         Relationships: []
       }
+      projects: {
+        Row: {
+          client_id: string
+          created_at: string
+          end_date: string | null
+          id: string
+          name: string
+          start_date: string | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          client_id: string
+          created_at?: string
+          end_date?: string | null
+          id?: string
+          name: string
+          start_date?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          client_id?: string
+          created_at?: string
+          end_date?: string | null
+          id?: string
+          name?: string
+          start_date?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "projects_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "clients"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       revenues: {
         Row: {
           amount: number
           client_id: string
           created_at: string
           due_date: string
+          group_id: string | null
           id: string
           installment: string | null
           invoice_date: string | null
           payment_date: string | null
           project: string
+          project_id: string | null
           status: Database["public"]["Enums"]["financial_status"]
           updated_at: string
         }
@@ -177,11 +234,13 @@ export type Database = {
           client_id: string
           created_at?: string
           due_date: string
+          group_id?: string | null
           id?: string
           installment?: string | null
           invoice_date?: string | null
           payment_date?: string | null
           project: string
+          project_id?: string | null
           status?: Database["public"]["Enums"]["financial_status"]
           updated_at?: string
         }
@@ -190,11 +249,13 @@ export type Database = {
           client_id?: string
           created_at?: string
           due_date?: string
+          group_id?: string | null
           id?: string
           installment?: string | null
           invoice_date?: string | null
           payment_date?: string | null
           project?: string
+          project_id?: string | null
           status?: Database["public"]["Enums"]["financial_status"]
           updated_at?: string
         }
@@ -204,6 +265,13 @@ export type Database = {
             columns: ["client_id"]
             isOneToOne: false
             referencedRelation: "clients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "revenues_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
             referencedColumns: ["id"]
           },
         ]
