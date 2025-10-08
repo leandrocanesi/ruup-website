@@ -150,7 +150,7 @@ export function ProjectSplitDialog({
                           value={project.id}
                           disabled={splits.some(s => s.project_id === project.id && s !== split)}
                         >
-                          {project.name} {!clientId && project.client && `(${project.client.name})`}
+                          {project.name}{!clientId && project.client?.name ? ` (${project.client.name})` : ''}
                         </SelectItem>
                       ))}
                     </SelectContent>
