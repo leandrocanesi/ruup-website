@@ -194,13 +194,14 @@ export function ProjectFinancialAnalysis({
                 <CollapsibleContent asChild>
                   <TableRow>
                     <TableCell colSpan={6} className="p-6 bg-muted/20">
-                      <ProjectExpensesDetail
-                        projectId={project.id}
-                        projectName={project.name}
-                        selectedMonth={selectedMonth}
-                        filterType={filterType}
-                        customDateRange={customDateRange}
-                      />
+                <ProjectExpensesDetail
+                  projectId={project.id}
+                  projectName={project.name}
+                  clientName={project.client_name}
+                  selectedMonth={selectedMonth}
+                  filterType={filterType}
+                  customDateRange={customDateRange}
+                />
                     </TableCell>
                   </TableRow>
                 </CollapsibleContent>
