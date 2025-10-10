@@ -297,6 +297,7 @@ export function ExpensesTable({
         status: "Planejado",
         payment_date: null,
         receipt_url: null,
+        project_id: expense.project_id,
       });
     }
 
