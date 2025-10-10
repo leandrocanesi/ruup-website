@@ -28,13 +28,32 @@ export function MonthlyTabsNavigator({
   const [isPopoverOpen, setIsPopoverOpen] = useState(false);
   const [activeView, setActiveView] = useState<ViewType>('month');
 
-  // Gerar os últimos 6 meses
-  const generateLast6Months = () => {
+  // Gerar tabs de meses: últimos 5 meses + atual + próximos 2 meses
+  const generateMonthTabs = () => {
     const months = [];
     const today = new Date();
     
-    for (let i = 5; i >= 0; i--) {
+    // Últimos 5 meses
+    for (let i = 5; i >= 1; i--) {
       const date = new Date(today.getFullYear(), today.getMonth() - i, 1);
+      months.push({
+        date,
+        label: format(date, "MMM", { locale: ptBR }).toUpperCase().slice(0, 3),
+        fullDate: date,
+      });
+    }
+    
+    // Mês atual
+    const currentMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+    months.push({
+      date: currentMonth,
+      label: format(currentMonth, "MMM", { locale: ptBR }).toUpperCase().slice(0, 3),
+      fullDate: currentMonth,
+    });
+    
+    // Próximos 2 meses
+    for (let i = 1; i <= 2; i++) {
+      const date = new Date(today.getFullYear(), today.getMonth() + i, 1);
       months.push({
         date,
         label: format(date, "MMM", { locale: ptBR }).toUpperCase().slice(0, 3),
@@ -45,7 +64,7 @@ export function MonthlyTabsNavigator({
     return months;
   };
 
-  const months = generateLast6Months();
+  const months = generateMonthTabs();
 
   const specialTabs = [
     { 
