@@ -97,7 +97,7 @@ export function RevenuesTable({
         .select(`
           *,
           client:clients(id, name),
-          project:projects(id, name, client_id)
+          project_relation:projects(id, name, client_id)
         `);
 
       if (dateStart) {
@@ -189,21 +189,13 @@ export function RevenuesTable({
     setEditData({
       ...revenue,
       client_id: revenue.client?.id || revenue.client_id,
-      project_id: revenue.project?.id || revenue.project_id,
-      project: revenue.project?.name || revenue.project || "",
+      project_id: revenue.project_relation?.id || revenue.project_id,
     });
   };
 
   const handleSave = () => {
-    // Garantir que project é sempre string (campo legado obrigatório)
-    const projectName = typeof editData.project === 'object' 
-      ? editData.project?.name || "" 
-      : editData.project || "";
-    
-    // Garantir consistência entre payment_date e status
     const consistentData = {
       ...editData,
-      project: projectName,
       status: editData.payment_date ? "Pago" : "Planejado"
     };
     
@@ -659,7 +651,7 @@ export function RevenuesTable({
                     <TableCell>{revenue.client?.name || "-"}</TableCell>
                     <TableCell>
                       {revenue.group_id && <Badge variant="outline" className="mr-2">Dividido</Badge>}
-                      {revenue.project?.name || revenue.project || "-"}
+                      {revenue.project_relation?.name || revenue.project || "-"}
                     </TableCell>
                     <TableCell>{revenue.installment || "-"}</TableCell>
                     <TableCell>
