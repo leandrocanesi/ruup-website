@@ -186,17 +186,47 @@ export function RevenuesTable({
 
   const handleEdit = (revenue: any) => {
     setEditingId(revenue.id);
+    // Selecionar APENAS as colunas da tabela (sem objetos de JOIN)
     setEditData({
-      ...revenue,
+      id: revenue.id,
+      due_date: revenue.due_date,
+      payment_date: revenue.payment_date,
+      invoice_date: revenue.invoice_date,
+      amount: revenue.amount,
       client_id: revenue.client?.id || revenue.client_id,
+      project: revenue.project, // Campo legado (string)
       project_id: revenue.project_relation?.id || revenue.project_id,
+      installment: revenue.installment,
+      status: revenue.status,
+      group_id: revenue.group_id,
     });
   };
 
   const handleSave = () => {
+    // Garantir que APENAS colunas válidas sejam enviadas
+    const {
+      due_date,
+      payment_date,
+      invoice_date,
+      amount,
+      client_id,
+      project,
+      project_id,
+      installment,
+      group_id,
+    } = editData;
+
     const consistentData = {
-      ...editData,
-      status: editData.payment_date ? "Pago" : "Planejado"
+      due_date,
+      payment_date,
+      invoice_date,
+      amount,
+      client_id,
+      project: project || "", // Garantir que não seja null (campo obrigatório)
+      project_id,
+      installment,
+      group_id,
+      status: payment_date ? "Pago" : "Planejado",
     };
     
     if (editingId === "new") {
@@ -217,7 +247,9 @@ export function RevenuesTable({
       due_date: formatDateForDB(new Date()),
       amount: 0,
       client_id: clients?.[0]?.id || "",
+      project: "", // Campo legado obrigatório
       project_id: "",
+      installment: "",
       status: "Planejado",
     });
   };
