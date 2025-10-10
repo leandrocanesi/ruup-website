@@ -80,6 +80,9 @@ export function FinancialSummaryCards({ selectedMonth, filterType, customDateRan
   // Saldo (apenas valores pagos)
   const balance = paidRevenues - paidExpenses;
   
+  // Saldo previsto (receitas previstas - despesas previstas)
+  const forecastBalance = forecastRevenues - forecastExpenses;
+  
   // Receitas planejadas (aguardando pagamento)
   const plannedRevenues = revenues?.filter(r => r.status === "Planejado").reduce((sum, r) => sum + Number(r.amount), 0) || 0;
 
@@ -128,7 +131,7 @@ export function FinancialSummaryCards({ selectedMonth, filterType, customDateRan
             {formatCurrency(balance)}
           </div>
           <p className="text-xs text-muted-foreground">
-            Receitas Pagas - Despesas Pagas
+            Previsão: {formatCurrency(forecastBalance)}
           </p>
         </CardContent>
       </Card>
