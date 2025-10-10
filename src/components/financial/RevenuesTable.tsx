@@ -190,13 +190,20 @@ export function RevenuesTable({
       ...revenue,
       client_id: revenue.client?.id || revenue.client_id,
       project_id: revenue.project?.id || revenue.project_id,
+      project: revenue.project?.name || revenue.project || "",
     });
   };
 
   const handleSave = () => {
+    // Garantir que project é sempre string (campo legado obrigatório)
+    const projectName = typeof editData.project === 'object' 
+      ? editData.project?.name || "" 
+      : editData.project || "";
+    
     // Garantir consistência entre payment_date e status
     const consistentData = {
       ...editData,
+      project: projectName,
       status: editData.payment_date ? "Pago" : "Planejado"
     };
     
