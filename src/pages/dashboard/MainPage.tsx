@@ -4,7 +4,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useStrategicMetrics } from "@/hooks/useStrategicMetrics";
 import { ExecutiveKPICards } from "@/components/dashboard/ExecutiveKPICards";
 import { RevenueExpenseChart } from "@/components/dashboard/RevenueExpenseChart";
-import { KPITrendChart } from "@/components/dashboard/KPITrendChart";
 import { ClientProjectAnalysis } from "@/components/dashboard/ClientProjectAnalysis";
 import { ForecastCard } from "@/components/dashboard/ForecastCard";
 import { NPSCard } from "@/components/dashboard/NPSCard";
@@ -48,7 +47,6 @@ export default function MainPage() {
         currentProgress: 0,
         churnRate: 0,
         topClients: [],
-        kpiTrendData: [],
       };
     }
 
@@ -127,23 +125,6 @@ export default function MainPage() {
     // Top Clientes
     const topClients = clientsAnalysis.slice(0, 5);
 
-    // Dados de tendência de KPIs por trimestre
-    const kpiTrendData = quarterlyData.map((q, idx) => {
-      const qNewClients = newClientsByQuarter[q.quarter] || 0;
-      const qMarketingExpenses = marketingExpensesByQuarter[q.quarter] || 0;
-      const qCAC = calculateCAC(qMarketingExpenses, qNewClients);
-
-      // LTV aproximado para o trimestre (baseado em clientes ativos no período)
-      const qLTV = averageLTV; // Simplificado - usar LTV médio
-
-      return {
-        quarter: q.quarter,
-        cac: qCAC,
-        ltv: qLTV,
-        margin: q.margin,
-      };
-    });
-
     return {
       annualBalance,
       operationalMargin,
@@ -156,7 +137,6 @@ export default function MainPage() {
       currentProgress,
       churnRate,
       topClients,
-      kpiTrendData,
     };
   }, [
     quarterlyData,
@@ -219,11 +199,8 @@ export default function MainPage() {
         activeClients={kpis.activeClients}
       />
 
-      {/* Gráficos principais */}
-      <div className="grid gap-4 md:grid-cols-2">
-        <RevenueExpenseChart year={selectedYear} />
-        <KPITrendChart data={kpis.kpiTrendData} />
-      </div>
+      {/* Gráfico principal de Receita vs Despesa */}
+      <RevenueExpenseChart year={selectedYear} />
 
       {/* Análises e Projeções */}
       <div className="grid gap-4 md:grid-cols-2">
