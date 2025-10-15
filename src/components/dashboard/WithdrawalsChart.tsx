@@ -71,7 +71,7 @@ export const WithdrawalsChart = ({ year }: WithdrawalsChartProps) => {
           {/* Coluna Esquerda: Média Mensal */}
           <div className="space-y-3 w-full lg:w-64 flex-shrink-0">
             <h3 className="text-sm font-semibold text-muted-foreground mb-3">
-              Média Mensal
+              Média {periodLabels[periodType]}
             </h3>
             <MonthlyAverageCards 
               data={data} 
