@@ -19,6 +19,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { MonthlyAverageCards } from "./MonthlyAverageCards";
 
 interface WithdrawalsChartProps {
   year: number;
@@ -77,74 +78,86 @@ export const WithdrawalsChart = ({ year }: WithdrawalsChartProps) => {
       </CardHeader>
       
       <CardContent>
-        {isLoading ? (
-          <div className="h-[300px] flex items-center justify-center">
-            <p className="text-muted-foreground">Carregando...</p>
+        <div className="flex flex-col lg:flex-row gap-6">
+          {/* Cards de Médias Mensais */}
+          <MonthlyAverageCards 
+            data={data} 
+            type="withdrawals" 
+            isLoading={isLoading} 
+          />
+          
+          {/* Gráfico */}
+          <div className="flex-1 min-w-0">
+            {isLoading ? (
+              <div className="h-[300px] flex items-center justify-center">
+                <p className="text-muted-foreground">Carregando...</p>
+              </div>
+            ) : (
+              <ResponsiveContainer width="100%" height={300}>
+                <LineChart data={chartData}>
+                  <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
+                  <XAxis dataKey="period" className="text-xs" />
+                  <YAxis tickFormatter={(value) => formatCurrency(value)} className="text-xs" />
+                  
+                  <Tooltip 
+                    formatter={(value: any) => formatCurrency(value)}
+                    contentStyle={{
+                      backgroundColor: "hsl(var(--background))",
+                      border: "1px solid hsl(var(--border))",
+                      borderRadius: "6px",
+                    }}
+                  />
+                  
+                  <Legend />
+                  
+                  {/* Retiradas Realizadas */}
+                  <Line
+                    type="monotone"
+                    dataKey="Retiradas"
+                    stroke="hsl(210, 85%, 20%)"
+                    strokeWidth={3}
+                    dot={{ fill: "hsl(210, 85%, 20%)", r: 5 }}
+                    connectNulls={false}
+                  />
+                  
+                  {/* Saldo Bruto Realizado */}
+                  <Line
+                    type="monotone"
+                    dataKey="Saldo Bruto"
+                    stroke="hsl(32, 97%, 49%)"
+                    strokeWidth={3}
+                    dot={{ fill: "hsl(32, 97%, 49%)", r: 5 }}
+                    connectNulls={false}
+                  />
+                  
+                  {/* Retiradas Planejadas */}
+                  <Line
+                    type="monotone"
+                    dataKey="Retiradas Planejadas"
+                    stroke="hsl(220, 10%, 40%)"
+                    strokeWidth={2.5}
+                    strokeOpacity={0.7}
+                    strokeDasharray="8 4"
+                    dot={{ fill: "hsl(220, 10%, 40%)", r: 4, fillOpacity: 0.6 }}
+                    connectNulls={false}
+                  />
+                  
+                  {/* Saldo Bruto Planejado */}
+                  <Line
+                    type="monotone"
+                    dataKey="Saldo Bruto Planejado"
+                    stroke="hsl(220, 10%, 40%)"
+                    strokeWidth={2.5}
+                    strokeOpacity={0.7}
+                    strokeDasharray="8 4"
+                    dot={{ fill: "hsl(220, 10%, 40%)", r: 4, fillOpacity: 0.6 }}
+                    connectNulls={false}
+                  />
+                </LineChart>
+              </ResponsiveContainer>
+            )}
           </div>
-        ) : (
-          <ResponsiveContainer width="100%" height={300}>
-            <LineChart data={chartData}>
-              <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
-              <XAxis dataKey="period" className="text-xs" />
-              <YAxis tickFormatter={(value) => formatCurrency(value)} className="text-xs" />
-              
-              <Tooltip 
-                formatter={(value: any) => formatCurrency(value)}
-                contentStyle={{
-                  backgroundColor: "hsl(var(--background))",
-                  border: "1px solid hsl(var(--border))",
-                  borderRadius: "6px",
-                }}
-              />
-              
-              <Legend />
-              
-              {/* Retiradas Realizadas */}
-              <Line
-                type="monotone"
-                dataKey="Retiradas"
-                stroke="hsl(210, 85%, 20%)"
-                strokeWidth={3}
-                dot={{ fill: "hsl(210, 85%, 20%)", r: 5 }}
-                connectNulls={false}
-              />
-              
-              {/* Saldo Bruto Realizado */}
-              <Line
-                type="monotone"
-                dataKey="Saldo Bruto"
-                stroke="hsl(32, 97%, 49%)"
-                strokeWidth={3}
-                dot={{ fill: "hsl(32, 97%, 49%)", r: 5 }}
-                connectNulls={false}
-              />
-              
-              {/* Retiradas Planejadas */}
-              <Line
-                type="monotone"
-                dataKey="Retiradas Planejadas"
-                stroke="hsl(220, 10%, 40%)"
-                strokeWidth={2.5}
-                strokeOpacity={0.7}
-                strokeDasharray="8 4"
-                dot={{ fill: "hsl(220, 10%, 40%)", r: 4, fillOpacity: 0.6 }}
-                connectNulls={false}
-              />
-              
-              {/* Saldo Bruto Planejado */}
-              <Line
-                type="monotone"
-                dataKey="Saldo Bruto Planejado"
-                stroke="hsl(220, 10%, 40%)"
-                strokeWidth={2.5}
-                strokeOpacity={0.7}
-                strokeDasharray="8 4"
-                dot={{ fill: "hsl(220, 10%, 40%)", r: 4, fillOpacity: 0.6 }}
-                connectNulls={false}
-              />
-            </LineChart>
-          </ResponsiveContainer>
-        )}
+        </div>
       </CardContent>
     </Card>
   );

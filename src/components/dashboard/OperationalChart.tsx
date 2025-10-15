@@ -19,6 +19,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { MonthlyAverageCards } from "./MonthlyAverageCards";
 
 interface OperationalChartProps {
   year: number;
@@ -79,96 +80,108 @@ export const OperationalChart = ({ year }: OperationalChartProps) => {
       </CardHeader>
       
       <CardContent>
-        {isLoading ? (
-          <div className="h-[300px] flex items-center justify-center">
-            <p className="text-muted-foreground">Carregando...</p>
+        <div className="flex flex-col lg:flex-row gap-6">
+          {/* Cards de Médias Mensais */}
+          <MonthlyAverageCards 
+            data={data} 
+            type="operational" 
+            isLoading={isLoading} 
+          />
+          
+          {/* Gráfico */}
+          <div className="flex-1 min-w-0">
+            {isLoading ? (
+              <div className="h-[300px] flex items-center justify-center">
+                <p className="text-muted-foreground">Carregando...</p>
+              </div>
+            ) : (
+              <ResponsiveContainer width="100%" height={300}>
+                <LineChart data={chartData}>
+                  <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
+                  <XAxis dataKey="period" className="text-xs" />
+                  <YAxis tickFormatter={(value) => formatCurrency(value)} className="text-xs" />
+                  
+                  <Tooltip 
+                    formatter={(value: any) => formatCurrency(value)}
+                    contentStyle={{
+                      backgroundColor: "hsl(var(--background))",
+                      border: "1px solid hsl(var(--border))",
+                      borderRadius: "6px",
+                    }}
+                  />
+                  
+                  <Legend />
+                  
+                  {/* Receita Realizada */}
+                  <Line
+                    type="monotone"
+                    dataKey="Receita"
+                    stroke="hsl(142, 70%, 40%)"
+                    strokeWidth={3}
+                    dot={{ fill: "hsl(142, 70%, 40%)", r: 5 }}
+                    connectNulls={false}
+                  />
+                  
+                  {/* Despesa Realizada */}
+                  <Line
+                    type="monotone"
+                    dataKey="Despesa"
+                    stroke="hsl(32, 97%, 49%)"
+                    strokeWidth={3}
+                    dot={{ fill: "hsl(32, 97%, 49%)", r: 5 }}
+                    connectNulls={false}
+                  />
+                  
+                  {/* Saldo Realizado */}
+                  <Line
+                    type="monotone"
+                    dataKey="Saldo"
+                    stroke="hsl(196, 63%, 30%)"
+                    strokeWidth={3}
+                    dot={{ fill: "hsl(196, 63%, 30%)", r: 5 }}
+                    connectNulls={false}
+                  />
+                  
+                  {/* Receita Planejada */}
+                  <Line
+                    type="monotone"
+                    dataKey="Receita Planejada"
+                    stroke="hsl(220, 10%, 50%)"
+                    strokeWidth={2.5}
+                    strokeOpacity={0.7}
+                    strokeDasharray="8 4"
+                    dot={{ fill: "hsl(220, 10%, 50%)", r: 4, fillOpacity: 0.6 }}
+                    connectNulls={false}
+                  />
+                  
+                  {/* Despesa Planejada */}
+                  <Line
+                    type="monotone"
+                    dataKey="Despesa Planejada"
+                    stroke="hsl(220, 10%, 50%)"
+                    strokeWidth={2.5}
+                    strokeOpacity={0.7}
+                    strokeDasharray="8 4"
+                    dot={{ fill: "hsl(220, 10%, 50%)", r: 4, fillOpacity: 0.6 }}
+                    connectNulls={false}
+                  />
+                  
+                  {/* Saldo Planejado */}
+                  <Line
+                    type="monotone"
+                    dataKey="Saldo Planejado"
+                    stroke="hsl(220, 10%, 50%)"
+                    strokeWidth={2.5}
+                    strokeOpacity={0.7}
+                    strokeDasharray="8 4"
+                    dot={{ fill: "hsl(220, 10%, 50%)", r: 4, fillOpacity: 0.6 }}
+                    connectNulls={false}
+                  />
+                </LineChart>
+              </ResponsiveContainer>
+            )}
           </div>
-        ) : (
-          <ResponsiveContainer width="100%" height={300}>
-            <LineChart data={chartData}>
-              <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
-              <XAxis dataKey="period" className="text-xs" />
-              <YAxis tickFormatter={(value) => formatCurrency(value)} className="text-xs" />
-              
-              <Tooltip 
-                formatter={(value: any) => formatCurrency(value)}
-                contentStyle={{
-                  backgroundColor: "hsl(var(--background))",
-                  border: "1px solid hsl(var(--border))",
-                  borderRadius: "6px",
-                }}
-              />
-              
-              <Legend />
-              
-              {/* Receita Realizada */}
-              <Line
-                type="monotone"
-                dataKey="Receita"
-                stroke="hsl(142, 70%, 40%)"
-                strokeWidth={3}
-                dot={{ fill: "hsl(142, 70%, 40%)", r: 5 }}
-                connectNulls={false}
-              />
-              
-              {/* Despesa Realizada */}
-              <Line
-                type="monotone"
-                dataKey="Despesa"
-                stroke="hsl(32, 97%, 49%)"
-                strokeWidth={3}
-                dot={{ fill: "hsl(32, 97%, 49%)", r: 5 }}
-                connectNulls={false}
-              />
-              
-              {/* Saldo Realizado */}
-              <Line
-                type="monotone"
-                dataKey="Saldo"
-                stroke="hsl(196, 63%, 30%)"
-                strokeWidth={3}
-                dot={{ fill: "hsl(196, 63%, 30%)", r: 5 }}
-                connectNulls={false}
-              />
-              
-              {/* Receita Planejada */}
-              <Line
-                type="monotone"
-                dataKey="Receita Planejada"
-                stroke="hsl(220, 10%, 50%)"
-                strokeWidth={2.5}
-                strokeOpacity={0.7}
-                strokeDasharray="8 4"
-                dot={{ fill: "hsl(220, 10%, 50%)", r: 4, fillOpacity: 0.6 }}
-                connectNulls={false}
-              />
-              
-              {/* Despesa Planejada */}
-              <Line
-                type="monotone"
-                dataKey="Despesa Planejada"
-                stroke="hsl(220, 10%, 50%)"
-                strokeWidth={2.5}
-                strokeOpacity={0.7}
-                strokeDasharray="8 4"
-                dot={{ fill: "hsl(220, 10%, 50%)", r: 4, fillOpacity: 0.6 }}
-                connectNulls={false}
-              />
-              
-              {/* Saldo Planejado */}
-              <Line
-                type="monotone"
-                dataKey="Saldo Planejado"
-                stroke="hsl(220, 10%, 50%)"
-                strokeWidth={2.5}
-                strokeOpacity={0.7}
-                strokeDasharray="8 4"
-                dot={{ fill: "hsl(220, 10%, 50%)", r: 4, fillOpacity: 0.6 }}
-                connectNulls={false}
-              />
-            </LineChart>
-          </ResponsiveContainer>
-        )}
+        </div>
       </CardContent>
     </Card>
   );
