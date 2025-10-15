@@ -3,7 +3,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useStrategicMetrics } from "@/hooks/useStrategicMetrics";
 import { ExecutiveKPICards } from "@/components/dashboard/ExecutiveKPICards";
-import { QuarterlyRevenueExpenseChart } from "@/components/dashboard/QuarterlyRevenueExpenseChart";
+import { RevenueExpenseChart } from "@/components/dashboard/RevenueExpenseChart";
 import { KPITrendChart } from "@/components/dashboard/KPITrendChart";
 import { ClientProjectAnalysis } from "@/components/dashboard/ClientProjectAnalysis";
 import { ForecastCard } from "@/components/dashboard/ForecastCard";
@@ -221,7 +221,7 @@ export default function MainPage() {
 
       {/* Gráficos principais */}
       <div className="grid gap-4 md:grid-cols-2">
-        <QuarterlyRevenueExpenseChart data={quarterlyData} />
+        <RevenueExpenseChart year={selectedYear} />
         <KPITrendChart data={kpis.kpiTrendData} />
       </div>
 

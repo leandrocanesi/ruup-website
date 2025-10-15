@@ -72,3 +72,27 @@ export const getCurrentQuarter = (): 'Q1' | 'Q2' | 'Q3' | 'Q4' => {
 export const getAllQuarters = (): Array<'Q1' | 'Q2' | 'Q3' | 'Q4'> => {
   return ['Q1', 'Q2', 'Q3', 'Q4'];
 };
+
+export const getAllMonths = (): string[] => {
+  return ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+};
+
+export const getMonthDateRange = (month: number, year: number): { start: Date; end: Date } => {
+  const start = new Date(year, month, 1);
+  const end = new Date(year, month + 1, 0);
+  return { start, end };
+};
+
+export const getAllSemesters = (): Array<'S1' | 'S2'> => {
+  return ['S1', 'S2'];
+};
+
+export const getSemesterDateRange = (
+  semester: 'S1' | 'S2',
+  year: number
+): { start: Date; end: Date } => {
+  if (semester === 'S1') {
+    return { start: new Date(year, 0, 1), end: new Date(year, 5, 30) };
+  }
+  return { start: new Date(year, 6, 1), end: new Date(year, 11, 31) };
+};
