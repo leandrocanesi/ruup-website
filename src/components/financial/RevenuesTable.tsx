@@ -22,7 +22,7 @@ import {
 } from "@/components/ui/table";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { CalendarIcon, Plus, Trash2, UserPlus, Copy, FolderPlus } from "lucide-react";
+import { CalendarIcon, Plus, Trash2, UserPlus, Copy, FolderPlus, ExternalLink } from "lucide-react";
 import { format, startOfMonth, endOfMonth, startOfYear, endOfYear } from "date-fns";
 import { DateRange } from "react-day-picker";
 import { ptBR } from "date-fns/locale";
@@ -199,6 +199,7 @@ export function RevenuesTable({
       installment: revenue.installment,
       status: revenue.status,
       group_id: revenue.group_id,
+      invoice_url: revenue.invoice_url,
     });
   };
 
@@ -214,6 +215,7 @@ export function RevenuesTable({
       project_id,
       installment,
       group_id,
+      invoice_url,
     } = editData;
 
     const consistentData = {
@@ -226,6 +228,7 @@ export function RevenuesTable({
       project_id,
       installment,
       group_id,
+      invoice_url,
       status: payment_date ? "Pago" : "Planejado",
     };
     
@@ -251,6 +254,7 @@ export function RevenuesTable({
       project_id: "",
       installment: "",
       status: "Planejado",
+      invoice_url: "",
     });
   };
 
@@ -341,6 +345,7 @@ export function RevenuesTable({
               <TableHead>Projeto</TableHead>
               <TableHead>Parcela</TableHead>
               <TableHead>Status</TableHead>
+              <TableHead>Link NF</TableHead>
               <TableHead className="w-[100px]">Ações</TableHead>
             </TableRow>
           </TableHeader>
@@ -502,6 +507,13 @@ export function RevenuesTable({
                   </Select>
                 </TableCell>
                 <TableCell>
+                  <Input
+                    value={editData.invoice_url || ""}
+                    onChange={(e) => setEditData({ ...editData, invoice_url: e.target.value })}
+                    placeholder="URL da NF"
+                  />
+                </TableCell>
+                <TableCell>
                   <div className="flex gap-2">
                     <Button size="sm" onClick={handleSave}>
                       Salvar
@@ -660,6 +672,13 @@ export function RevenuesTable({
                       </Select>
                     </TableCell>
                     <TableCell>
+                      <Input
+                        value={editData.invoice_url || ""}
+                        onChange={(e) => setEditData({ ...editData, invoice_url: e.target.value })}
+                        placeholder="URL da NF"
+                      />
+                    </TableCell>
+                    <TableCell>
                       <div className="flex gap-2">
                         <Button size="sm" onClick={handleSave}>
                           Salvar
@@ -699,6 +718,17 @@ export function RevenuesTable({
                       </span>
                     </TableCell>
                     <TableCell>
+                      {revenue.invoice_url && (
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => window.open(revenue.invoice_url, "_blank")}
+                        >
+                          <ExternalLink className="h-4 w-4" />
+                        </Button>
+                      )}
+                    </TableCell>
+                    <TableCell>
                       <div className="flex gap-2">
                         <Button size="sm" variant="outline" onClick={() => handleEdit(revenue)}>
                           Editar
@@ -727,7 +757,7 @@ export function RevenuesTable({
                   revenues?.reduce((sum, revenue) => sum + Number(revenue.amount), 0) || 0
                 )}
               </TableCell>
-              <TableCell colSpan={5}></TableCell>
+              <TableCell colSpan={6}></TableCell>
             </TableRow>
           </TableFooter>
         </Table>

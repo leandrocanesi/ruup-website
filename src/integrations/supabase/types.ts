@@ -223,6 +223,7 @@ export type Database = {
           id: string
           installment: string | null
           invoice_date: string | null
+          invoice_url: string | null
           payment_date: string | null
           project: string
           project_id: string | null
@@ -238,6 +239,7 @@ export type Database = {
           id?: string
           installment?: string | null
           invoice_date?: string | null
+          invoice_url?: string | null
           payment_date?: string | null
           project: string
           project_id?: string | null
@@ -253,6 +255,7 @@ export type Database = {
           id?: string
           installment?: string | null
           invoice_date?: string | null
+          invoice_url?: string | null
           payment_date?: string | null
           project?: string
           project_id?: string | null
