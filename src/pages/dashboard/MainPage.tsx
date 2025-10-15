@@ -2,7 +2,6 @@ import { useState, useMemo } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useStrategicMetrics } from "@/hooks/useStrategicMetrics";
-import { ExecutiveKPICards } from "@/components/dashboard/ExecutiveKPICards";
 import { OperationalChart } from "@/components/dashboard/OperationalChart";
 import { WithdrawalsChart } from "@/components/dashboard/WithdrawalsChart";
 import { ClientProjectVolumeChart } from "@/components/dashboard/ClientProjectVolumeChart";
@@ -190,16 +189,6 @@ export default function MainPage() {
           </SelectContent>
         </Select>
       </div>
-
-      {/* Cards de KPIs Executivos */}
-      <ExecutiveKPICards
-        annualBalance={kpis.annualBalance}
-        operationalMargin={kpis.operationalMargin}
-        yearProjection={kpis.yearProjection}
-        ltvCacRatio={kpis.ltvCacRatio}
-        qoqGrowth={kpis.qoqGrowth}
-        activeClients={kpis.activeClients}
-      />
 
       {/* Gráficos de Evolução */}
       <div className="space-y-4">
