@@ -3,7 +3,9 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useStrategicMetrics } from "@/hooks/useStrategicMetrics";
 import { ExecutiveKPICards } from "@/components/dashboard/ExecutiveKPICards";
-import { RevenueExpenseChart } from "@/components/dashboard/RevenueExpenseChart";
+import { OperationalChart } from "@/components/dashboard/OperationalChart";
+import { WithdrawalsChart } from "@/components/dashboard/WithdrawalsChart";
+import { ClientProjectVolumeChart } from "@/components/dashboard/ClientProjectVolumeChart";
 import { ClientProjectAnalysis } from "@/components/dashboard/ClientProjectAnalysis";
 import { ForecastCard } from "@/components/dashboard/ForecastCard";
 import { NPSCard } from "@/components/dashboard/NPSCard";
@@ -199,8 +201,17 @@ export default function MainPage() {
         activeClients={kpis.activeClients}
       />
 
-      {/* Gráfico principal de Receita vs Despesa */}
-      <RevenueExpenseChart year={selectedYear} />
+      {/* Gráficos de Evolução */}
+      <div className="space-y-4">
+        {/* Gráfico 1: Operacional - Receita, Despesa, Saldo */}
+        <OperationalChart year={selectedYear} />
+        
+        {/* Gráfico 2: Retiradas e Saldo Líquido */}
+        <WithdrawalsChart year={selectedYear} />
+        
+        {/* Gráfico 3: Volume de Clientes e Projetos */}
+        <ClientProjectVolumeChart year={selectedYear} />
+      </div>
 
       {/* Análises e Projeções */}
       <div className="grid gap-4 md:grid-cols-2">
