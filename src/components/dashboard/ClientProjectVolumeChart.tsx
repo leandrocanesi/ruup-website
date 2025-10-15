@@ -85,9 +85,9 @@ export const ClientProjectVolumeChart = ({ year }: ClientProjectVolumeChartProps
               <Line
                 type="monotone"
                 dataKey="Clientes"
-                stroke="hsl(220, 70%, 50%)"
+                stroke="hsl(210, 85%, 35%)"
                 strokeWidth={3}
-                dot={{ fill: "hsl(220, 70%, 50%)", r: 5 }}
+                dot={{ fill: "hsl(210, 85%, 35%)", r: 5 }}
                 activeDot={{ r: 7 }}
               />
               
@@ -95,9 +95,9 @@ export const ClientProjectVolumeChart = ({ year }: ClientProjectVolumeChartProps
               <Line
                 type="monotone"
                 dataKey="Projetos"
-                stroke="hsl(340, 75%, 55%)"
+                stroke="hsl(32, 97%, 49%)"
                 strokeWidth={3}
-                dot={{ fill: "hsl(340, 75%, 55%)", r: 5 }}
+                dot={{ fill: "hsl(32, 97%, 49%)", r: 5 }}
                 activeDot={{ r: 7 }}
               />
             </LineChart>

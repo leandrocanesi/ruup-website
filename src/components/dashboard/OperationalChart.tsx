@@ -105,9 +105,9 @@ export const OperationalChart = ({ year }: OperationalChartProps) => {
               <Line
                 type="monotone"
                 dataKey="Receita"
-                stroke="hsl(142, 76%, 36%)"
+                stroke="hsl(142, 70%, 40%)"
                 strokeWidth={3}
-                dot={{ fill: "hsl(142, 76%, 36%)", r: 5 }}
+                dot={{ fill: "hsl(142, 70%, 40%)", r: 5 }}
                 connectNulls={false}
               />
               
@@ -115,9 +115,9 @@ export const OperationalChart = ({ year }: OperationalChartProps) => {
               <Line
                 type="monotone"
                 dataKey="Despesa"
-                stroke="hsl(0, 72%, 51%)"
+                stroke="hsl(32, 97%, 49%)"
                 strokeWidth={3}
-                dot={{ fill: "hsl(0, 72%, 51%)", r: 5 }}
+                dot={{ fill: "hsl(32, 97%, 49%)", r: 5 }}
                 connectNulls={false}
               />
               
@@ -125,9 +125,9 @@ export const OperationalChart = ({ year }: OperationalChartProps) => {
               <Line
                 type="monotone"
                 dataKey="Saldo"
-                stroke="hsl(200, 80%, 45%)"
+                stroke="hsl(196, 63%, 30%)"
                 strokeWidth={3}
-                dot={{ fill: "hsl(200, 80%, 45%)", r: 5 }}
+                dot={{ fill: "hsl(196, 63%, 30%)", r: 5 }}
                 connectNulls={false}
               />
               
@@ -135,11 +135,11 @@ export const OperationalChart = ({ year }: OperationalChartProps) => {
               <Line
                 type="monotone"
                 dataKey="Receita Planejada"
-                stroke="hsl(142, 76%, 36%)"
+                stroke="hsl(220, 10%, 50%)"
                 strokeWidth={2.5}
-                strokeOpacity={0.5}
+                strokeOpacity={0.7}
                 strokeDasharray="8 4"
-                dot={{ fill: "hsl(142, 76%, 36%)", r: 4, fillOpacity: 0.5 }}
+                dot={{ fill: "hsl(220, 10%, 50%)", r: 4, fillOpacity: 0.6 }}
                 connectNulls={false}
               />
               
@@ -147,11 +147,11 @@ export const OperationalChart = ({ year }: OperationalChartProps) => {
               <Line
                 type="monotone"
                 dataKey="Despesa Planejada"
-                stroke="hsl(0, 72%, 51%)"
+                stroke="hsl(220, 10%, 50%)"
                 strokeWidth={2.5}
-                strokeOpacity={0.5}
+                strokeOpacity={0.7}
                 strokeDasharray="8 4"
-                dot={{ fill: "hsl(0, 72%, 51%)", r: 4, fillOpacity: 0.5 }}
+                dot={{ fill: "hsl(220, 10%, 50%)", r: 4, fillOpacity: 0.6 }}
                 connectNulls={false}
               />
               
@@ -159,11 +159,11 @@ export const OperationalChart = ({ year }: OperationalChartProps) => {
               <Line
                 type="monotone"
                 dataKey="Saldo Planejado"
-                stroke="hsl(200, 80%, 45%)"
+                stroke="hsl(220, 10%, 50%)"
                 strokeWidth={2.5}
-                strokeOpacity={0.5}
+                strokeOpacity={0.7}
                 strokeDasharray="8 4"
-                dot={{ fill: "hsl(200, 80%, 45%)", r: 4, fillOpacity: 0.5 }}
+                dot={{ fill: "hsl(220, 10%, 50%)", r: 4, fillOpacity: 0.6 }}
                 connectNulls={false}
               />
             </LineChart>

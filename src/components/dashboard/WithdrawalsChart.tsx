@@ -103,9 +103,9 @@ export const WithdrawalsChart = ({ year }: WithdrawalsChartProps) => {
               <Line
                 type="monotone"
                 dataKey="Retiradas"
-                stroke="hsl(280, 65%, 60%)"
+                stroke="hsl(210, 85%, 20%)"
                 strokeWidth={3}
-                dot={{ fill: "hsl(280, 65%, 60%)", r: 5 }}
+                dot={{ fill: "hsl(210, 85%, 20%)", r: 5 }}
                 connectNulls={false}
               />
               
@@ -113,9 +113,9 @@ export const WithdrawalsChart = ({ year }: WithdrawalsChartProps) => {
               <Line
                 type="monotone"
                 dataKey="Saldo Bruto"
-                stroke="hsl(45, 93%, 47%)"
+                stroke="hsl(32, 97%, 49%)"
                 strokeWidth={3}
-                dot={{ fill: "hsl(45, 93%, 47%)", r: 5 }}
+                dot={{ fill: "hsl(32, 97%, 49%)", r: 5 }}
                 connectNulls={false}
               />
               
@@ -123,11 +123,11 @@ export const WithdrawalsChart = ({ year }: WithdrawalsChartProps) => {
               <Line
                 type="monotone"
                 dataKey="Retiradas Planejadas"
-                stroke="hsl(280, 65%, 60%)"
+                stroke="hsl(220, 10%, 40%)"
                 strokeWidth={2.5}
-                strokeOpacity={0.5}
+                strokeOpacity={0.7}
                 strokeDasharray="8 4"
-                dot={{ fill: "hsl(280, 65%, 60%)", r: 4, fillOpacity: 0.5 }}
+                dot={{ fill: "hsl(220, 10%, 40%)", r: 4, fillOpacity: 0.6 }}
                 connectNulls={false}
               />
               
@@ -135,11 +135,11 @@ export const WithdrawalsChart = ({ year }: WithdrawalsChartProps) => {
               <Line
                 type="monotone"
                 dataKey="Saldo Bruto Planejado"
-                stroke="hsl(45, 93%, 47%)"
+                stroke="hsl(220, 10%, 40%)"
                 strokeWidth={2.5}
-                strokeOpacity={0.5}
+                strokeOpacity={0.7}
                 strokeDasharray="8 4"
-                dot={{ fill: "hsl(45, 93%, 47%)", r: 4, fillOpacity: 0.5 }}
+                dot={{ fill: "hsl(220, 10%, 40%)", r: 4, fillOpacity: 0.6 }}
                 connectNulls={false}
               />
             </LineChart>
