@@ -29,12 +29,43 @@ export const RevenueExpenseChart = ({ year }: RevenueExpenseChartProps) => {
   
   const { data, isLoading } = useRevenueExpenseByPeriod(year, periodType);
 
-  const chartData = data?.map((p) => ({
-    period: p.period,
-    Receita: p.revenue,
-    Despesa: p.expenses,
-    "Margem %": p.margin,
-  })) || [];
+  const chartData = data?.map((p) => {
+    const baseData = {
+      period: p.period,
+      isFuture: p.isFuture,
+      isCurrentPeriod: p.isCurrentPeriod,
+    };
+
+    if (p.isFuture) {
+      return {
+        ...baseData,
+        "Receita Planejada": p.revenue,
+        "Despesa Planejada": p.expenses,
+        "Retiradas Planejadas": p.withdrawals,
+        "Saldo Planejado": p.balance,
+        "Margem % Planejada": p.margin,
+        Receita: null,
+        Despesa: null,
+        Retiradas: null,
+        Saldo: null,
+        "Margem %": null,
+      };
+    } else {
+      return {
+        ...baseData,
+        Receita: p.revenue,
+        Despesa: p.expenses,
+        Retiradas: p.withdrawals,
+        Saldo: p.balance,
+        "Margem %": p.margin,
+        "Receita Planejada": null,
+        "Despesa Planejada": null,
+        "Retiradas Planejadas": null,
+        "Saldo Planejado": null,
+        "Margem % Planejada": null,
+      };
+    }
+  }) || [];
 
   const periodLabels = {
     monthly: 'Mensal',
@@ -67,7 +98,7 @@ export const RevenueExpenseChart = ({ year }: RevenueExpenseChartProps) => {
             <p className="text-muted-foreground">Carregando...</p>
           </div>
         ) : (
-          <ResponsiveContainer width="100%" height={350}>
+          <ResponsiveContainer width="100%" height={420}>
             <LineChart data={chartData}>
               <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
               
@@ -91,8 +122,14 @@ export const RevenueExpenseChart = ({ year }: RevenueExpenseChartProps) => {
               
               <Tooltip 
                 formatter={(value: any, name: string) => {
-                  if (name === "Margem %") return [formatPercentage(value), name];
+                  if (name.includes("Margem %")) return [formatPercentage(value), name];
                   return [formatCurrency(value), name];
+                }}
+                labelFormatter={(label) => {
+                  const dataPoint = chartData.find(d => d.period === label);
+                  if (dataPoint?.isFuture) return `${label} (Planejado)`;
+                  if (dataPoint?.isCurrentPeriod) return `${label} (Em Andamento)`;
+                  return label;
                 }}
                 contentStyle={{
                   backgroundColor: "hsl(var(--background))",
@@ -103,34 +140,121 @@ export const RevenueExpenseChart = ({ year }: RevenueExpenseChartProps) => {
               
               <Legend />
               
+              {/* Linhas de dados realizados (passado) */}
               <Line
                 yAxisId="left"
                 type="monotone"
                 dataKey="Receita"
-                stroke="hsl(var(--primary))"
+                stroke="hsl(142, 76%, 36%)"
                 strokeWidth={3}
-                dot={{ fill: "hsl(var(--primary))", r: 5 }}
+                dot={{ fill: "hsl(142, 76%, 36%)", r: 5 }}
                 activeDot={{ r: 7 }}
+                connectNulls={false}
               />
               
               <Line
                 yAxisId="left"
                 type="monotone"
                 dataKey="Despesa"
-                stroke="hsl(var(--destructive))"
+                stroke="hsl(0, 72%, 51%)"
                 strokeWidth={3}
-                dot={{ fill: "hsl(var(--destructive))", r: 5 }}
+                dot={{ fill: "hsl(0, 72%, 51%)", r: 5 }}
                 activeDot={{ r: 7 }}
+                connectNulls={false}
+              />
+              
+              <Line
+                yAxisId="left"
+                type="monotone"
+                dataKey="Retiradas"
+                stroke="hsl(280, 65%, 60%)"
+                strokeWidth={2.5}
+                dot={{ fill: "hsl(280, 65%, 60%)", r: 4 }}
+                activeDot={{ r: 6 }}
+                connectNulls={false}
+              />
+              
+              <Line
+                yAxisId="left"
+                type="monotone"
+                dataKey="Saldo"
+                stroke="hsl(200, 80%, 45%)"
+                strokeWidth={3}
+                dot={{ fill: "hsl(200, 80%, 45%)", r: 5 }}
+                activeDot={{ r: 7 }}
+                connectNulls={false}
               />
               
               <Line
                 yAxisId="right"
                 type="monotone"
                 dataKey="Margem %"
-                stroke="hsl(var(--accent-foreground))"
+                stroke="hsl(24, 95%, 53%)"
                 strokeWidth={2}
                 strokeDasharray="5 5"
-                dot={{ fill: "hsl(var(--accent-foreground))", r: 4 }}
+                dot={{ fill: "hsl(24, 95%, 53%)", r: 4 }}
+                connectNulls={false}
+              />
+              
+              {/* Linhas de dados planejados (futuro) */}
+              <Line
+                yAxisId="left"
+                type="monotone"
+                dataKey="Receita Planejada"
+                stroke="hsl(142, 76%, 36%)"
+                strokeWidth={2.5}
+                strokeOpacity={0.5}
+                strokeDasharray="8 4"
+                dot={{ fill: "hsl(142, 76%, 36%)", r: 4, fillOpacity: 0.5 }}
+                connectNulls={false}
+              />
+              
+              <Line
+                yAxisId="left"
+                type="monotone"
+                dataKey="Despesa Planejada"
+                stroke="hsl(0, 72%, 51%)"
+                strokeWidth={2.5}
+                strokeOpacity={0.5}
+                strokeDasharray="8 4"
+                dot={{ fill: "hsl(0, 72%, 51%)", r: 4, fillOpacity: 0.5 }}
+                connectNulls={false}
+              />
+              
+              <Line
+                yAxisId="left"
+                type="monotone"
+                dataKey="Retiradas Planejadas"
+                stroke="hsl(280, 65%, 60%)"
+                strokeWidth={2}
+                strokeOpacity={0.5}
+                strokeDasharray="8 4"
+                dot={{ fill: "hsl(280, 65%, 60%)", r: 3, fillOpacity: 0.5 }}
+                connectNulls={false}
+              />
+              
+              <Line
+                yAxisId="left"
+                type="monotone"
+                dataKey="Saldo Planejado"
+                stroke="hsl(200, 80%, 45%)"
+                strokeWidth={2.5}
+                strokeOpacity={0.5}
+                strokeDasharray="8 4"
+                dot={{ fill: "hsl(200, 80%, 45%)", r: 4, fillOpacity: 0.5 }}
+                connectNulls={false}
+              />
+              
+              <Line
+                yAxisId="right"
+                type="monotone"
+                dataKey="Margem % Planejada"
+                stroke="hsl(24, 95%, 53%)"
+                strokeWidth={1.5}
+                strokeOpacity={0.5}
+                strokeDasharray="6 6"
+                dot={{ fill: "hsl(24, 95%, 53%)", r: 3, fillOpacity: 0.5 }}
+                connectNulls={false}
               />
             </LineChart>
           </ResponsiveContainer>
