@@ -62,34 +62,44 @@ export const OperationalChart = ({ year }: OperationalChartProps) => {
 
   return (
     <Card>
-      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-4">
-        <CardTitle>
-          Evolução {periodLabels[periodType]} - Operacional
+      <CardHeader className="space-y-0 pb-4">
+        <CardTitle className="text-xl font-bold mb-4">
+          Operacional
         </CardTitle>
-        
-        <Select value={periodType} onValueChange={(v) => setPeriodType(v as PeriodType)}>
-          <SelectTrigger className="w-[180px]">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="monthly">Mensal</SelectItem>
-            <SelectItem value="quarterly">Trimestral</SelectItem>
-            <SelectItem value="semester">Semestral</SelectItem>
-          </SelectContent>
-        </Select>
       </CardHeader>
       
       <CardContent>
         <div className="flex flex-col lg:flex-row gap-6">
-          {/* Cards de Médias Mensais */}
-          <MonthlyAverageCards 
-            data={data} 
-            type="operational" 
-            isLoading={isLoading} 
-          />
+          {/* Coluna Esquerda: Média Mensal */}
+          <div className="space-y-3 w-full lg:w-64 flex-shrink-0">
+            <h3 className="text-sm font-semibold text-muted-foreground mb-3">
+              Média Mensal
+            </h3>
+            <MonthlyAverageCards 
+              data={data} 
+              type="operational" 
+              isLoading={isLoading} 
+            />
+          </div>
           
-          {/* Gráfico */}
-          <div className="flex-1 min-w-0">
+          {/* Coluna Direita: Evolução */}
+          <div className="flex-1 min-w-0 space-y-3">
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-semibold text-muted-foreground">
+                Evolução {periodLabels[periodType]}
+              </h3>
+              <Select value={periodType} onValueChange={(v) => setPeriodType(v as PeriodType)}>
+                <SelectTrigger className="w-[180px]">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="monthly">Mensal</SelectItem>
+                  <SelectItem value="quarterly">Trimestral</SelectItem>
+                  <SelectItem value="semester">Semestral</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            
             {isLoading ? (
               <div className="h-[300px] flex items-center justify-center">
                 <p className="text-muted-foreground">Carregando...</p>
