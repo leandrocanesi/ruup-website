@@ -30,23 +30,23 @@ export const WithdrawalsChart = ({ year }: WithdrawalsChartProps) => {
   const { data, isLoading } = useRevenueExpenseByPeriod(year, periodType);
 
   const chartData = data?.map((p) => {
-    const netBalance = p.balance - p.withdrawals;
+    const grossBalance = p.balance + p.withdrawals;
 
     if (p.isFuture) {
       return {
         period: p.period,
         "Retiradas Planejadas": p.withdrawals,
-        "Saldo Líquido Planejado": netBalance,
+        "Saldo Bruto Planejado": grossBalance,
         Retiradas: null,
-        "Saldo Líquido": null,
+        "Saldo Bruto": null,
       };
     } else {
       return {
         period: p.period,
         Retiradas: p.withdrawals,
-        "Saldo Líquido": netBalance,
+        "Saldo Bruto": grossBalance,
         "Retiradas Planejadas": null,
-        "Saldo Líquido Planejado": null,
+        "Saldo Bruto Planejado": null,
       };
     }
   }) || [];
@@ -61,7 +61,7 @@ export const WithdrawalsChart = ({ year }: WithdrawalsChartProps) => {
     <Card>
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-4">
         <CardTitle>
-          Evolução {periodLabels[periodType]} - Retiradas e Saldo Líquido
+          Evolução {periodLabels[periodType]} - Retiradas e Saldo Bruto
         </CardTitle>
         
         <Select value={periodType} onValueChange={(v) => setPeriodType(v as PeriodType)}>
@@ -109,10 +109,10 @@ export const WithdrawalsChart = ({ year }: WithdrawalsChartProps) => {
                 connectNulls={false}
               />
               
-              {/* Saldo Líquido Realizado */}
+              {/* Saldo Bruto Realizado */}
               <Line
                 type="monotone"
-                dataKey="Saldo Líquido"
+                dataKey="Saldo Bruto"
                 stroke="hsl(45, 93%, 47%)"
                 strokeWidth={3}
                 dot={{ fill: "hsl(45, 93%, 47%)", r: 5 }}
@@ -131,10 +131,10 @@ export const WithdrawalsChart = ({ year }: WithdrawalsChartProps) => {
                 connectNulls={false}
               />
               
-              {/* Saldo Líquido Planejado */}
+              {/* Saldo Bruto Planejado */}
               <Line
                 type="monotone"
-                dataKey="Saldo Líquido Planejado"
+                dataKey="Saldo Bruto Planejado"
                 stroke="hsl(45, 93%, 47%)"
                 strokeWidth={2.5}
                 strokeOpacity={0.5}
