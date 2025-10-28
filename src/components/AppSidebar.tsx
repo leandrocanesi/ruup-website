@@ -26,6 +26,11 @@ import { Button } from "@/components/ui/button";
 
 const activeMenuItems = [
   {
+    title: "Dashboard Principal",
+    url: "/dashboard/main",
+    icon: BarChart3,
+  },
+  {
     title: "Gestão de Leads",
     url: "/dashboard/leads",
     icon: Users,
@@ -43,11 +48,6 @@ const activeMenuItems = [
 ];
 
 const comingSoonItems = [
-  {
-    title: "Dashboard Principal",
-    url: "/dashboard/main",
-    icon: BarChart3,
-  },
   {
     title: "NPS",
     url: "/dashboard/nps",
