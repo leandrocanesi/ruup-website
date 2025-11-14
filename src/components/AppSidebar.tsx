@@ -6,7 +6,8 @@ import {
   Heart, 
   UserCog, 
   CheckSquare,
-  LogOut
+  LogOut,
+  ClipboardList
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
@@ -44,6 +45,14 @@ const activeMenuItems = [
     title: "Usuários",
     url: "/dashboard/users",
     icon: UserCog,
+  },
+];
+
+const surveyItems = [
+  {
+    title: "Validação",
+    url: "/dashboard/surveys/validation",
+    icon: ClipboardList,
   },
 ];
 
@@ -91,6 +100,33 @@ export function AppSidebar() {
           <SidebarGroupContent>
             <SidebarMenu>
               {activeMenuItems.map((item) => (
+                <SidebarMenuItem key={item.title}>
+                  <SidebarMenuButton asChild>
+                    <NavLink
+                      to={item.url}
+                      className={({ isActive }) =>
+                        `flex items-center gap-3 rounded-lg px-3 py-2 transition-all hover:text-primary ${
+                          isActive
+                            ? "bg-muted text-primary font-medium"
+                            : "text-muted-foreground hover:text-primary"
+                        }`
+                      }
+                    >
+                      <item.icon className="h-4 w-4" />
+                      {!collapsed && <span>{item.title}</span>}
+                    </NavLink>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
+        <SidebarGroup>
+          <SidebarGroupLabel>Pesquisas</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {surveyItems.map((item) => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton asChild>
                     <NavLink
