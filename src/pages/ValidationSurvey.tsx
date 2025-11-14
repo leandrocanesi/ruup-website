@@ -52,7 +52,7 @@ type SurveyFormData = z.infer<typeof surveySchema>;
 const ROLE_OPTIONS = ["Proprietário/Sócio", "Diretor(a)", "Gerente", "Coordenador(a)", "Analista", "Assistente", "Outro"];
 const SECTOR_OPTIONS = ["Tecnologia", "Serviços", "Indústria", "Comércio", "Saúde", "Educação", "Financeiro", "Agronegócio", "Outro"];
 const TOOLS_OPTIONS = ["Excel", "Google Sheets", "ERP (SAP, TOTVS, etc.)", "CRM (Salesforce, HubSpot, etc.)", "Power BI", "Tableau", "Metabase", "Outro"];
-const PRIORITY_OPTIONS = ["Ter relatórios prontos", "Automatizar processos de dados", "Acompanhamento estratégico e análise dos dados", "Outro"];
+const PRIORITY_OPTIONS = ["Ter relatórios prontos", "Automatizar processos de dados", "Acompanhamento estratégico e análise dos dados", "Desenvolvimento de soluções digitais", "Outro"];
 
 export default function ValidationSurvey() {
   const [currentSection, setCurrentSection] = useState(1);
