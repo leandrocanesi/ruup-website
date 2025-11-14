@@ -15,6 +15,8 @@ import NPSPage from "./pages/dashboard/NPSPage";
 import UsersPage from "./pages/dashboard/UsersPage";
 import TasksPage from "./pages/dashboard/TasksPage";
 import ProductFeedback from "./pages/ProductFeedback";
+import ValidationSurvey from "./pages/ValidationSurvey";
+import SurveysValidationPage from "./pages/dashboard/SurveysValidationPage";
 
 const queryClient = new QueryClient();
 
@@ -29,6 +31,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/auth" element={<Auth />} />
           <Route path="/feedback" element={<ProductFeedback />} />
+          <Route path="/pesquisa/validacao" element={<ValidationSurvey />} />
           <Route path="/dashboard" element={<DashboardLayout />}>
             <Route index element={<Navigate to="/dashboard/leads" replace />} />
             <Route path="leads" element={<LeadsPage />} />
@@ -37,6 +40,7 @@ const App = () => (
             <Route path="nps" element={<NPSPage />} />
             <Route path="users" element={<UsersPage />} />
             <Route path="tasks" element={<TasksPage />} />
+            <Route path="surveys/validation" element={<SurveysValidationPage />} />
           </Route>
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />

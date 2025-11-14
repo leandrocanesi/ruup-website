@@ -1,0 +1,164 @@
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { PieChart, Pie, Cell, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts";
+
+const COLORS = ["hsl(var(--chart-1))", "hsl(var(--chart-2))", "hsl(var(--chart-3))", "hsl(var(--chart-4))", "hsl(var(--chart-5))"];
+
+interface ValidationChartsProps {
+  stats: any;
+}
+
+export const ValidationCharts = ({ stats }: ValidationChartsProps) => {
+  if (!stats) return null;
+
+  const frequencyData = [
+    { name: "Diariamente", value: stats.daily_users || 0 },
+    { name: "Semanalmente", value: stats.weekly_users || 0 },
+    { name: "Mensalmente", value: stats.monthly_users || 0 },
+    { name: "Raramente", value: stats.rarely_users || 0 },
+  ];
+
+  const clarityData = [
+    { name: "Sim", value: stats.clear_business || 0 },
+    { name: "Parcialmente", value: stats.partial_clarity || 0 },
+    { name: "Não", value: stats.no_clarity || 0 },
+  ];
+
+  const relevanceData = [
+    { name: "Muito relevante", value: stats.very_relevant || 0 },
+    { name: "Relevante", value: stats.relevant || 0 },
+    { name: "Pouco relevante", value: stats.low_relevant || 0 },
+    { name: "Não relevante", value: stats.not_relevant || 0 },
+  ];
+
+  const budgetData = [
+    { name: "Até R$ 1k", value: stats.budget_up_to_1k || 0 },
+    { name: "R$ 1k-5k", value: stats.budget_1k_5k || 0 },
+    { name: "R$ 5k-10k", value: stats.budget_5k_10k || 0 },
+    { name: "R$ 10k-15k", value: stats.budget_10k_15k || 0 },
+    { name: "R$ 15k-20k", value: stats.budget_15k_20k || 0 },
+    { name: "R$ 20k+", value: stats.budget_above_20k || 0 },
+  ];
+
+  const organizationData = [
+    { name: "Muito organizados", value: stats.very_organized || 0 },
+    { name: "Parcialmente", value: stats.partially_organized || 0 },
+    { name: "Muito dispersos", value: stats.very_dispersed || 0 },
+  ];
+
+  const formatData = [
+    { name: "Projeto pontual", value: stats.pontual_preference || 0 },
+    { name: "Serviço contínuo", value: stats.continuous_preference || 0 },
+  ];
+
+  return (
+    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base">Frequência de Uso de Dados</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <ResponsiveContainer width="100%" height={200}>
+            <PieChart>
+              <Pie data={frequencyData} cx="50%" cy="50%" labelLine={false} outerRadius={80} fill="hsl(var(--primary))" dataKey="value">
+                {frequencyData.map((entry, index) => (
+                  <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                ))}
+              </Pie>
+              <Tooltip />
+              <Legend />
+            </PieChart>
+          </ResponsiveContainer>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base">Clareza sobre o Negócio</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <ResponsiveContainer width="100%" height={200}>
+            <BarChart data={clarityData}>
+              <CartesianGrid strokeDasharray="3 3" />
+              <XAxis dataKey="name" />
+              <YAxis />
+              <Tooltip />
+              <Bar dataKey="value" fill="hsl(var(--primary))" />
+            </BarChart>
+          </ResponsiveContainer>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base">Relevância do Serviço</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <ResponsiveContainer width="100%" height={200}>
+            <BarChart data={relevanceData}>
+              <CartesianGrid strokeDasharray="3 3" />
+              <XAxis dataKey="name" />
+              <YAxis />
+              <Tooltip />
+              <Bar dataKey="value" fill="hsl(var(--chart-2))" />
+            </BarChart>
+          </ResponsiveContainer>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base">Faixas de Orçamento</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <ResponsiveContainer width="100%" height={200}>
+            <BarChart data={budgetData}>
+              <CartesianGrid strokeDasharray="3 3" />
+              <XAxis dataKey="name" angle={-45} textAnchor="end" height={80} />
+              <YAxis />
+              <Tooltip />
+              <Bar dataKey="value" fill="hsl(var(--chart-3))" />
+            </BarChart>
+          </ResponsiveContainer>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base">Nível de Organização</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <ResponsiveContainer width="100%" height={200}>
+            <PieChart>
+              <Pie data={organizationData} cx="50%" cy="50%" innerRadius={60} outerRadius={80} fill="hsl(var(--primary))" dataKey="value">
+                {organizationData.map((entry, index) => (
+                  <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                ))}
+              </Pie>
+              <Tooltip />
+              <Legend />
+            </PieChart>
+          </ResponsiveContainer>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base">Preferência de Formato</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <ResponsiveContainer width="100%" height={200}>
+            <PieChart>
+              <Pie data={formatData} cx="50%" cy="50%" labelLine={false} outerRadius={80} fill="hsl(var(--primary))" dataKey="value" label>
+                {formatData.map((entry, index) => (
+                  <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                ))}
+              </Pie>
+              <Tooltip />
+              <Legend />
+            </PieChart>
+          </ResponsiveContainer>
+        </CardContent>
+      </Card>
+    </div>
+  );
+};
