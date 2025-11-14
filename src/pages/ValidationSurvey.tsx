@@ -78,9 +78,9 @@ export default function ValidationSurvey() {
   const onSubmit = async (data: SurveyFormData) => {
     setIsSubmitting(true);
     try {
-      const { error } = await supabase
+      const { error } = await (supabase as any)
         .from("validation_survey_responses")
-        .insert([data as any]);
+        .insert([data]);
 
       if (error) throw error;
 
