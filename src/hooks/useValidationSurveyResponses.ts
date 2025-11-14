@@ -5,7 +5,7 @@ export const useValidationSurveyResponses = () => {
   return useQuery({
     queryKey: ["validation-survey-responses"],
     queryFn: async () => {
-      const { data, error } = await supabase
+      const { data, error } = await (supabase as any)
         .from("validation_survey_responses")
         .select("*")
         .order("created_at", { ascending: false });
