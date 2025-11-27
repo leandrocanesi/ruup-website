@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useValidationSurveyStats } from "@/hooks/useValidationSurveyStats";
@@ -5,7 +6,14 @@ import { useValidationSurveyResponses } from "@/hooks/useValidationSurveyRespons
 import { ValidationCharts } from "@/components/survey/ValidationCharts";
 import { TextResponsesCard } from "@/components/survey/TextResponsesCard";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Copy, ExternalLink, Download, TrendingUp, Users, ThumbsUp, Trash2 } from "lucide-react";
+import { Copy, ExternalLink, Download, TrendingUp, Users, ThumbsUp, Trash2, Maximize2 } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
@@ -28,6 +36,7 @@ export default function SurveysValidationPage() {
   const { data: responses, isLoading: responsesLoading } = useValidationSurveyResponses();
   const { toast } = useToast();
   const queryClient = useQueryClient();
+  const [isFullTableOpen, setIsFullTableOpen] = useState(false);
 
   const surveyUrl = `${window.location.origin}/pesquisa/validacao`;
 
@@ -256,133 +265,55 @@ export default function SurveysValidationPage() {
         </CardContent>
       </Card>
 
-      {/* Responses Table */}
+      {/* Responses Table - Resumida */}
       <Card>
         <CardHeader className="flex flex-row items-center justify-between">
           <div>
             <CardTitle>Respostas Individuais</CardTitle>
             <CardDescription>{responses?.length || 0} respostas coletadas</CardDescription>
           </div>
-          <Button variant="outline" onClick={exportToCSV} disabled={!responses || responses.length === 0}>
-            <Download className="h-4 w-4 mr-2" />
-            Exportar CSV
-          </Button>
+          <div className="flex gap-2">
+            <Button 
+              variant="outline" 
+              onClick={() => setIsFullTableOpen(true)} 
+              disabled={!responses || responses.length === 0}
+            >
+              <Maximize2 className="h-4 w-4 mr-2" />
+              Ver Tabela Completa
+            </Button>
+            <Button variant="outline" onClick={exportToCSV} disabled={!responses || responses.length === 0}>
+              <Download className="h-4 w-4 mr-2" />
+              Exportar CSV
+            </Button>
+          </div>
         </CardHeader>
         <CardContent>
           {responses && responses.length > 0 ? (
-            <div className="rounded-md border overflow-x-auto">
-              <Table className="min-w-[2800px]">
+            <div className="rounded-md border">
+              <Table>
                 <TableHeader>
                   <TableRow className="bg-muted/50">
-                    {/* Identificação */}
-                    <TableHead className="sticky left-0 bg-background z-10 min-w-[140px]">Data</TableHead>
-                    <TableHead className="min-w-[150px]">Nome</TableHead>
-                    <TableHead className="min-w-[150px]">Empresa</TableHead>
-                    <TableHead className="min-w-[120px]">Telefone</TableHead>
-                    
-                    {/* Perfil */}
-                    <TableHead className="min-w-[140px]">Função</TableHead>
-                    <TableHead className="min-w-[150px]">Setor</TableHead>
-                    <TableHead className="min-w-[120px]">Porte</TableHead>
-                    
-                    {/* Uso de Dados */}
-                    <TableHead className="min-w-[200px]">Tipos de Dados</TableHead>
-                    <TableHead className="min-w-[120px]">Frequência</TableHead>
-                    <TableHead className="min-w-[120px]">Clareza</TableHead>
-                    <TableHead className="min-w-[200px]">Obstáculos Leitura</TableHead>
-                    <TableHead className="min-w-[200px]">Ferramentas</TableHead>
-                    <TableHead className="min-w-[120px]">Organização</TableHead>
-                    
-                    {/* Dores */}
-                    <TableHead className="min-w-[80px] text-center">Impacto</TableHead>
-                    <TableHead className="min-w-[100px] text-center">Buscou Solução</TableHead>
-                    <TableHead className="min-w-[200px]">Descrição Solução</TableHead>
-                    <TableHead className="min-w-[200px]">Obstáculos Resolução</TableHead>
-                    
-                    {/* Interesse */}
-                    <TableHead className="min-w-[130px]">Relevância</TableHead>
-                    <TableHead className="min-w-[140px]">Formato Preferido</TableHead>
-                    <TableHead className="min-w-[200px]">Prioridades</TableHead>
-                    
-                    {/* Comercial */}
-                    <TableHead className="min-w-[180px]">Orçamento</TableHead>
-                    <TableHead className="min-w-[100px] text-center">Colab. Interno</TableHead>
-                    <TableHead className="min-w-[150px]">Função Colaborador</TableHead>
-                    
-                    {/* Follow-up */}
-                    <TableHead className="min-w-[100px] text-center">Pode Indicar</TableHead>
-                    <TableHead className="min-w-[200px]">Contatos Indicação</TableHead>
-                    <TableHead className="min-w-[100px] text-center">Quer Updates</TableHead>
-                    
-                    {/* Ações - fixo à direita */}
-                    <TableHead className="sticky right-0 bg-background z-10 min-w-[80px] text-center">Ações</TableHead>
+                    <TableHead>Data</TableHead>
+                    <TableHead>Nome</TableHead>
+                    <TableHead>Empresa</TableHead>
+                    <TableHead>Função</TableHead>
+                    <TableHead className="text-center">Impacto</TableHead>
+                    <TableHead>Relevância</TableHead>
+                    <TableHead className="text-center">Ações</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {responses.map((response: any) => (
                     <TableRow key={response.id}>
-                      {/* Identificação */}
-                      <TableCell className="sticky left-0 bg-background z-10 whitespace-nowrap">
-                        {format(new Date(response.created_at), "dd/MM/yyyy HH:mm", { locale: ptBR })}
+                      <TableCell className="whitespace-nowrap">
+                        {format(new Date(response.created_at), "dd/MM/yyyy", { locale: ptBR })}
                       </TableCell>
                       <TableCell>{response.name || "-"}</TableCell>
                       <TableCell>{response.company || "-"}</TableCell>
-                      <TableCell>{response.contact_phone || "-"}</TableCell>
-                      
-                      {/* Perfil */}
                       <TableCell>{response.role === "Outro" ? response.role_other : response.role || "-"}</TableCell>
-                      <TableCell>{response.sector === "Outro" ? response.sector_other : response.sector || "-"}</TableCell>
-                      <TableCell>{response.company_size || "-"}</TableCell>
-                      
-                      {/* Uso de Dados */}
-                      <TableCell className="max-w-[200px] truncate" title={response.data_types_accessed}>
-                        {response.data_types_accessed || "-"}
-                      </TableCell>
-                      <TableCell>{response.data_usage_frequency || "-"}</TableCell>
-                      <TableCell>{response.business_clarity || "-"}</TableCell>
-                      <TableCell className="max-w-[200px] truncate" title={response.data_reading_obstacles}>
-                        {response.data_reading_obstacles || "-"}
-                      </TableCell>
-                      <TableCell className="max-w-[200px] truncate" title={response.tools_used?.join(", ")}>
-                        {response.tools_used?.join(", ") || "-"}
-                      </TableCell>
-                      <TableCell>{response.data_organization_level || "-"}</TableCell>
-                      
-                      {/* Dores */}
                       <TableCell className="text-center font-semibold">{response.lack_organization_impact}/10</TableCell>
-                      <TableCell className="text-center">{response.external_solution_sought ? "Sim" : "Não"}</TableCell>
-                      <TableCell className="max-w-[200px] truncate" title={response.external_solution_description || ""}>
-                        {response.external_solution_description || "-"}
-                      </TableCell>
-                      <TableCell className="max-w-[200px] truncate" title={response.resolution_obstacles}>
-                        {response.resolution_obstacles || "-"}
-                      </TableCell>
-                      
-                      {/* Interesse */}
                       <TableCell>{response.service_relevance || "-"}</TableCell>
-                      <TableCell>
-                        {response.delivery_format_preference === "Outro" 
-                          ? response.delivery_format_other 
-                          : response.delivery_format_preference || "-"}
-                      </TableCell>
-                      <TableCell className="max-w-[200px] truncate" title={response.priorities?.join(", ")}>
-                        {response.priorities?.join(", ") || "-"}
-                      </TableCell>
-                      
-                      {/* Comercial */}
-                      <TableCell>{response.budget_range || "-"}</TableCell>
-                      <TableCell className="text-center">{response.internal_collaboration_available ? "Sim" : "Não"}</TableCell>
-                      <TableCell>{response.internal_collaborator_role || "-"}</TableCell>
-                      
-                      {/* Follow-up */}
-                      <TableCell className="text-center">{response.can_refer_others ? "Sim" : "Não"}</TableCell>
-                      <TableCell className="max-w-[200px] truncate" title={response.referral_contacts || ""}>
-                        {response.referral_contacts || "-"}
-                      </TableCell>
-                      <TableCell className="text-center">{response.stay_informed ? "Sim" : "Não"}</TableCell>
-                      
-                      {/* Ações - fixo à direita */}
-                      <TableCell className="sticky right-0 bg-background z-10 text-center">
+                      <TableCell className="text-center">
                         <AlertDialog>
                           <AlertDialogTrigger asChild>
                             <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive hover:text-destructive">
@@ -422,6 +353,162 @@ export default function SurveysValidationPage() {
           )}
         </CardContent>
       </Card>
+
+      {/* Dialog Modal com Tabela Completa */}
+      <Dialog open={isFullTableOpen} onOpenChange={setIsFullTableOpen}>
+        <DialogContent className="max-w-[95vw] max-h-[90vh] overflow-hidden">
+          <DialogHeader>
+            <DialogTitle>Tabela Completa de Respostas</DialogTitle>
+            <DialogDescription>
+              Visualização de todas as {responses?.length || 0} respostas com todos os campos
+            </DialogDescription>
+          </DialogHeader>
+          <div className="overflow-auto max-h-[calc(90vh-120px)]">
+            <Table className="min-w-[2800px]">
+              <TableHeader>
+                <TableRow className="bg-muted/50">
+                  {/* Identificação */}
+                  <TableHead className="sticky left-0 bg-background z-10 min-w-[140px]">Data</TableHead>
+                  <TableHead className="min-w-[150px]">Nome</TableHead>
+                  <TableHead className="min-w-[150px]">Empresa</TableHead>
+                  <TableHead className="min-w-[120px]">Telefone</TableHead>
+                  
+                  {/* Perfil */}
+                  <TableHead className="min-w-[140px]">Função</TableHead>
+                  <TableHead className="min-w-[150px]">Setor</TableHead>
+                  <TableHead className="min-w-[120px]">Porte</TableHead>
+                  
+                  {/* Uso de Dados */}
+                  <TableHead className="min-w-[200px]">Tipos de Dados</TableHead>
+                  <TableHead className="min-w-[120px]">Frequência</TableHead>
+                  <TableHead className="min-w-[120px]">Clareza</TableHead>
+                  <TableHead className="min-w-[200px]">Obstáculos Leitura</TableHead>
+                  <TableHead className="min-w-[200px]">Ferramentas</TableHead>
+                  <TableHead className="min-w-[120px]">Organização</TableHead>
+                  
+                  {/* Dores */}
+                  <TableHead className="min-w-[80px] text-center">Impacto</TableHead>
+                  <TableHead className="min-w-[100px] text-center">Buscou Solução</TableHead>
+                  <TableHead className="min-w-[200px]">Descrição Solução</TableHead>
+                  <TableHead className="min-w-[200px]">Obstáculos Resolução</TableHead>
+                  
+                  {/* Interesse */}
+                  <TableHead className="min-w-[130px]">Relevância</TableHead>
+                  <TableHead className="min-w-[140px]">Formato Preferido</TableHead>
+                  <TableHead className="min-w-[200px]">Prioridades</TableHead>
+                  
+                  {/* Comercial */}
+                  <TableHead className="min-w-[180px]">Orçamento</TableHead>
+                  <TableHead className="min-w-[100px] text-center">Colab. Interno</TableHead>
+                  <TableHead className="min-w-[150px]">Função Colaborador</TableHead>
+                  
+                  {/* Follow-up */}
+                  <TableHead className="min-w-[100px] text-center">Pode Indicar</TableHead>
+                  <TableHead className="min-w-[200px]">Contatos Indicação</TableHead>
+                  <TableHead className="min-w-[100px] text-center">Quer Updates</TableHead>
+                  
+                  {/* Ações */}
+                  <TableHead className="min-w-[80px] text-center">Ações</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {responses?.map((response: any) => (
+                  <TableRow key={response.id}>
+                    {/* Identificação */}
+                    <TableCell className="sticky left-0 bg-background z-10 whitespace-nowrap">
+                      {format(new Date(response.created_at), "dd/MM/yyyy HH:mm", { locale: ptBR })}
+                    </TableCell>
+                    <TableCell>{response.name || "-"}</TableCell>
+                    <TableCell>{response.company || "-"}</TableCell>
+                    <TableCell>{response.contact_phone || "-"}</TableCell>
+                    
+                    {/* Perfil */}
+                    <TableCell>{response.role === "Outro" ? response.role_other : response.role || "-"}</TableCell>
+                    <TableCell>{response.sector === "Outro" ? response.sector_other : response.sector || "-"}</TableCell>
+                    <TableCell>{response.company_size || "-"}</TableCell>
+                    
+                    {/* Uso de Dados */}
+                    <TableCell className="max-w-[200px] truncate" title={response.data_types_accessed}>
+                      {response.data_types_accessed || "-"}
+                    </TableCell>
+                    <TableCell>{response.data_usage_frequency || "-"}</TableCell>
+                    <TableCell>{response.business_clarity || "-"}</TableCell>
+                    <TableCell className="max-w-[200px] truncate" title={response.data_reading_obstacles}>
+                      {response.data_reading_obstacles || "-"}
+                    </TableCell>
+                    <TableCell className="max-w-[200px] truncate" title={response.tools_used?.join(", ")}>
+                      {response.tools_used?.join(", ") || "-"}
+                    </TableCell>
+                    <TableCell>{response.data_organization_level || "-"}</TableCell>
+                    
+                    {/* Dores */}
+                    <TableCell className="text-center font-semibold">{response.lack_organization_impact}/10</TableCell>
+                    <TableCell className="text-center">{response.external_solution_sought ? "Sim" : "Não"}</TableCell>
+                    <TableCell className="max-w-[200px] truncate" title={response.external_solution_description || ""}>
+                      {response.external_solution_description || "-"}
+                    </TableCell>
+                    <TableCell className="max-w-[200px] truncate" title={response.resolution_obstacles}>
+                      {response.resolution_obstacles || "-"}
+                    </TableCell>
+                    
+                    {/* Interesse */}
+                    <TableCell>{response.service_relevance || "-"}</TableCell>
+                    <TableCell>
+                      {response.delivery_format_preference === "Outro" 
+                        ? response.delivery_format_other 
+                        : response.delivery_format_preference || "-"}
+                    </TableCell>
+                    <TableCell className="max-w-[200px] truncate" title={response.priorities?.join(", ")}>
+                      {response.priorities?.join(", ") || "-"}
+                    </TableCell>
+                    
+                    {/* Comercial */}
+                    <TableCell>{response.budget_range || "-"}</TableCell>
+                    <TableCell className="text-center">{response.internal_collaboration_available ? "Sim" : "Não"}</TableCell>
+                    <TableCell>{response.internal_collaborator_role || "-"}</TableCell>
+                    
+                    {/* Follow-up */}
+                    <TableCell className="text-center">{response.can_refer_others ? "Sim" : "Não"}</TableCell>
+                    <TableCell className="max-w-[200px] truncate" title={response.referral_contacts || ""}>
+                      {response.referral_contacts || "-"}
+                    </TableCell>
+                    <TableCell className="text-center">{response.stay_informed ? "Sim" : "Não"}</TableCell>
+                    
+                    {/* Ações */}
+                    <TableCell className="text-center">
+                      <AlertDialog>
+                        <AlertDialogTrigger asChild>
+                          <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive hover:text-destructive">
+                            <Trash2 className="h-4 w-4" />
+                          </Button>
+                        </AlertDialogTrigger>
+                        <AlertDialogContent>
+                          <AlertDialogHeader>
+                            <AlertDialogTitle>Confirmar exclusão</AlertDialogTitle>
+                            <AlertDialogDescription>
+                              Tem certeza que deseja excluir a resposta de <strong>{response.name || "Anônimo"}</strong>? 
+                              Esta ação não pode ser desfeita.
+                            </AlertDialogDescription>
+                          </AlertDialogHeader>
+                          <AlertDialogFooter>
+                            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                            <AlertDialogAction 
+                              onClick={() => handleDelete(response.id)}
+                              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                            >
+                              Excluir
+                            </AlertDialogAction>
+                          </AlertDialogFooter>
+                        </AlertDialogContent>
+                      </AlertDialog>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
