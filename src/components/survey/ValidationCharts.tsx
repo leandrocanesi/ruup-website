@@ -6,9 +6,10 @@ const COLORS = ["hsl(var(--chart-1))", "hsl(var(--chart-2))", "hsl(var(--chart-3
 interface ValidationChartsProps {
   stats: any;
   section?: "profile" | "analytics" | "all";
+  responses?: any[];
 }
 
-export const ValidationCharts = ({ stats, section = "all" }: ValidationChartsProps) => {
+export const ValidationCharts = ({ stats, section = "all", responses }: ValidationChartsProps) => {
   if (!stats) return null;
 
   const frequencyData = [
@@ -80,6 +81,35 @@ export const ValidationCharts = ({ stats, section = "all" }: ValidationChartsPro
     { name: "250-499", value: stats.size_250_499 || 0 },
     { name: "500+", value: stats.size_500_plus || 0 },
   ].filter(d => d.value > 0);
+
+  // Processar dados de arrays (ferramentas e prioridades)
+  const toolsData = responses ? (() => {
+    const toolsCount: Record<string, number> = {};
+    responses.forEach((response: any) => {
+      if (response.tools_used && Array.isArray(response.tools_used)) {
+        response.tools_used.forEach((tool: string) => {
+          toolsCount[tool] = (toolsCount[tool] || 0) + 1;
+        });
+      }
+    });
+    return Object.entries(toolsCount)
+      .map(([name, value]) => ({ name, value }))
+      .sort((a, b) => b.value - a.value);
+  })() : [];
+
+  const prioritiesData = responses ? (() => {
+    const prioritiesCount: Record<string, number> = {};
+    responses.forEach((response: any) => {
+      if (response.priorities && Array.isArray(response.priorities)) {
+        response.priorities.forEach((priority: string) => {
+          prioritiesCount[priority] = (prioritiesCount[priority] || 0) + 1;
+        });
+      }
+    });
+    return Object.entries(prioritiesCount)
+      .map(([name, value]) => ({ name, value }))
+      .sort((a, b) => b.value - a.value);
+  })() : [];
 
   // Definir quais gráficos mostrar baseado na seção
   const showProfile = section === "profile" || section === "all";
@@ -269,6 +299,46 @@ export const ValidationCharts = ({ stats, section = "all" }: ValidationChartsPro
                 <YAxis />
                 <Tooltip />
                 <Bar dataKey="value" fill="hsl(var(--chart-5))" />
+              </BarChart>
+            </ResponsiveContainer>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Ferramentas Utilizadas */}
+      {showAnalytics && toolsData.length > 0 && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">Ferramentas Utilizadas</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ResponsiveContainer width="100%" height={200}>
+              <BarChart data={toolsData} layout="vertical">
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis type="number" />
+                <YAxis type="category" dataKey="name" width={120} />
+                <Tooltip />
+                <Bar dataKey="value" fill="hsl(var(--chart-1))" />
+              </BarChart>
+            </ResponsiveContainer>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Prioridades */}
+      {showAnalytics && prioritiesData.length > 0 && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">Prioridades</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ResponsiveContainer width="100%" height={200}>
+              <BarChart data={prioritiesData} layout="vertical">
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis type="number" />
+                <YAxis type="category" dataKey="name" width={120} />
+                <Tooltip />
+                <Bar dataKey="value" fill="hsl(var(--chart-2))" />
               </BarChart>
             </ResponsiveContainer>
           </CardContent>

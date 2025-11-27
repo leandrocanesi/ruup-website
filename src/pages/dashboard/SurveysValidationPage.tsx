@@ -187,11 +187,46 @@ export default function SurveysValidationPage() {
         </Card>
       </div>
 
+      {/* Secondary KPI Cards */}
+      <div className="grid gap-4 md:grid-cols-2">
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">Buscaram Solução Externa</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">
+              {totalResponses > 0 
+                ? Math.round((stats?.sought_external_solution || 0) / totalResponses * 100)
+                : 0}%
+            </div>
+            <p className="text-xs text-muted-foreground">
+              {stats?.sought_external_solution || 0} de {totalResponses} respondentes
+            </p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">Tem Colaborador Interno</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">
+              {totalResponses > 0 
+                ? Math.round((stats?.has_internal_collaborator || 0) / totalResponses * 100)
+                : 0}%
+            </div>
+            <p className="text-xs text-muted-foreground">
+              {stats?.has_internal_collaborator || 0} de {totalResponses} respondentes
+            </p>
+          </CardContent>
+        </Card>
+      </div>
+
       {/* Cards de Perfil - Logo abaixo dos Big Numbers */}
-      {stats && <ValidationCharts stats={stats} section="profile" />}
+      {stats && <ValidationCharts stats={stats} section="profile" responses={responses} />}
 
       {/* Charts de Analytics */}
-      {stats && <ValidationCharts stats={stats} section="analytics" />}
+      {stats && <ValidationCharts stats={stats} section="analytics" responses={responses} />}
 
       {/* Text Responses Section */}
       {responses && responses.length > 0 && (
@@ -209,6 +244,10 @@ export default function SurveysValidationPage() {
             <TextResponsesCard 
               title="Obstáculos para Resolução" 
               responses={responses?.map((r: any) => r.resolution_obstacles) || []} 
+            />
+            <TextResponsesCard 
+              title="Soluções Buscadas" 
+              responses={responses?.map((r: any) => r.external_solution_description).filter(Boolean) || []} 
             />
           </div>
         </div>
