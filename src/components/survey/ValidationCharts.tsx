@@ -5,9 +5,10 @@ const COLORS = ["hsl(var(--chart-1))", "hsl(var(--chart-2))", "hsl(var(--chart-3
 
 interface ValidationChartsProps {
   stats: any;
+  section?: "profile" | "analytics" | "all";
 }
 
-export const ValidationCharts = ({ stats }: ValidationChartsProps) => {
+export const ValidationCharts = ({ stats, section = "all" }: ValidationChartsProps) => {
   if (!stats) return null;
 
   const frequencyData = [
@@ -80,8 +81,14 @@ export const ValidationCharts = ({ stats }: ValidationChartsProps) => {
     { name: "500+", value: stats.size_500_plus || 0 },
   ].filter(d => d.value > 0);
 
+  // Definir quais gráficos mostrar baseado na seção
+  const showProfile = section === "profile" || section === "all";
+  const showAnalytics = section === "analytics" || section === "all";
+
   return (
     <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {/* Frequência de Uso */}
+      {showAnalytics && (
       <Card>
         <CardHeader>
           <CardTitle className="text-base">Frequência de Uso de Dados</CardTitle>
@@ -97,10 +104,13 @@ export const ValidationCharts = ({ stats }: ValidationChartsProps) => {
               <Tooltip />
               <Legend />
             </PieChart>
-          </ResponsiveContainer>
-        </CardContent>
-      </Card>
+        </ResponsiveContainer>
+      </CardContent>
+    </Card>
+      )}
 
+      {/* Clareza sobre o Negócio */}
+      {showAnalytics && (
       <Card>
         <CardHeader>
           <CardTitle className="text-base">Clareza sobre o Negócio</CardTitle>
@@ -114,10 +124,13 @@ export const ValidationCharts = ({ stats }: ValidationChartsProps) => {
               <Tooltip />
               <Bar dataKey="value" fill="hsl(var(--primary))" />
             </BarChart>
-          </ResponsiveContainer>
-        </CardContent>
-      </Card>
+        </ResponsiveContainer>
+      </CardContent>
+    </Card>
+      )}
 
+      {/* Relevância do Serviço */}
+      {showAnalytics && (
       <Card>
         <CardHeader>
           <CardTitle className="text-base">Relevância do Serviço</CardTitle>
@@ -131,10 +144,13 @@ export const ValidationCharts = ({ stats }: ValidationChartsProps) => {
               <Tooltip />
               <Bar dataKey="value" fill="hsl(var(--chart-2))" />
             </BarChart>
-          </ResponsiveContainer>
-        </CardContent>
-      </Card>
+        </ResponsiveContainer>
+      </CardContent>
+    </Card>
+      )}
 
+      {/* Faixas de Orçamento */}
+      {showAnalytics && (
       <Card>
         <CardHeader>
           <CardTitle className="text-base">Faixas de Orçamento</CardTitle>
@@ -148,10 +164,13 @@ export const ValidationCharts = ({ stats }: ValidationChartsProps) => {
               <Tooltip />
               <Bar dataKey="value" fill="hsl(var(--chart-3))" />
             </BarChart>
-          </ResponsiveContainer>
-        </CardContent>
-      </Card>
+        </ResponsiveContainer>
+      </CardContent>
+    </Card>
+      )}
 
+      {/* Nível de Organização */}
+      {showAnalytics && (
       <Card>
         <CardHeader>
           <CardTitle className="text-base">Nível de Organização</CardTitle>
@@ -167,10 +186,13 @@ export const ValidationCharts = ({ stats }: ValidationChartsProps) => {
               <Tooltip />
               <Legend />
             </PieChart>
-          </ResponsiveContainer>
-        </CardContent>
-      </Card>
+        </ResponsiveContainer>
+      </CardContent>
+    </Card>
+      )}
 
+      {/* Preferência de Formato */}
+      {showAnalytics && (
       <Card>
         <CardHeader>
           <CardTitle className="text-base">Preferência de Formato</CardTitle>
@@ -186,11 +208,13 @@ export const ValidationCharts = ({ stats }: ValidationChartsProps) => {
               <Tooltip />
               <Legend />
             </PieChart>
-          </ResponsiveContainer>
-        </CardContent>
-      </Card>
+        </ResponsiveContainer>
+      </CardContent>
+    </Card>
+      )}
 
-      {roleData.length > 0 && (
+      {/* Função (Role) */}
+      {showProfile && roleData.length > 0 && (
         <Card>
           <CardHeader>
             <CardTitle className="text-base">Função</CardTitle>
@@ -211,7 +235,8 @@ export const ValidationCharts = ({ stats }: ValidationChartsProps) => {
         </Card>
       )}
 
-      {sectorData.length > 0 && (
+      {/* Setor */}
+      {showProfile && sectorData.length > 0 && (
         <Card>
           <CardHeader>
             <CardTitle className="text-base">Setor</CardTitle>
@@ -230,7 +255,8 @@ export const ValidationCharts = ({ stats }: ValidationChartsProps) => {
         </Card>
       )}
 
-      {companySizeData.length > 0 && (
+      {/* Porte da Empresa */}
+      {showProfile && companySizeData.length > 0 && (
         <Card>
           <CardHeader>
             <CardTitle className="text-base">Porte da Empresa</CardTitle>
