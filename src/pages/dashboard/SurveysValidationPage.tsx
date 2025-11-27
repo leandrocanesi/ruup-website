@@ -4,15 +4,29 @@ import { useValidationSurveyStats } from "@/hooks/useValidationSurveyStats";
 import { useValidationSurveyResponses } from "@/hooks/useValidationSurveyResponses";
 import { ValidationCharts } from "@/components/survey/ValidationCharts";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Copy, ExternalLink, Download, TrendingUp, Users, DollarSign, ThumbsUp } from "lucide-react";
+import { Copy, ExternalLink, Download, TrendingUp, Users, DollarSign, ThumbsUp, Trash2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+import { supabase } from "@/integrations/supabase/client";
+import { useQueryClient } from "@tanstack/react-query";
 
 export default function SurveysValidationPage() {
   const { data: stats, isLoading: statsLoading } = useValidationSurveyStats();
   const { data: responses, isLoading: responsesLoading } = useValidationSurveyResponses();
   const { toast } = useToast();
+  const queryClient = useQueryClient();
 
   const surveyUrl = `${window.location.origin}/pesquisa/validacao`;
 
@@ -22,6 +36,31 @@ export default function SurveysValidationPage() {
       title: "URL copiada!",
       description: "O link da pesquisa foi copiado para a área de transferência.",
     });
+  };
+
+  const handleDelete = async (id: string) => {
+    try {
+      const { error } = await (supabase as any)
+        .from("validation_survey_responses")
+        .delete()
+        .eq("id", id);
+
+      if (error) throw error;
+
+      toast({
+        title: "Resposta excluída",
+        description: "O registro foi removido com sucesso.",
+      });
+
+      queryClient.invalidateQueries({ queryKey: ["validation-survey-responses"] });
+      queryClient.invalidateQueries({ queryKey: ["validation-survey-stats"] });
+    } catch (error: any) {
+      toast({
+        title: "Erro ao excluir",
+        description: error.message,
+        variant: "destructive",
+      });
+    }
   };
 
   const exportToCSV = () => {
@@ -235,6 +274,7 @@ export default function SurveysValidationPage() {
                     <TableHead className="text-center">Impacto</TableHead>
                     <TableHead>Relevância</TableHead>
                     <TableHead>Orçamento</TableHead>
+                    <TableHead className="text-center">Ações</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -250,6 +290,33 @@ export default function SurveysValidationPage() {
                       <TableCell className="text-center font-semibold">{response.lack_organization_impact}/10</TableCell>
                       <TableCell>{response.service_relevance}</TableCell>
                       <TableCell>{response.budget_range}</TableCell>
+                      <TableCell className="text-center">
+                        <AlertDialog>
+                          <AlertDialogTrigger asChild>
+                            <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive hover:text-destructive">
+                              <Trash2 className="h-4 w-4" />
+                            </Button>
+                          </AlertDialogTrigger>
+                          <AlertDialogContent>
+                            <AlertDialogHeader>
+                              <AlertDialogTitle>Confirmar exclusão</AlertDialogTitle>
+                              <AlertDialogDescription>
+                                Tem certeza que deseja excluir a resposta de <strong>{response.name || "Anônimo"}</strong>? 
+                                Esta ação não pode ser desfeita.
+                              </AlertDialogDescription>
+                            </AlertDialogHeader>
+                            <AlertDialogFooter>
+                              <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                              <AlertDialogAction 
+                                onClick={() => handleDelete(response.id)}
+                                className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                              >
+                                Excluir
+                              </AlertDialogAction>
+                            </AlertDialogFooter>
+                          </AlertDialogContent>
+                        </AlertDialog>
+                      </TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
