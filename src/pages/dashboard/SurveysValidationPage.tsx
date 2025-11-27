@@ -232,10 +232,14 @@ export default function SurveysValidationPage() {
       {responses && responses.length > 0 && (
         <div className="space-y-4">
           <h2 className="text-xl font-semibold">Respostas Abertas</h2>
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 md:grid-cols-2">
             <TextResponsesCard 
               title="Tipos de Dados Acessados" 
               responses={responses?.map((r: any) => r.data_types_accessed) || []} 
+            />
+            <TextResponsesCard 
+              title="Soluções Buscadas" 
+              responses={responses?.map((r: any) => r.external_solution_description).filter(Boolean) || []} 
             />
             <TextResponsesCard 
               title="Obstáculos na Leitura de Dados" 
@@ -244,10 +248,6 @@ export default function SurveysValidationPage() {
             <TextResponsesCard 
               title="Obstáculos para Resolução" 
               responses={responses?.map((r: any) => r.resolution_obstacles) || []} 
-            />
-            <TextResponsesCard 
-              title="Soluções Buscadas" 
-              responses={responses?.map((r: any) => r.external_solution_description).filter(Boolean) || []} 
             />
           </div>
         </div>
