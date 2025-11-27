@@ -318,9 +318,141 @@ export type Database = {
         }
         Relationships: []
       }
+      validation_survey_responses: {
+        Row: {
+          budget_range: string
+          business_clarity: string
+          can_refer_others: boolean
+          company: string | null
+          contact_phone: string | null
+          created_at: string | null
+          data_organization_level: string
+          data_reading_obstacles: string
+          data_types_accessed: string
+          data_usage_frequency: string
+          delivery_format_other: string | null
+          delivery_format_preference: string
+          external_solution_description: string | null
+          external_solution_sought: boolean
+          id: string
+          internal_collaboration_available: boolean
+          internal_collaborator_role: string | null
+          lack_organization_impact: number
+          name: string | null
+          priorities: string[]
+          priorities_other: string | null
+          referral_contacts: string | null
+          resolution_obstacles: string
+          role: string
+          role_other: string | null
+          sector: string
+          sector_other: string | null
+          service_relevance: string
+          stay_informed: boolean
+          tools_other: string | null
+          tools_used: string[]
+        }
+        Insert: {
+          budget_range: string
+          business_clarity: string
+          can_refer_others: boolean
+          company?: string | null
+          contact_phone?: string | null
+          created_at?: string | null
+          data_organization_level: string
+          data_reading_obstacles: string
+          data_types_accessed: string
+          data_usage_frequency: string
+          delivery_format_other?: string | null
+          delivery_format_preference: string
+          external_solution_description?: string | null
+          external_solution_sought: boolean
+          id?: string
+          internal_collaboration_available: boolean
+          internal_collaborator_role?: string | null
+          lack_organization_impact: number
+          name?: string | null
+          priorities: string[]
+          priorities_other?: string | null
+          referral_contacts?: string | null
+          resolution_obstacles: string
+          role: string
+          role_other?: string | null
+          sector: string
+          sector_other?: string | null
+          service_relevance: string
+          stay_informed: boolean
+          tools_other?: string | null
+          tools_used: string[]
+        }
+        Update: {
+          budget_range?: string
+          business_clarity?: string
+          can_refer_others?: boolean
+          company?: string | null
+          contact_phone?: string | null
+          created_at?: string | null
+          data_organization_level?: string
+          data_reading_obstacles?: string
+          data_types_accessed?: string
+          data_usage_frequency?: string
+          delivery_format_other?: string | null
+          delivery_format_preference?: string
+          external_solution_description?: string | null
+          external_solution_sought?: boolean
+          id?: string
+          internal_collaboration_available?: boolean
+          internal_collaborator_role?: string | null
+          lack_organization_impact?: number
+          name?: string | null
+          priorities?: string[]
+          priorities_other?: string | null
+          referral_contacts?: string | null
+          resolution_obstacles?: string
+          role?: string
+          role_other?: string | null
+          sector?: string
+          sector_other?: string | null
+          service_relevance?: string
+          stay_informed?: boolean
+          tools_other?: string | null
+          tools_used?: string[]
+        }
+        Relationships: []
+      }
     }
     Views: {
-      [_ in never]: never
+      validation_survey_stats: {
+        Row: {
+          avg_organization_impact: number | null
+          budget_10k_15k: number | null
+          budget_15k_20k: number | null
+          budget_1k_5k: number | null
+          budget_5k_10k: number | null
+          budget_above_20k: number | null
+          budget_up_to_1k: number | null
+          can_refer: number | null
+          clear_business: number | null
+          continuous_preference: number | null
+          daily_users: number | null
+          low_relevant: number | null
+          monthly_users: number | null
+          no_clarity: number | null
+          not_relevant: number | null
+          partial_clarity: number | null
+          partially_organized: number | null
+          pontual_preference: number | null
+          rarely_users: number | null
+          relevant: number | null
+          total_responses: number | null
+          very_dispersed: number | null
+          very_organized: number | null
+          very_relevant: number | null
+          wants_updates: number | null
+          weekly_users: number | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
       [_ in never]: never
