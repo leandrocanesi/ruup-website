@@ -63,10 +63,22 @@ const COMPANY_SIZE_OPTIONS = [
   "mais de 500 colaboradores"
 ];
 
+const SECTION_FIELDS: Record<number, (keyof SurveyFormData)[]> = {
+  1: ['role', 'sector', 'company_size'],
+  2: ['data_types_accessed', 'data_usage_frequency', 'business_clarity', 'data_reading_obstacles', 'tools_used'],
+  3: ['lack_organization_impact', 'resolution_obstacles'],
+  4: ['service_relevance', 'delivery_format_preference', 'priorities'],
+  5: ['data_organization_level'],
+  6: ['budget_range'],
+  7: [],
+};
+
 export default function ValidationSurvey() {
   const [currentSection, setCurrentSection] = useState(1);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [sectionsWithErrors, setSectionsWithErrors] = useState<number[]>([]);
+  const [completedSections, setCompletedSections] = useState<number[]>([]);
   const { toast } = useToast();
 
   const form = useForm<SurveyFormData>({
@@ -83,6 +95,13 @@ export default function ValidationSurvey() {
   });
 
   const { register, handleSubmit, watch, setValue, formState: { errors } } = form;
+
+  const validateCurrentSection = async () => {
+    const fieldsToValidate = SECTION_FIELDS[currentSection];
+    if (fieldsToValidate.length === 0) return true;
+    const result = await form.trigger(fieldsToValidate);
+    return result;
+  };
 
   const onSubmit = async (data: SurveyFormData) => {
     setIsSubmitting(true);
@@ -115,7 +134,73 @@ export default function ValidationSurvey() {
     }
   };
 
-  const nextSection = () => {
+  const onFormError = (formErrors: any) => {
+    const sectionsWithErrors: number[] = [];
+    
+    Object.keys(SECTION_FIELDS).forEach((section) => {
+      const sectionNum = parseInt(section);
+      const hasError = SECTION_FIELDS[sectionNum].some(field => formErrors[field]);
+      if (hasError) sectionsWithErrors.push(sectionNum);
+    });
+    
+    if (sectionsWithErrors.length > 0) {
+      const errorMessages = Object.entries(formErrors)
+        .map(([field, err]: [string, any]) => err?.message)
+        .filter(Boolean)
+        .slice(0, 3);
+      
+      toast({
+        title: "Campos obrigatórios não preenchidos",
+        description: (
+          <div className="space-y-2">
+            <p>Seções com pendências: {sectionsWithErrors.join(', ')}</p>
+            {errorMessages.length > 0 && (
+              <ul className="list-disc pl-4 text-sm">
+                {errorMessages.map((msg, i) => <li key={i}>{msg}</li>)}
+              </ul>
+            )}
+          </div>
+        ),
+        variant: "destructive",
+        duration: 10000,
+      });
+      
+      setCurrentSection(sectionsWithErrors[0]);
+    }
+  };
+
+  const nextSection = async () => {
+    const isValid = await validateCurrentSection();
+    
+    if (!isValid) {
+      const fieldsWithErrors = SECTION_FIELDS[currentSection]
+        .filter(field => errors[field])
+        .map(field => errors[field]?.message)
+        .filter(Boolean);
+      
+      // Adicionar seção atual aos erros
+      if (!sectionsWithErrors.includes(currentSection)) {
+        setSectionsWithErrors([...sectionsWithErrors, currentSection]);
+      }
+      
+      toast({
+        title: "Campos obrigatórios não preenchidos",
+        description: fieldsWithErrors.length > 0 ? (
+          <ul className="list-disc pl-4">
+            {fieldsWithErrors.map((msg, i) => <li key={i}>{msg}</li>)}
+          </ul>
+        ) : "Por favor, preencha todos os campos obrigatórios desta seção.",
+        variant: "destructive",
+      });
+      return;
+    }
+    
+    // Marcar seção como completa e remover dos erros
+    if (!completedSections.includes(currentSection)) {
+      setCompletedSections([...completedSections, currentSection]);
+    }
+    setSectionsWithErrors(sectionsWithErrors.filter(s => s !== currentSection));
+    
     if (currentSection < 7) setCurrentSection(currentSection + 1);
   };
 
@@ -173,9 +258,14 @@ export default function ValidationSurvey() {
           <p className="text-muted-foreground">Ajude-nos a entender melhor suas necessidades com dados</p>
         </div>
 
-        <SectionProgress currentSection={currentSection} totalSections={7} />
+        <SectionProgress 
+          currentSection={currentSection} 
+          totalSections={7}
+          sectionsWithErrors={sectionsWithErrors}
+          completedSections={completedSections}
+        />
 
-        <form onSubmit={handleSubmit(onSubmit)} className="mt-8 space-y-6">
+        <form onSubmit={handleSubmit(onSubmit, onFormError)} className="mt-8 space-y-6">
           {/* Seção 1: Informações iniciais */}
           {currentSection === 1 && (
             <Card>
