@@ -187,8 +187,11 @@ export default function SurveysValidationPage() {
         </Card>
       </div>
 
-      {/* Charts */}
-      {stats && <ValidationCharts stats={stats} />}
+      {/* Cards de Perfil - Logo abaixo dos Big Numbers */}
+      {stats && <ValidationCharts stats={stats} section="profile" />}
+
+      {/* Charts de Analytics */}
+      {stats && <ValidationCharts stats={stats} section="analytics" />}
 
       {/* Text Responses Section */}
       {responses && responses.length > 0 && (
