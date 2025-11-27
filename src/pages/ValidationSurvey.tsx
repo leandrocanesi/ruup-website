@@ -63,15 +63,15 @@ const COMPANY_SIZE_OPTIONS = [
   "mais de 500 colaboradores"
 ];
 
-const SECTION_FIELDS: Record<number, (keyof SurveyFormData)[]> = {
-  1: ['role', 'sector', 'company_size'],
-  2: ['data_types_accessed', 'data_usage_frequency', 'business_clarity', 'data_reading_obstacles', 'tools_used'],
-  3: ['lack_organization_impact', 'resolution_obstacles'],
-  4: ['service_relevance', 'delivery_format_preference', 'priorities'],
-  5: ['data_organization_level'],
-  6: ['budget_range'],
-  7: [],
-};
+  const SECTION_FIELDS: Record<number, (keyof SurveyFormData)[]> = {
+    1: ['role', 'sector', 'company_size'],
+    2: ['data_types_accessed', 'data_usage_frequency', 'business_clarity', 'data_reading_obstacles', 'tools_used'],
+    3: ['lack_organization_impact', 'resolution_obstacles'],
+    4: ['service_relevance', 'delivery_format_preference', 'priorities'],
+    5: ['data_organization_level'],
+    6: ['budget_range'],
+    7: ['stay_informed'],
+  };
 
 export default function ValidationSurvey() {
   const [currentSection, setCurrentSection] = useState(1);
@@ -84,6 +84,18 @@ export default function ValidationSurvey() {
   const form = useForm<SurveyFormData>({
     resolver: zodResolver(surveySchema),
     defaultValues: {
+      role: "",
+      sector: "",
+      company_size: "",
+      data_types_accessed: "",
+      data_usage_frequency: "",
+      business_clarity: "",
+      data_reading_obstacles: "",
+      resolution_obstacles: "",
+      service_relevance: "",
+      delivery_format_preference: "",
+      data_organization_level: "",
+      budget_range: "",
       lack_organization_impact: 5,
       external_solution_sought: false,
       internal_collaboration_available: false,
@@ -170,17 +182,33 @@ export default function ValidationSurvey() {
   };
 
   const nextSection = async () => {
-    const isValid = await validateCurrentSection();
+    const fieldsToValidate = SECTION_FIELDS[currentSection];
+    if (fieldsToValidate.length === 0) {
+      if (currentSection < 7) setCurrentSection(currentSection + 1);
+      return;
+    }
+    
+    const isValid = await form.trigger(fieldsToValidate);
     
     if (!isValid) {
-      const fieldsWithErrors = SECTION_FIELDS[currentSection]
-        .filter(field => errors[field])
-        .map(field => errors[field]?.message)
+      // Obter erros atualizados APÓS o trigger
+      const currentErrors = form.formState.errors;
+      const fieldsWithErrors = fieldsToValidate
+        .filter(field => currentErrors[field])
+        .map(field => currentErrors[field]?.message)
         .filter(Boolean);
       
-      // Adicionar seção atual aos erros
+      // Atualizar estado de seções com erro
       if (!sectionsWithErrors.includes(currentSection)) {
         setSectionsWithErrors([...sectionsWithErrors, currentSection]);
+      }
+      
+      // Scroll para o primeiro campo com erro
+      const firstFieldWithError = fieldsToValidate.find(field => currentErrors[field]);
+      if (firstFieldWithError) {
+        const element = document.querySelector(`[name="${firstFieldWithError}"]`) || 
+                       document.getElementById(firstFieldWithError);
+        element?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
       
       toast({
