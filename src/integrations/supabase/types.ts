@@ -324,6 +324,7 @@ export type Database = {
           business_clarity: string
           can_refer_others: boolean
           company: string | null
+          company_size: string | null
           contact_phone: string | null
           created_at: string | null
           data_organization_level: string
@@ -357,6 +358,7 @@ export type Database = {
           business_clarity: string
           can_refer_others: boolean
           company?: string | null
+          company_size?: string | null
           contact_phone?: string | null
           created_at?: string | null
           data_organization_level: string
@@ -390,6 +392,7 @@ export type Database = {
           business_clarity?: string
           can_refer_others?: boolean
           company?: string | null
+          company_size?: string | null
           contact_phone?: string | null
           created_at?: string | null
           data_organization_level?: string
