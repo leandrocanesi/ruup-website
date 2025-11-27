@@ -438,6 +438,7 @@ export type Database = {
           clear_business: number | null
           continuous_preference: number | null
           daily_users: number | null
+          has_internal_collaborator: number | null
           low_relevant: number | null
           monthly_users: number | null
           no_clarity: number | null
@@ -447,6 +448,29 @@ export type Database = {
           pontual_preference: number | null
           rarely_users: number | null
           relevant: number | null
+          role_analyst: number | null
+          role_assistant: number | null
+          role_coordinator: number | null
+          role_director: number | null
+          role_manager: number | null
+          role_other: number | null
+          role_owner: number | null
+          sector_agro: number | null
+          sector_commerce: number | null
+          sector_education: number | null
+          sector_finance: number | null
+          sector_health: number | null
+          sector_industry: number | null
+          sector_other: number | null
+          sector_services: number | null
+          sector_tech: number | null
+          size_1: number | null
+          size_10_49: number | null
+          size_2_9: number | null
+          size_250_499: number | null
+          size_50_249: number | null
+          size_500_plus: number | null
+          sought_external_solution: number | null
           total_responses: number | null
           very_dispersed: number | null
           very_organized: number | null
