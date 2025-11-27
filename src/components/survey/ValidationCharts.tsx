@@ -50,6 +50,36 @@ export const ValidationCharts = ({ stats }: ValidationChartsProps) => {
     { name: "Serviço contínuo", value: stats.continuous_preference || 0 },
   ];
 
+  const roleData = [
+    { name: "Proprietário/Sócio", value: stats.role_owner || 0 },
+    { name: "Diretor(a)", value: stats.role_director || 0 },
+    { name: "Gerente", value: stats.role_manager || 0 },
+    { name: "Coordenador(a)", value: stats.role_coordinator || 0 },
+    { name: "Analista", value: stats.role_analyst || 0 },
+    { name: "Outro", value: (stats.role_assistant || 0) + (stats.role_other || 0) },
+  ].filter(d => d.value > 0);
+
+  const sectorData = [
+    { name: "Tecnologia", value: stats.sector_tech || 0 },
+    { name: "Serviços", value: stats.sector_services || 0 },
+    { name: "Indústria", value: stats.sector_industry || 0 },
+    { name: "Comércio", value: stats.sector_commerce || 0 },
+    { name: "Saúde", value: stats.sector_health || 0 },
+    { name: "Educação", value: stats.sector_education || 0 },
+    { name: "Financeiro", value: stats.sector_finance || 0 },
+    { name: "Agronegócio", value: stats.sector_agro || 0 },
+    { name: "Outro", value: stats.sector_other || 0 },
+  ].filter(d => d.value > 0);
+
+  const companySizeData = [
+    { name: "1", value: stats.size_1 || 0 },
+    { name: "2-9", value: stats.size_2_9 || 0 },
+    { name: "10-49", value: stats.size_10_49 || 0 },
+    { name: "50-249", value: stats.size_50_249 || 0 },
+    { name: "250-499", value: stats.size_250_499 || 0 },
+    { name: "500+", value: stats.size_500_plus || 0 },
+  ].filter(d => d.value > 0);
+
   return (
     <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
       <Card>
@@ -159,6 +189,65 @@ export const ValidationCharts = ({ stats }: ValidationChartsProps) => {
           </ResponsiveContainer>
         </CardContent>
       </Card>
+
+      {roleData.length > 0 && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">Função</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ResponsiveContainer width="100%" height={200}>
+              <PieChart>
+                <Pie data={roleData} cx="50%" cy="50%" labelLine={false} outerRadius={80} fill="hsl(var(--primary))" dataKey="value">
+                  {roleData.map((entry, index) => (
+                    <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                  ))}
+                </Pie>
+                <Tooltip />
+                <Legend />
+              </PieChart>
+            </ResponsiveContainer>
+          </CardContent>
+        </Card>
+      )}
+
+      {sectorData.length > 0 && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">Setor</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ResponsiveContainer width="100%" height={200}>
+              <BarChart data={sectorData} layout="vertical">
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis type="number" />
+                <YAxis type="category" dataKey="name" width={100} />
+                <Tooltip />
+                <Bar dataKey="value" fill="hsl(var(--chart-4))" />
+              </BarChart>
+            </ResponsiveContainer>
+          </CardContent>
+        </Card>
+      )}
+
+      {companySizeData.length > 0 && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">Porte da Empresa</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ResponsiveContainer width="100%" height={200}>
+              <BarChart data={companySizeData}>
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis dataKey="name" />
+                <YAxis />
+                <Tooltip />
+                <Bar dataKey="value" fill="hsl(var(--chart-5))" />
+              </BarChart>
+            </ResponsiveContainer>
+          </CardContent>
+        </Card>
+      )}
     </div>
   );
 };

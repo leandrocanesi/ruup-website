@@ -3,8 +3,9 @@ import { Button } from "@/components/ui/button";
 import { useValidationSurveyStats } from "@/hooks/useValidationSurveyStats";
 import { useValidationSurveyResponses } from "@/hooks/useValidationSurveyResponses";
 import { ValidationCharts } from "@/components/survey/ValidationCharts";
+import { TextResponsesCard } from "@/components/survey/TextResponsesCard";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Copy, ExternalLink, Download, TrendingUp, Users, DollarSign, ThumbsUp, Trash2 } from "lucide-react";
+import { Copy, ExternalLink, Download, TrendingUp, Users, ThumbsUp, Trash2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
@@ -111,9 +112,6 @@ export default function SurveysValidationPage() {
   const relevanceRate = totalResponses > 0 
     ? Math.round(((stats?.very_relevant || 0) + (stats?.relevant || 0)) / totalResponses * 100)
     : 0;
-  const referralRate = totalResponses > 0
-    ? Math.round((stats?.can_refer || 0) / totalResponses * 100)
-    : 0;
 
   return (
     <div className="space-y-6">
@@ -146,7 +144,7 @@ export default function SurveysValidationPage() {
       </Card>
 
       {/* KPI Cards */}
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Total de Respostas</CardTitle>
@@ -178,21 +176,31 @@ export default function SurveysValidationPage() {
             <p className="text-xs text-muted-foreground">Acham o serviço relevante</p>
           </CardContent>
         </Card>
-
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Podem Indicar</CardTitle>
-            <DollarSign className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{referralRate}%</div>
-            <p className="text-xs text-muted-foreground">Conhecem outros interessados</p>
-          </CardContent>
-        </Card>
       </div>
 
       {/* Charts */}
       {stats && <ValidationCharts stats={stats} />}
+
+      {/* Text Responses Section */}
+      {responses && responses.length > 0 && (
+        <div className="space-y-4">
+          <h2 className="text-xl font-semibold">Respostas Abertas</h2>
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <TextResponsesCard 
+              title="Tipos de Dados Acessados" 
+              responses={responses?.map((r: any) => r.data_types_accessed) || []} 
+            />
+            <TextResponsesCard 
+              title="Obstáculos na Leitura de Dados" 
+              responses={responses?.map((r: any) => r.data_reading_obstacles) || []} 
+            />
+            <TextResponsesCard 
+              title="Obstáculos para Resolução" 
+              responses={responses?.map((r: any) => r.resolution_obstacles) || []} 
+            />
+          </div>
+        </div>
+      )}
 
       {/* Insights Card */}
       <Card>
