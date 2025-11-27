@@ -13,35 +13,36 @@ import { SectionProgress } from "@/components/survey/SectionProgress";
 import { ScaleInput } from "@/components/survey/ScaleInput";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
-import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Instagram, Globe } from "lucide-react";
 
 const surveySchema = z.object({
   name: z.string().optional(),
   company: z.string().optional(),
-  role: z.string().min(1, "Selecione uma função"),
+  role: z.string().min(1, "Campo 'Função' é obrigatório"),
   role_other: z.string().optional(),
-  sector: z.string().min(1, "Selecione um setor"),
+  sector: z.string().min(1, "Campo 'Setor de atuação' é obrigatório"),
   sector_other: z.string().optional(),
-  data_types_accessed: z.string().min(10, "Descreva os tipos de dados que você acessa"),
-  data_usage_frequency: z.string().min(1, "Selecione uma opção"),
-  business_clarity: z.string().min(1, "Selecione uma opção"),
-  data_reading_obstacles: z.string().min(10, "Descreva os obstáculos"),
-  tools_used: z.array(z.string()).min(1, "Selecione pelo menos uma ferramenta"),
+  company_size: z.string().min(1, "Campo 'Porte da empresa' é obrigatório"),
+  data_types_accessed: z.string().min(10, "Campo 'Tipos de dados' requer mínimo de 10 caracteres"),
+  data_usage_frequency: z.string().min(1, "Campo 'Frequência de uso de dados' é obrigatório"),
+  business_clarity: z.string().min(1, "Campo 'Clareza sobre o negócio' é obrigatório"),
+  data_reading_obstacles: z.string().min(10, "Campo 'Obstáculos na leitura de dados' requer mínimo de 10 caracteres"),
+  tools_used: z.array(z.string()).min(1, "Campo 'Ferramentas' requer pelo menos uma seleção"),
   tools_other: z.string().optional(),
   lack_organization_impact: z.number().min(0).max(10),
   external_solution_sought: z.boolean(),
   external_solution_description: z.string().optional(),
-  resolution_obstacles: z.string().min(10, "Descreva os obstáculos"),
-  service_relevance: z.string().min(1, "Selecione uma opção"),
-  delivery_format_preference: z.string().min(1, "Selecione uma opção"),
+  resolution_obstacles: z.string().min(10, "Campo 'Obstáculos para resolução' requer mínimo de 10 caracteres"),
+  service_relevance: z.string().min(1, "Campo 'Relevância do serviço' é obrigatório"),
+  delivery_format_preference: z.string().min(1, "Campo 'Formato de entrega' é obrigatório"),
   delivery_format_other: z.string().optional(),
-  priorities: z.array(z.string()).min(1, "Selecione pelo menos uma prioridade"),
+  priorities: z.array(z.string()).min(1, "Campo 'Prioridades' requer pelo menos uma seleção"),
   priorities_other: z.string().optional(),
-  data_organization_level: z.string().min(1, "Selecione uma opção"),
+  data_organization_level: z.string().min(1, "Campo 'Nível de organização dos dados' é obrigatório"),
   internal_collaboration_available: z.boolean(),
   internal_collaborator_role: z.string().optional(),
-  budget_range: z.string().min(1, "Selecione uma faixa de orçamento"),
-  can_refer_others: z.boolean(),
+  budget_range: z.string().min(1, "Campo 'Faixa de orçamento' é obrigatório"),
+  can_refer_others: z.boolean().optional().default(false),
   referral_contacts: z.string().optional(),
   stay_informed: z.boolean(),
   contact_phone: z.string().optional(),
@@ -53,6 +54,14 @@ const ROLE_OPTIONS = ["Proprietário/Sócio", "Diretor(a)", "Gerente", "Coordena
 const SECTOR_OPTIONS = ["Tecnologia", "Serviços", "Indústria", "Comércio", "Saúde", "Educação", "Financeiro", "Agronegócio", "Outro"];
 const TOOLS_OPTIONS = ["Excel", "Google Sheets", "ERP (SAP, TOTVS, etc.)", "CRM (Salesforce, HubSpot, etc.)", "Power BI", "Tableau", "Metabase", "Outro"];
 const PRIORITY_OPTIONS = ["Ter relatórios prontos", "Automatizar processos de dados", "Acompanhamento estratégico e análise dos dados", "Desenvolvimento de soluções digitais", "Outro"];
+const COMPANY_SIZE_OPTIONS = [
+  "até 1 colaborador",
+  "2 a 9 colaboradores", 
+  "10 a 49 colaboradores",
+  "50 a 249 colaboradores",
+  "250 a 499 colaboradores",
+  "mais de 500 colaboradores"
+];
 
 export default function ValidationSurvey() {
   const [currentSection, setCurrentSection] = useState(1);
@@ -78,9 +87,14 @@ export default function ValidationSurvey() {
   const onSubmit = async (data: SurveyFormData) => {
     setIsSubmitting(true);
     try {
+      const submitData = {
+        ...data,
+        can_refer_others: data.can_refer_others ?? false,
+      };
+      
       const { error } = await (supabase as any)
         .from("validation_survey_responses")
-        .insert([data]);
+        .insert([submitData]);
 
       if (error) throw error;
 
@@ -116,8 +130,34 @@ export default function ValidationSurvey() {
           <CardHeader className="text-center">
             <CheckCircle2 className="w-16 h-16 text-green-500 mx-auto mb-4" />
             <CardTitle className="text-2xl">Pesquisa Enviada!</CardTitle>
-            <CardDescription>
-              Obrigado por participar da nossa pesquisa de validação. Suas respostas são muito importantes para nós.
+            <CardDescription className="space-y-4">
+              <p>
+                Obrigado por sua contribuição! Suas respostas são extremamente valiosas 
+                para que possamos desenvolver soluções cada vez mais alinhadas às suas necessidades.
+              </p>
+              <div className="pt-4 border-t">
+                <p className="font-medium mb-3">Acompanhe a RUUP:</p>
+                <div className="flex flex-col gap-2">
+                  <a 
+                    href="https://www.instagram.com/ruup.inteligencia/" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-primary hover:underline"
+                  >
+                    <Instagram className="w-5 h-5" />
+                    @ruup.inteligencia
+                  </a>
+                  <a 
+                    href="https://www.ruup.com.br" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-primary hover:underline"
+                  >
+                    <Globe className="w-5 h-5" />
+                    www.ruup.com.br
+                  </a>
+                </div>
+              </div>
             </CardDescription>
           </CardHeader>
         </Card>
@@ -183,6 +223,19 @@ export default function ValidationSurvey() {
                     <Input {...register("sector_other")} placeholder="Especifique o setor" className="mt-2" />
                   )}
                   {errors.sector && <p className="text-sm text-destructive mt-1">{errors.sector.message}</p>}
+                </div>
+
+                <div>
+                  <Label>Porte da empresa *</Label>
+                  <RadioGroup onValueChange={(value) => setValue("company_size", value)} value={watch("company_size")}>
+                    {COMPANY_SIZE_OPTIONS.map((option) => (
+                      <div key={option} className="flex items-center space-x-2">
+                        <RadioGroupItem value={option} id={`size-${option}`} />
+                        <Label htmlFor={`size-${option}`} className="font-normal">{option}</Label>
+                      </div>
+                    ))}
+                  </RadioGroup>
+                  {errors.company_size && <p className="text-sm text-destructive mt-1">{errors.company_size.message}</p>}
                 </div>
               </CardContent>
             </Card>
@@ -441,26 +494,6 @@ export default function ValidationSurvey() {
                     ))}
                   </RadioGroup>
                   {errors.budget_range && <p className="text-sm text-destructive mt-1">{errors.budget_range.message}</p>}
-                </div>
-
-                <div>
-                  <Label>Você conhece empresas ou colegas que também enfrentam esse tipo de problema com dados? *</Label>
-                  <RadioGroup
-                    onValueChange={(value) => setValue("can_refer_others", value === "Sim")}
-                    value={watch("can_refer_others") ? "Sim" : "Não"}
-                  >
-                    <div className="flex items-center space-x-2">
-                      <RadioGroupItem value="Sim" id="refer-sim" />
-                      <Label htmlFor="refer-sim" className="font-normal">Sim</Label>
-                    </div>
-                    <div className="flex items-center space-x-2">
-                      <RadioGroupItem value="Não" id="refer-nao" />
-                      <Label htmlFor="refer-nao" className="font-normal">Não</Label>
-                    </div>
-                  </RadioGroup>
-                  {watch("can_refer_others") && (
-                    <Textarea {...register("referral_contacts")} placeholder="Poderia indicar?" className="mt-2" rows={2} />
-                  )}
                 </div>
               </CardContent>
             </Card>
