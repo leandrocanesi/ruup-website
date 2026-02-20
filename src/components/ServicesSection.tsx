@@ -7,7 +7,7 @@ export const ServicesSection = () => {
     {
       icon: Database,
       title: "Consultoria em Inteligência de Dados",
-      description: "Estratégias completas para coleta, organização e análise de dados empresariais",
+      description: "Estratégias completas para coleta, organização e análise de dados empresariais. Traga governança e organização para os seus dados — seja em ambiente cloud ou on-premises — garantindo segurança, rastreabilidade e decisões mais inteligentes.",
       highlight: false
     },
     {
