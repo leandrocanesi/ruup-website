@@ -63,7 +63,7 @@ export const ServicesSection = () => {
               Serviços
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Consultoria especializada em inteligência de dados, dashboard empresarial e automação de processos para PMEs
+              Consultoria especializada em soluções digitais, inteligência de dados, dashboards empresariais, automação de processos e diagnósticos de maturidade digital
             </p>
           </div>
           
