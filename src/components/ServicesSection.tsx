@@ -44,13 +44,13 @@ export const ServicesSection = () => {
       icon: Activity,
       title: "Diagnóstico de Maturidade Digital & Data Literacy",
       description: "Entenda como a sua empresa está quanto ao uso de dados, ferramentas e capacidade de interpretação — e descubra o próximo passo para evoluir com clareza e estratégia",
-      highlight: true
+      highlight: false
     },
     {
       icon: Zap,
       title: "AI-Readiness 360°",
       description: "Diagnóstico quantitativo e qualitativo que mede a prontidão estrutural, cultural e tecnológica da sua empresa para operar com Dados e IA — transformando percepção em métrica acionável. Inclui diagnóstico, trilha de capacitação e roadmap personalizado.",
-      highlight: true
+      highlight: false
     }
   ];
 
