@@ -1,38 +1,56 @@
 import { Section } from "@/components/ui/section";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Database, BarChart, Cog, Smartphone, Brain, Code } from "lucide-react";
+import { Database, BarChart, Cog, Smartphone, Brain, Code, Activity, BookOpen } from "lucide-react";
 
 export const ServicesSection = () => {
   const services = [
     {
       icon: Database,
       title: "Consultoria em Inteligência de Dados",
-      description: "Estratégias completas para coleta, organização e análise de dados empresariais"
+      description: "Estratégias completas para coleta, organização e análise de dados empresariais",
+      highlight: false
     },
     {
       icon: BarChart,
       title: "Criação de Dashboards Estratégicos",
-      description: "Painéis visuais personalizados que transformam dados complexos em insights claros"
+      description: "Painéis visuais personalizados que transformam dados complexos em insights claros",
+      highlight: false
     },
     {
       icon: Cog,
       title: "Automação de Relatórios",
-      description: "Eliminação de processos manuais através de automação inteligente"
+      description: "Eliminação de processos manuais através de automação inteligente",
+      highlight: false
     },
     {
       icon: Smartphone,
       title: "Transformação Digital sob medida",
-      description: "Soluções tecnológicas adaptadas ao estágio e necessidades do seu negócio"
+      description: "Soluções tecnológicas adaptadas ao estágio e necessidades do seu negócio",
+      highlight: false
     },
     {
       icon: Brain,
       title: "Aplicações de Inteligência Artificial",
-      description: "IA aplicada de forma ética e estratégica, apenas quando realmente faz sentido"
+      description: "IA aplicada de forma ética e estratégica, apenas quando realmente faz sentido",
+      highlight: false
     },
     {
       icon: Code,
       title: "Desenvolvimento de Soluções Digitais",
-      description: "Criação de aplicações web personalizadas"
+      description: "Criação de aplicações web personalizadas",
+      highlight: false
+    },
+    {
+      icon: Activity,
+      title: "Diagnóstico de Maturidade Digital",
+      description: "Entenda como a sua empresa está quanto ao uso de dados, ferramentas e capacidade de interpretação — e qual o próximo passo para evoluir",
+      highlight: true
+    },
+    {
+      icon: BookOpen,
+      title: "Diagnóstico de Data Literacy",
+      description: "Avalie o nível de leitura e interpretação de dados da sua equipe e descubra onde investir para tomar decisões mais inteligentes",
+      highlight: true
     }
   ];
 
@@ -53,12 +71,12 @@ export const ServicesSection = () => {
             {services.map((service, index) => {
               const IconComponent = service.icon;
               return (
-                <Card key={index} className="group hover:shadow-card transition-all duration-300 border-border/50 hover:border-accent/50">
+                <Card key={index} className={`group hover:shadow-card transition-all duration-300 ${service.highlight ? 'border-accent border-2 bg-accent/5 hover:border-accent' : 'border-border/50 hover:border-accent/50'}`}>
                   <CardHeader className="text-center pb-4">
-                    <div className="w-16 h-16 mx-auto mb-4 bg-accent/10 rounded-full flex items-center justify-center group-hover:bg-accent group-hover:text-accent-foreground transition-all duration-300">
-                      <IconComponent className="w-8 h-8 text-accent group-hover:text-accent-foreground" />
+                    <div className={`w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center transition-all duration-300 ${service.highlight ? 'bg-accent group-hover:bg-accent/80' : 'bg-accent/10 group-hover:bg-accent group-hover:text-accent-foreground'}`}>
+                      <IconComponent className={`w-8 h-8 transition-colors duration-300 ${service.highlight ? 'text-accent-foreground' : 'text-accent group-hover:text-accent-foreground'}`} />
                     </div>
-                    <CardTitle className="text-lg group-hover:text-accent transition-colors duration-300">
+                    <CardTitle className={`text-lg transition-colors duration-300 ${service.highlight ? 'text-accent' : 'group-hover:text-accent'}`}>
                       {service.title}
                     </CardTitle>
                   </CardHeader>
