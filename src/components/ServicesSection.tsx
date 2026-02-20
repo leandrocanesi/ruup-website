@@ -1,6 +1,6 @@
 import { Section } from "@/components/ui/section";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Database, BarChart, Cog, Smartphone, Brain, Code, Activity } from "lucide-react";
+import { Database, BarChart, Cog, Smartphone, Brain, Code, Activity, Zap } from "lucide-react";
 
 export const ServicesSection = () => {
   const services = [
@@ -44,6 +44,12 @@ export const ServicesSection = () => {
       icon: Activity,
       title: "Diagnóstico de Maturidade Digital & Data Literacy",
       description: "Entenda como a sua empresa está quanto ao uso de dados, ferramentas e capacidade de interpretação — e descubra o próximo passo para evoluir com clareza e estratégia",
+      highlight: true
+    },
+    {
+      icon: Zap,
+      title: "AI-Readiness 360°",
+      description: "Diagnóstico quantitativo e qualitativo que mede a prontidão estrutural, cultural e tecnológica da sua empresa para operar com Dados e IA — transformando percepção em métrica acionável. Inclui diagnóstico, trilha de capacitação e roadmap personalizado.",
       highlight: true
     }
   ];
