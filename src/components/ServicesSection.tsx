@@ -67,11 +67,11 @@ export const ServicesSection = () => {
             </p>
           </div>
           
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="grid md:grid-cols-2 gap-6 [grid-auto-rows:1fr]">
             {services.map((service, index) => {
               const IconComponent = service.icon;
               return (
-                <Card key={index} className={`group hover:shadow-card transition-all duration-300 ${service.highlight ? 'border-accent border-2 bg-accent/5 hover:border-accent' : 'border-border/50 hover:border-accent/50'}`}>
+                <Card key={index} className={`group hover:shadow-card transition-all duration-300 h-full ${service.highlight ? 'border-accent border-2 bg-accent/5 hover:border-accent' : 'border-border/50 hover:border-accent/50'}`}>
                   <CardHeader className="text-center pb-4">
                     <div className={`w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center transition-all duration-300 ${service.highlight ? 'bg-accent group-hover:bg-accent/80' : 'bg-accent/10 group-hover:bg-accent group-hover:text-accent-foreground'}`}>
                       <IconComponent className={`w-8 h-8 transition-colors duration-300 ${service.highlight ? 'text-accent-foreground' : 'text-accent group-hover:text-accent-foreground'}`} />
