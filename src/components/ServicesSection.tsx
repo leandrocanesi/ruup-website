@@ -7,49 +7,49 @@ export const ServicesSection = () => {
     {
       icon: Database,
       title: "Consultoria em Inteligência de Dados",
-      description: "Estratégias completas para coleta, limpeza e análise de dados empresariais. Traga governança e organização para os seus dados — seja em ambiente cloud ou on-premises — garantindo segurança, rastreabilidade e decisões mais inteligentes.",
+      description: "Estratégias completas para coleta, limpeza e análise de dados empresariais. Traga governança e organização para os seus dados, seja em ambiente cloud ou on-premises, garantindo segurança, rastreabilidade e decisões mais inteligentes.",
       highlight: false
     },
     {
       icon: BarChart,
       title: "Criação de Dashboards Estratégicos",
-      description: "Painéis visuais personalizados que transformam dados complexos em insights claros",
+      description: "Painéis visuais personalizados que transformam dados complexos em insights claros e acionáveis para o seu negócio.",
       highlight: false
     },
     {
       icon: Cog,
       title: "Automação de Relatórios",
-      description: "Eliminação de processos manuais através de automação inteligente",
+      description: "Eliminação de processos manuais através de automação inteligente, liberando tempo e reduzindo erros operacionais.",
       highlight: false
     },
     {
       icon: Smartphone,
       title: "Transformação Digital sob medida",
-      description: "Soluções tecnológicas adaptadas ao estágio e necessidades do seu negócio",
+      description: "Soluções tecnológicas adaptadas ao estágio e às necessidades do seu negócio, com foco em resultado e adoção real.",
       highlight: false
     },
     {
       icon: Brain,
       title: "Aplicações de Inteligência Artificial",
-      description: "IA aplicada de forma ética e estratégica, apenas quando realmente faz sentido",
+      description: "IA aplicada de forma ética e estratégica, apenas quando realmente faz sentido para o contexto da sua empresa.",
       highlight: false
     },
     {
       icon: Code,
       title: "Desenvolvimento de Soluções Digitais",
-      description: "Criação de aplicações web personalizadas",
+      description: "Criação de aplicações web personalizadas para atender demandas específicas do seu negócio.",
       highlight: false
     },
     {
       icon: Activity,
       title: "Diagnóstico de Maturidade Digital & Data Literacy",
-      description: "Entenda como a sua empresa está quanto ao uso de dados, ferramentas e capacidade de interpretação — e descubra o próximo passo para evoluir com clareza e estratégia",
+      description: "Entenda como a sua empresa está quanto ao uso de dados, ferramentas e capacidade de interpretação. Descubra o próximo passo para evoluir com clareza e estratégia.",
       highlight: false
     },
     {
       icon: Zap,
       title: "AI-Readiness 360°",
-      description: "Diagnóstico quantitativo e qualitativo que mede a prontidão estrutural, cultural e tecnológica da sua empresa para operar com Dados e IA — transformando percepção em métrica acionável. Inclui diagnóstico, trilha de capacitação e roadmap personalizado.",
+      description: "Diagnóstico quantitativo e qualitativo que mede a prontidão estrutural, cultural e tecnológica da sua empresa para operar com dados e IA, transformando percepção em métrica acionável. Inclui diagnóstico, trilha de capacitação e roadmap personalizado.",
       highlight: false
     }
   ];
