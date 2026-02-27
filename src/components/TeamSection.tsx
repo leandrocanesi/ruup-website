@@ -22,7 +22,7 @@ export const TeamSection = () => {
     {
       name: "Leandro Ferreira",
       role: "Infraestrutura e Arquitetura de Dados", 
-      description: "Especialista em engenharia de dados e automações. Pesquisa e define ferramentas conforme o contexto do cliente, equilibrando custo, funcionalidade e escalabilidade com foco em soluções sustentáveis.",
+      description: "Com graduação em Ciência de Dados, MBA em Big Data e Inteligência Competitiva, e atuação sólida em Engenharia de Dados. Atua no diagnóstico e roadmap do cliente, equilibrando custo, funcionalidade e escalabilidade com foco em soluções sustentáveis.",
       linkedin: "https://www.linkedin.com/in/lcanesi",
       initials: "LF",
       image: "/lovable-uploads/9fa6c20f-abd7-4237-9548-7a4d96119701.png"
