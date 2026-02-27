@@ -6,6 +6,7 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
+import { Menu } from "lucide-react";
 
 export const Header = () => {
   const navigationItems = [
@@ -45,8 +46,8 @@ export const Header = () => {
           <NavigationMenu className="md:hidden">
             <NavigationMenuList>
               <NavigationMenuItem>
-                <NavigationMenuTrigger className="bg-transparent text-white hover:text-accent hover:bg-white/10 data-[state=open]:bg-white/10">
-                  Menu
+                <NavigationMenuTrigger className="bg-transparent text-white hover:text-accent hover:bg-white/10 data-[state=open]:bg-white/10 border border-white/30 rounded-md px-2 py-1.5">
+                  <Menu size={24} />
                 </NavigationMenuTrigger>
                 <NavigationMenuContent>
                   <div className="w-44 p-2 bg-primary">
