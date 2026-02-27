@@ -49,7 +49,7 @@ export const Header = () => {
                   Menu
                 </NavigationMenuTrigger>
                 <NavigationMenuContent>
-                  <div className="w-48 p-2 bg-primary">
+                  <div className="w-44 p-2 bg-primary">
                     {navigationItems.map((item, index) => (
                       <NavigationMenuLink key={index} asChild>
                         <a
