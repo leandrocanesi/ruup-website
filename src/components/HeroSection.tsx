@@ -15,7 +15,7 @@ export const HeroSection = () => {
             Transformamos dados em <span className="text-accent">decisões estratégicas</span>
           </h1>
           
-          <p className="text-xl md:text-2xl text-white/90 mb-8 max-w-3xl mx-auto leading-relaxed">Desenvolvimento soluções digitais, dashboard empresarial, automação de processos e consultoria especializada para pequenas e médias empresas.</p>
+          <p className="text-xl md:text-2xl text-white/90 mb-8 max-w-3xl mx-auto leading-relaxed">Soluções digitais, Business Intelligence, Diagnósticos Estratégicos, Roadmaps Práticos e Consultoria Especializada em Tecnologia e Inovação para sua empresa.</p>
           
           {/* CTA Button */}
           <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold px-8 py-4 text-lg transition-all duration-300 transform hover:scale-105 shadow-xl hover:shadow-glow" onClick={() => {
