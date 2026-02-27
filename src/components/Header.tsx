@@ -45,7 +45,7 @@ export const Header = () => {
           <NavigationMenu className="md:hidden">
             <NavigationMenuList>
               <NavigationMenuItem>
-                <NavigationMenuTrigger className="text-white hover:text-accent">
+                <NavigationMenuTrigger className="bg-transparent text-white hover:text-accent hover:bg-white/10 data-[state=open]:bg-white/10">
                   Menu
                 </NavigationMenuTrigger>
                 <NavigationMenuContent>
