@@ -1,6 +1,6 @@
 import { Section } from "@/components/ui/section";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Database, BarChart, Cog, Smartphone, Brain, Code, Activity, Zap } from "lucide-react";
+import { Database, BarChart, Cog, Smartphone, Brain, Code, Activity } from "lucide-react";
 
 export const ServicesSection = () => {
   const services = [
@@ -47,15 +47,9 @@ export const ServicesSection = () => {
       highlight: false
     },
     {
-      icon: Zap,
-      title: "AI-Readiness 360°",
-      description: "Diagnóstico quantitativo e qualitativo que mede a prontidão estrutural, cultural e tecnológica da sua empresa para operar com dados e IA, transformando percepção em métrica acionável. Inclui diagnóstico, trilha de capacitação e roadmap personalizado.",
-      highlight: false
-    },
-    {
-      icon: BarChart,
-      title: "E2E (End-to-End) Business Intelligence",
-      description: "Assumimos todo o setor de BI da sua empresa — de ponta a ponta. Da extração dos dados brutos até a inteligência estratégica que transforma decisões. Você mantém o controle estratégico enquanto cuidamos de ferramentas, equipe especializada e análises modernas. Sem preocupação com rotatividade de profissionais ou atualização de tecnologias a cada semestre. Ideal para agências publicitárias e empresas que buscam modernizar sua operação de dados sem ampliar o custo estrutural.",
+      icon: Activity,
+      title: "Diagnóstico de Maturidade Digital & Data Literacy",
+      description: "Entenda como a sua empresa está quanto ao uso de dados, ferramentas e capacidade de interpretação. Descubra o próximo passo para evoluir com clareza e estratégia.",
       highlight: false
     }
   ];
