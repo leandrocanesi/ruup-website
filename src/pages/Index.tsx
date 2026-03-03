@@ -4,6 +4,7 @@ import { AboutSection } from "@/components/AboutSection";
 import { ProblemsSection } from "@/components/ProblemsSection";
 import { BenefitsSection } from "@/components/BenefitsSection";
 import { ServicesSection } from "@/components/ServicesSection";
+import { ProductsSection } from "@/components/ProductsSection";
 import { PartnersSection } from "@/components/PartnersSection";
 import { TeamSection } from "@/components/TeamSection";
 import { CTASection } from "@/components/CTASection";
@@ -19,6 +20,7 @@ const Index = () => {
       <ProblemsSection />
       <BenefitsSection />
       <ServicesSection />
+      <ProductsSection />
       <PartnersSection />
       <TeamSection />
       <CTASection />
