@@ -45,12 +45,6 @@ export const ServicesSection = () => {
       title: "Diagnóstico de Maturidade Digital & Data Literacy",
       description: "Entenda como a sua empresa está quanto ao uso de dados, ferramentas e capacidade de interpretação. Descubra o próximo passo para evoluir com clareza e estratégia.",
       highlight: false
-    },
-    {
-      icon: Activity,
-      title: "Diagnóstico de Maturidade Digital & Data Literacy",
-      description: "Entenda como a sua empresa está quanto ao uso de dados, ferramentas e capacidade de interpretação. Descubra o próximo passo para evoluir com clareza e estratégia.",
-      highlight: false
     }
   ];
 
@@ -67,7 +61,7 @@ export const ServicesSection = () => {
             </p>
           </div>
           
-          <div className="grid md:grid-cols-2 gap-6 [grid-auto-rows:1fr]">
+          <div className="grid md:grid-cols-3 gap-6 [grid-auto-rows:1fr]">
             {services.map((service, index) => {
               const IconComponent = service.icon;
               return (
