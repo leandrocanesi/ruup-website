@@ -11,6 +11,7 @@ import { Menu } from "lucide-react";
 export const Header = () => {
   const navigationItems = [
     { name: "Serviços", href: "#servicos" },
+    { name: "Produtos", href: "#produtos" },
     { name: "Quem Somos", href: "#sobre" },
     { name: "Time", href: "#time" },
     { name: "Contato", href: "#contato" },
