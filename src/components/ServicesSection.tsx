@@ -42,7 +42,7 @@ export const ServicesSection = () => {
     },
     {
       icon: Activity,
-      title: "Diagnóstico de Maturidade Digital & Data Literacy",
+      title: "Diagnósticos",
       description: "Entenda como a sua empresa está quanto ao uso de dados, ferramentas e capacidade de interpretação. Descubra o próximo passo para evoluir com clareza e estratégia.",
       highlight: false
     }
