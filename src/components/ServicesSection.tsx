@@ -51,6 +51,12 @@ export const ServicesSection = () => {
       title: "AI-Readiness 360°",
       description: "Diagnóstico quantitativo e qualitativo que mede a prontidão estrutural, cultural e tecnológica da sua empresa para operar com dados e IA, transformando percepção em métrica acionável. Inclui diagnóstico, trilha de capacitação e roadmap personalizado.",
       highlight: false
+    },
+    {
+      icon: BarChart,
+      title: "E2E (End-to-End) Business Intelligence",
+      description: "Assumimos todo o setor de BI da sua empresa — de ponta a ponta. Da extração dos dados brutos até a inteligência estratégica que transforma decisões. Você mantém o controle estratégico enquanto cuidamos de ferramentas, equipe especializada e análises modernas. Sem preocupação com rotatividade de profissionais ou atualização de tecnologias a cada semestre. Ideal para agências publicitárias e empresas que buscam modernizar sua operação de dados sem ampliar o custo estrutural.",
+      highlight: false
     }
   ];
 
