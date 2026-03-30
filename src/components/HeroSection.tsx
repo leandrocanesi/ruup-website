@@ -3,39 +3,27 @@ import { Section } from "@/components/ui/section";
 
 export const HeroSection = () => {
   return (
-    <Section className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary to-primary-light relative overflow-hidden pt-16">
-      {/* Background split — two images blending together */}
-      <div className="absolute inset-0 flex">
-        <div className="w-1/2 h-full relative overflow-hidden">
-          <img
-            src="/images/hero-photo.svg"
-            alt=""
-            aria-hidden="true"
-            className="w-full h-full object-cover opacity-[0.18]"
-          />
-          {/* Fade edge to blend into the other half */}
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-primary" />
-        </div>
-        <div className="w-1/2 h-full relative overflow-hidden">
-          <img
-            src="/images/hero-illustration.svg"
-            alt=""
-            aria-hidden="true"
-            className="w-full h-full object-cover opacity-[0.14]"
-          />
-          {/* Fade edge to blend from the other half */}
-          <div className="absolute inset-0 bg-gradient-to-l from-transparent via-transparent to-primary" />
-        </div>
+    <Section className="min-h-screen flex items-end relative overflow-hidden pt-16">
+      {/* Full background image */}
+      <div className="absolute inset-0">
+        <img
+          src="/images/hero-photo.svg"
+          alt=""
+          aria-hidden="true"
+          className="w-full h-full object-cover"
+        />
+        {/* Dark overlay at the bottom for text legibility */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
       </div>
 
-      <div className="container mx-auto px-4 relative z-10">
-        <div className="text-center max-w-4xl mx-auto">
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">
+      <div className="container mx-auto px-4 relative z-10 pb-16 md:pb-24">
+        <div className="max-w-3xl">
+          <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-4 leading-tight">
             Transformamos dados em{" "}
             <span className="text-accent">decisões estratégicas</span>
           </h1>
 
-          <p className="text-xl md:text-2xl text-white/90 mb-8 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-lg md:text-xl text-white/85 mb-8 max-w-2xl leading-relaxed">
             Soluções digitais, Business Intelligence, Diagnósticos Estratégicos,
             Roadmaps Práticos e Consultoria Especializada em Tecnologia e
             Inovação para sua empresa.
