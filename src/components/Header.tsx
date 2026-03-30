@@ -35,7 +35,15 @@ export const Header = () => {
       }`}
     >
       <div className="container mx-auto px-4">
-        <div className="flex items-center justify-end h-16">
+        <div className="flex items-center justify-between h-16">
+          {/* Logo - only when scrolled */}
+          <div className={`transition-opacity duration-300 ${scrolled ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
+            <img
+              src="/simbolo_ruup_laranja.svg"
+              alt="RUUP"
+              className="h-8 md:h-10"
+            />
+          </div>
           
           {/* Navigation Menu */}
           <nav className="hidden md:flex items-center space-x-8">
