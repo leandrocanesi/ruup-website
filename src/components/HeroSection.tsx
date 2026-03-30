@@ -13,13 +13,13 @@ export const HeroSection = () => {
       </div>
 
       {/* Gradient overlay on bottom portion for text readability */}
-      <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/80 to-transparent" style={{ top: '45%' }} />
+      <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/80 to-transparent" style={{ top: '40%' }} />
 
       {/* Content positioned at the bottom */}
-      <div className="relative z-10 mt-auto pb-16 md:pb-20">
+      <div className="relative z-10 mt-auto pb-10 md:pb-14">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-4xl mx-auto">
-            <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-4 leading-tight">
+            <h1 className="text-2xl md:text-4xl lg:text-5xl font-bold text-white mb-4 leading-tight">
               Transformamos dados em{" "}
               <span className="text-accent">decisões estratégicas</span>
             </h1>
