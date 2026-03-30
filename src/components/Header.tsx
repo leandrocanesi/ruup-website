@@ -39,7 +39,7 @@ export const Header = () => {
           {/* Logo - only when scrolled */}
           <div className={`transition-opacity duration-300 ${scrolled ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
             <img
-              src="/simbolo_ruup_laranja.png"
+              src="/ruup_logo_full.png"
               alt="RUUP"
               className="h-8 md:h-10"
             />
