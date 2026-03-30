@@ -18,17 +18,9 @@ export const Header = () => {
   ];
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-primary backdrop-blur-sm border-b border-primary">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-transparent backdrop-blur-none border-b-0">
       <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <div className="flex-shrink-0">
-            <img 
-              src="/lovable-uploads/9ddc32a0-3daa-49de-afa9-c26608cba8da.png" 
-              alt="RUUP Logo" 
-              className="h-12 md:h-16 lg:h-20"
-            />
-          </div>
+        <div className="flex items-center justify-end h-16">
           
           {/* Navigation Menu */}
           <nav className="hidden md:flex items-center space-x-8">
