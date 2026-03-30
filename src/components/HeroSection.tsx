@@ -13,7 +13,8 @@ export const HeroSection = () => {
           className="w-full h-full object-cover"
         />
         {/* Dark overlay at the bottom for text legibility */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+        <div className="absolute inset-0 bg-white/30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
       </div>
 
       <div className="container mx-auto px-4 relative z-10 pb-16 md:pb-24">
