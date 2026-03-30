@@ -3,19 +3,19 @@ import { Section } from "@/components/ui/section";
 
 export const HeroSection = () => {
   return (
-    <Section className="min-h-screen flex items-end relative overflow-hidden pt-16">
-      {/* Full background image */}
-      <div className="absolute inset-0">
+    <Section className="min-h-screen flex flex-col relative overflow-hidden pt-16">
+      {/* Top half - image */}
+      <div className="absolute inset-x-0 top-0 h-1/2">
         <img
           src="/images/hero-photo.svg"
           alt=""
           aria-hidden="true"
           className="w-full h-full object-cover"
         />
-        {/* Dark overlay at the bottom for text legibility */}
-        <div className="absolute inset-0 bg-white/30" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-primary/90" />
       </div>
+      {/* Bottom half - solid background */}
+      <div className="absolute inset-x-0 bottom-0 h-1/2 bg-primary" />
 
       <div className="container mx-auto px-4 relative z-10 pb-16 md:pb-24">
         <div className="max-w-3xl">
