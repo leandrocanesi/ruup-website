@@ -17,14 +17,14 @@ export const HeroSection = () => {
       {/* Bottom half - solid background */}
       <div className="absolute inset-x-0 bottom-0 h-1/2 bg-primary" />
 
-      <div className="container mx-auto px-4 relative z-10 flex-1 flex items-center pt-[50vh]">
-        <div className="max-w-3xl">
+      <div className="container mx-auto px-4 relative z-10 flex-1 flex items-end justify-center pb-16 pt-[50vh]">
+        <div className="text-center max-w-3xl">
           <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-4 leading-tight">
             Transformamos dados em{" "}
             <span className="text-accent">decisões estratégicas</span>
           </h1>
 
-          <p className="text-lg md:text-xl text-white/85 mb-8 max-w-2xl leading-relaxed">
+          <p className="text-lg md:text-xl text-white/85 mb-8 max-w-2xl mx-auto leading-relaxed">
             Soluções digitais, Business Intelligence, Diagnósticos Estratégicos,
             Roadmaps Práticos e Consultoria Especializada em Tecnologia e
             Inovação para sua empresa.
