@@ -27,11 +27,17 @@ export const ProblemsSection = () => {
   ];
 
   return (
-    <Section className="bg-muted/30">
-      <div className="container mx-auto px-4">
+    <section
+      className="relative py-16 lg:py-24 bg-cover bg-center bg-no-repeat"
+      style={{ backgroundImage: "url('/problemaresolvemos_final.svg')" }}
+    >
+      {/* Overlay suave para legibilidade */}
+      <div className="absolute inset-0 bg-background/60 backdrop-blur-[2px]" />
+
+      <div className="relative z-10 container mx-auto px-4">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 drop-shadow-sm">
               Problemas que resolvemos
             </h2>
           </div>
@@ -40,7 +46,7 @@ export const ProblemsSection = () => {
             {problems.map((problem, index) => {
               const IconComponent = problem.icon;
               return (
-                <Card key={index} className="group hover:shadow-card transition-all duration-300 border-border/50">
+                <Card key={index} className="group hover:shadow-lg transition-all duration-300 border-border/30 bg-card/80 backdrop-blur-sm">
                   <CardContent className="p-6 text-center">
                     <div className="w-16 h-16 mx-auto mb-4 bg-accent/10 rounded-full flex items-center justify-center group-hover:bg-accent/20 transition-colors duration-300">
                       <IconComponent className="w-8 h-8 text-accent" />
@@ -58,6 +64,6 @@ export const ProblemsSection = () => {
           </div>
         </div>
       </div>
-    </Section>
+    </section>
   );
 };
