@@ -3,35 +3,35 @@ import { Section } from "@/components/ui/section";
 
 export const HeroSection = () => {
   return (
-    <Section className="min-h-screen flex items-end relative overflow-hidden pt-16">
+    <Section className="min-h-screen flex items-center relative overflow-hidden">
       {/* Full background image */}
       <div className="absolute inset-0">
         <img
-          src="/images/hero-photo.svg"
+          src="/images/hero-photo.png"
           alt=""
           aria-hidden="true"
           className="w-full h-full object-cover"
         />
-        {/* Dark overlay at the bottom for text legibility */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+        {/* Left-side fade only — darker on the left for text area */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/40 to-transparent" />
       </div>
 
-      <div className="container mx-auto px-4 relative z-10 pb-16 md:pb-24">
-        <div className="max-w-3xl">
-          <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-4 leading-tight">
+      <div className="container mx-auto px-4 relative z-10">
+        <div className="max-w-lg lg:max-w-xl">
+          <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-3 leading-tight tracking-tight">
             Transformamos dados em{" "}
             <span className="text-accent">decisões estratégicas</span>
           </h1>
 
-          <p className="text-lg md:text-xl text-white/85 mb-8 max-w-2xl leading-relaxed">
+          <p className="text-sm md:text-base text-white/80 mb-6 max-w-md leading-relaxed">
             Soluções digitais, Business Intelligence, Diagnósticos Estratégicos,
             Roadmaps Práticos e Consultoria Especializada em Tecnologia e
             Inovação para sua empresa.
           </p>
 
           <Button
-            size="lg"
-            className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold px-8 py-4 text-lg transition-all duration-300 transform hover:scale-105 shadow-xl hover:shadow-glow"
+            size="default"
+            className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold px-6 py-3 text-sm transition-all duration-300 transform hover:scale-105 shadow-xl hover:shadow-glow"
             onClick={() => {
               document
                 .getElementById("contato")
