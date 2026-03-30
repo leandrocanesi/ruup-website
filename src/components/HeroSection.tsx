@@ -4,14 +4,28 @@ import { Section } from "@/components/ui/section";
 export const HeroSection = () => {
   return (
     <Section className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary to-primary-light relative overflow-hidden pt-16">
-      {/* Background illustration — subtle overlay */}
-      <div className="absolute inset-0">
-        <img
-          src="/images/hero-illustration.svg"
-          alt=""
-          aria-hidden="true"
-          className="w-full h-full object-cover opacity-[0.12]"
-        />
+      {/* Background split — two images blending together */}
+      <div className="absolute inset-0 flex">
+        <div className="w-1/2 h-full relative overflow-hidden">
+          <img
+            src="/images/hero-photo.svg"
+            alt=""
+            aria-hidden="true"
+            className="w-full h-full object-cover opacity-[0.18]"
+          />
+          {/* Fade edge to blend into the other half */}
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-primary" />
+        </div>
+        <div className="w-1/2 h-full relative overflow-hidden">
+          <img
+            src="/images/hero-illustration.svg"
+            alt=""
+            aria-hidden="true"
+            className="w-full h-full object-cover opacity-[0.14]"
+          />
+          {/* Fade edge to blend from the other half */}
+          <div className="absolute inset-0 bg-gradient-to-l from-transparent via-transparent to-primary" />
+        </div>
       </div>
 
       <div className="container mx-auto px-4 relative z-10">
