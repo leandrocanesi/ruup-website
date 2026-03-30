@@ -4,15 +4,14 @@ import { Section } from "@/components/ui/section";
 export const HeroSection = () => {
   return (
     <Section className="min-h-screen flex flex-col relative overflow-hidden pt-16">
-      {/* Top half - image */}
-      <div className="absolute inset-x-0 top-0 h-1/2">
+      {/* Top half - image starting below header */}
+      <div className="absolute inset-x-0 top-16 h-[calc(50%-4rem)]">
         <img
           src="/images/hero-photo.svg"
           alt=""
           aria-hidden="true"
-          className="w-full h-full object-cover"
+          className="w-full h-full object-contain object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-primary/90" />
       </div>
       {/* Bottom half - solid background */}
       <div className="absolute inset-x-0 bottom-0 h-1/2 bg-primary" />
