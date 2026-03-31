@@ -3,25 +3,22 @@ import { Button } from "@/components/ui/button";
 export const HeroSection = () => {
   return (
     <section className="relative overflow-hidden bg-primary">
-      <div className="md:hidden">
-        <div className="bg-primary">
-          <div className="relative aspect-[3/4] w-full overflow-hidden">
-            <img
-              src="/inicio_final.svg"
-              alt=""
-              aria-hidden="true"
-              className="h-full w-full object-cover object-[25%_0%]"
-            />
-            <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-primary via-primary/80 to-transparent" />
-          </div>
+      <div className="relative flex min-h-screen min-h-[100svh] flex-col md:hidden">
+        <img
+          src="/inicio_final.svg"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-cover object-[25%_0%]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/85 via-40% to-transparent" />
 
-          <div className="-mt-24 relative z-10 px-5 pb-8 text-center">
-            <h1 className="mb-4 text-[1.75rem] font-bold leading-tight text-primary-foreground sm:text-4xl">
+        <div className="relative z-10 mt-auto px-5 pb-10 text-center">
+            <h1 className="mb-4 text-[1.75rem] font-bold leading-tight text-primary-foreground">
               Transformamos dados em{" "}
               <span className="text-accent">decisões estratégicas</span>
             </h1>
 
-            <p className="mx-auto mb-6 max-w-sm text-sm leading-relaxed text-primary-foreground/85 sm:mb-8 sm:text-base">
+            <p className="mx-auto mb-6 max-w-sm text-sm leading-relaxed text-primary-foreground/85">
               Soluções digitais, Business Intelligence, Diagnósticos Estratégicos,
               Roadmaps Práticos e Consultoria Especializada em Tecnologia e Inovação
               para sua empresa.
@@ -38,7 +35,6 @@ export const HeroSection = () => {
             >
               Fale com a gente
             </Button>
-          </div>
         </div>
       </div>
 
