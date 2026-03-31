@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 export const HeroSection = () => {
   return (
     <section className="relative overflow-hidden bg-primary">
-      <div className="relative flex min-h-screen min-h-[100svh] flex-col md:hidden">
+      <div className="relative flex min-h-screen min-h-[100svh] flex-col lg:hidden">
         <img
           src="/inicio_mobile.svg"
           alt=""
@@ -38,12 +38,12 @@ export const HeroSection = () => {
         </div>
       </div>
 
-      <div className="relative hidden min-h-screen min-h-[100svh] md:flex md:items-end">
+      <div className="relative hidden min-h-screen min-h-[100svh] lg:flex lg:items-end">
         <img
           src="/inicio_final.svg"
           alt=""
           aria-hidden="true"
-          className="absolute inset-0 h-full w-full object-cover object-[38%_10%] lg:object-[center_10%] xl:object-[center_8%]"
+          className="absolute inset-0 h-full w-full object-cover"
         />
 
         <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/90 via-35% to-primary/10" />
