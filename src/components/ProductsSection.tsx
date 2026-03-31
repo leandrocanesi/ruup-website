@@ -41,7 +41,7 @@ export const ProductsSection = () => {
                 className="bg-card rounded-lg shadow-sm border border-border/50 overflow-hidden hover:shadow-md transition-shadow duration-300 flex flex-col"
               >
                 {product.image ? (
-                  <div className="aspect-[3/2] overflow-hidden">
+                  <div className="aspect-[3/1] overflow-hidden">
                     <img
                       src={product.image}
                       alt={product.title}
@@ -49,7 +49,7 @@ export const ProductsSection = () => {
                     />
                   </div>
                 ) : (
-                  <div className="aspect-[3/2] bg-muted flex items-center justify-center">
+                  <div className="aspect-[3/1] bg-muted flex items-center justify-center">
                     <span className="text-muted-foreground text-sm">Imagem em breve</span>
                   </div>
                 )}
