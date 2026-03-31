@@ -20,7 +20,7 @@ export const Footer = () => {
         <div className="grid md:grid-cols-3 gap-8">
           {/* Logo and Description */}
           <div>
-            <img src="/ruup-logo-footer.png" alt="RUUP - Consultoria em Inteligência de Dados e Transformação Digital" className="h-40 -ml-8 -mt-4 mb-2" />
+            <img src="/ruup-logo-footer.png" alt="RUUP - Consultoria em Inteligência de Dados e Transformação Digital" className="h-40 -ml-8 -mt-14 mb-0" />
             <p className="text-white/80 leading-relaxed mb-4">
               Consultoria em inteligência de dados e transformação digital. 
               Transformamos dados em decisões estratégicas.
