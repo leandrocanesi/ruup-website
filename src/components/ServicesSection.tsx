@@ -8,7 +8,7 @@ export const ServicesSection = () => {
       description: "Estratégias completas para coleta, limpeza e análise de dados empresariais. Traga governança e organização para os seus dados, seja em ambiente cloud ou on-premises, garantindo segurança, rastreabilidade e decisões mais inteligentes.",
     },
     {
-      image: "/servicos/dashboards.svg",
+      image: "/servicos/dashboards.webp",
       title: "Criação de Dashboards Estratégicos",
       description: "Painéis visuais personalizados que transformam dados complexos em insights claros e acionáveis para o seu negócio.",
     },
