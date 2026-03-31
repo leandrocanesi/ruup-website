@@ -8,9 +8,9 @@ export const HeroSection = () => {
           src="/inicio_final.svg"
           alt=""
           aria-hidden="true"
-          className="absolute inset-0 h-full w-full object-cover object-[25%_0%]"
+          className="absolute inset-0 h-full w-full object-cover object-[30%_15%]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/85 via-40% to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/80 via-35% to-primary/10" />
 
         <div className="relative z-10 mt-auto px-5 pb-10 text-center">
             <h1 className="mb-4 text-[1.75rem] font-bold leading-tight text-primary-foreground">
