@@ -43,7 +43,7 @@ export const HeroSection = () => {
           src="/inicio_final.svg"
           alt=""
           aria-hidden="true"
-          className="absolute inset-x-0 top-8 bottom-0 h-[calc(100%-2rem)] w-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover"
         />
 
         <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/90 via-35% to-primary/10" />
@@ -52,7 +52,7 @@ export const HeroSection = () => {
         <img
           src="/ruup_logo_hero.png"
           alt="RUUP"
-          className="absolute right-4 top-[5%] z-10 w-[48rem] xl:w-[56rem] 2xl:w-[64rem] opacity-90"
+          className="absolute -right-4 top-[2%] z-10 w-[48rem] xl:w-[56rem] 2xl:w-[64rem] opacity-90"
         />
 
         <div className="relative z-10 w-full">
