@@ -34,7 +34,18 @@ export const BenefitsSection = () => {
     <Section className="bg-background">
       <div className="container mx-auto px-4">
         <div className="flex flex-col md:flex-row items-center gap-12 md:gap-16">
-          {/* Conteúdo à esquerda */}
+          {/* Imagem à esquerda */}
+          <div className="w-full md:w-1/2 relative">
+            <div className="rounded-xl overflow-hidden shadow-lg">
+              <img
+                src="/benefits-image.svg"
+                alt="Benefícios RUUP"
+                className="w-full h-auto object-cover"
+              />
+            </div>
+          </div>
+
+          {/* Conteúdo à direita */}
           <div className="w-full md:w-1/2 text-left">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-8">
               Benefícios
@@ -59,17 +70,6 @@ export const BenefitsSection = () => {
                   </div>
                 );
               })}
-            </div>
-          </div>
-
-          {/* Imagem à direita */}
-          <div className="w-full md:w-5/12 relative">
-            <div className="rounded-xl overflow-hidden shadow-lg max-w-sm mx-auto">
-              <img
-                src="/benefits-image.svg"
-                alt="Benefícios RUUP"
-                className="w-full h-auto object-cover"
-              />
             </div>
           </div>
         </div>
