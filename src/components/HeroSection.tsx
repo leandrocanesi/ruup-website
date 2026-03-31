@@ -40,7 +40,7 @@ export const HeroSection = () => {
 
       <div className="relative hidden min-h-screen min-h-[100svh] lg:flex lg:items-end">
         <img
-          src="/inicio_final.svg"
+          src="/inicio_final.webp"
           alt=""
           aria-hidden="true"
           className="absolute inset-0 h-full w-full object-cover object-top"
