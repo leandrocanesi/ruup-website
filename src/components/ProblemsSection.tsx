@@ -27,7 +27,7 @@ export const ProblemsSection = () => {
   ];
 
   return (
-    <Section className="bg-muted/30">
+    <Section className="relative bg-muted/30" style={{ backgroundImage: 'url(/problems-bg.svg)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
       <div className="container mx-auto px-4">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
