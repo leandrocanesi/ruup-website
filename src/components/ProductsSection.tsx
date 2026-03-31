@@ -8,7 +8,7 @@ export const ProductsSection = () => {
 
   const products = [
     {
-      image: "/produtos/ai-readiness.svg",
+      image: "/produtos/ai-readiness.webp",
       title: "AI-Readiness 360°",
       summary: "Diagnóstico completo que mede a prontidão da sua empresa para operar com dados e IA, transformando percepção em métrica acionável.",
       fullDescription: "Diagnóstico quantitativo e qualitativo que mede a prontidão estrutural, cultural e tecnológica da sua empresa para operar com dados e IA, transformando percepção em métrica acionável. Inclui diagnóstico, trilha de capacitação e roadmap personalizado.",
