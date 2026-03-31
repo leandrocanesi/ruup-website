@@ -5,10 +5,10 @@ export const HeroSection = () => {
     <section className="relative overflow-hidden bg-primary">
       <div className="relative flex min-h-screen min-h-[100svh] flex-col md:hidden">
         <img
-          src="/inicio_final.svg"
+          src="/inicio_mobile.svg"
           alt=""
           aria-hidden="true"
-          className="absolute inset-0 h-full w-full object-cover object-[30%_15%]"
+          className="absolute inset-0 h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/80 via-35% to-primary/10" />
 
