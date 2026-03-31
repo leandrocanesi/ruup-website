@@ -26,7 +26,7 @@ export const ProblemsSection = () => {
   ];
 
   return (
-    <section className="relative py-16 md:py-24" style={{ backgroundImage: 'url(/problems-bg.svg)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
+    <section className="relative py-16 md:py-24" style={{ backgroundImage: 'url(/problems-bg.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
       <div className="absolute inset-0 bg-background/60" />
       <div className="container mx-auto px-4 relative z-10">
         <div className="max-w-6xl mx-auto">

@@ -39,9 +39,10 @@ export const BenefitsSection = () => {
             <div className="mx-auto max-w-xl overflow-hidden rounded-[1.5rem] shadow-card">
               <div className="aspect-[4/3] sm:aspect-[16/11] md:aspect-[4/3]">
                 <img
-                  src="/benefits-image.svg"
+                  src="/benefits-image.webp"
                   alt="Benefícios RUUP"
                   className="h-full w-full object-cover"
+                  loading="lazy"
                 />
               </div>
             </div>

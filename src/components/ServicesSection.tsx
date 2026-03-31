@@ -3,37 +3,37 @@ import { Section } from "@/components/ui/section";
 export const ServicesSection = () => {
   const services = [
     {
-      image: "/servicos/consultoria-dados.svg",
+      image: "/servicos/consultoria-dados.webp",
       title: "Consultoria em Inteligência de Dados",
       description: "Estratégias completas para coleta, limpeza e análise de dados empresariais. Traga governança e organização para os seus dados, seja em ambiente cloud ou on-premises, garantindo segurança, rastreabilidade e decisões mais inteligentes.",
     },
     {
-      image: "/servicos/dashboards.svg",
+      image: "/servicos/dashboards.webp",
       title: "Criação de Dashboards Estratégicos",
       description: "Painéis visuais personalizados que transformam dados complexos em insights claros e acionáveis para o seu negócio.",
     },
     {
-      image: "/servicos/automacao-relatorios.svg",
+      image: "/servicos/automacao-relatorios.webp",
       title: "Automação de Relatórios",
       description: "Eliminação de processos manuais através de automação inteligente, liberando tempo e reduzindo erros operacionais.",
     },
     {
-      image: "/servicos/transformacao-digital.svg",
+      image: "/servicos/transformacao-digital.webp",
       title: "Transformação Digital sob medida",
       description: "Soluções tecnológicas adaptadas ao estágio e às necessidades do seu negócio, com foco em resultado e adoção real.",
     },
     {
-      image: "/servicos/inteligencia-artificial.svg",
+      image: "/servicos/inteligencia-artificial.webp",
       title: "Aplicações de Inteligência Artificial",
       description: "IA aplicada de forma ética e estratégica, apenas quando realmente faz sentido para o contexto da sua empresa.",
     },
     {
-      image: "/servicos/solucoes-digitais.svg",
+      image: "/servicos/solucoes-digitais.webp",
       title: "Desenvolvimento de Soluções Digitais",
       description: "Criação de aplicações web personalizadas para atender demandas específicas do seu negócio.",
     },
     {
-      image: "/servicos/diagnosticos.svg",
+      image: "/servicos/diagnosticos.webp",
       title: "Diagnósticos",
       description: "Entenda como a sua empresa está quanto ao uso de dados, ferramentas e capacidade de interpretação. Descubra o próximo passo para evoluir com clareza e estratégia.",
     },
@@ -64,6 +64,7 @@ export const ServicesSection = () => {
                       src={service.image}
                       alt={service.title}
                       className="w-full h-full object-cover"
+                      loading="lazy"
                     />
                   </div>
                 ) : (

@@ -323,7 +323,7 @@ export const CTASection = () => {
     <Section className="relative overflow-hidden text-white" id="contato">
       {/* Background Image */}
       <img
-        src="/cta-bg.svg"
+        src="/cta-bg.webp"
         alt=""
         aria-hidden="true"
         className="absolute inset-0 h-full w-full object-cover"

@@ -5,7 +5,7 @@ export const HeroSection = () => {
     <section className="relative overflow-hidden bg-primary">
       <div className="relative flex min-h-screen min-h-[100svh] flex-col lg:hidden">
         <img
-          src="/inicio_mobile.svg"
+          src="/inicio_mobile.webp"
           alt=""
           aria-hidden="true"
           className="absolute inset-0 h-full w-full object-cover"
@@ -40,7 +40,7 @@ export const HeroSection = () => {
 
       <div className="relative hidden min-h-screen min-h-[100svh] lg:flex lg:items-end">
         <img
-          src="/inicio_final.svg"
+          src="/inicio_final.webp"
           alt=""
           aria-hidden="true"
           className="absolute inset-0 h-full w-full object-cover object-top"
@@ -50,7 +50,7 @@ export const HeroSection = () => {
 
         {/* Logo on the right side */}
         <img
-          src="/ruup_logo_hero.png"
+          src="/ruup_logo_hero.webp"
           alt="RUUP"
           className="absolute -right-12 -top-[5%] z-10 w-[48rem] xl:w-[56rem] 2xl:w-[64rem] opacity-90"
         />

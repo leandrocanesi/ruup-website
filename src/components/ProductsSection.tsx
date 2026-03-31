@@ -8,13 +8,13 @@ export const ProductsSection = () => {
 
   const products = [
     {
-      image: "/produtos/ai-readiness.svg",
+      image: "/produtos/ai-readiness.webp",
       title: "AI-Readiness 360°",
       summary: "Diagnóstico completo que mede a prontidão da sua empresa para operar com dados e IA, transformando percepção em métrica acionável.",
       fullDescription: "Diagnóstico quantitativo e qualitativo que mede a prontidão estrutural, cultural e tecnológica da sua empresa para operar com dados e IA, transformando percepção em métrica acionável. Inclui diagnóstico, trilha de capacitação e roadmap personalizado.",
     },
     {
-      image: "/produtos/e2e-bi.svg",
+      image: "/produtos/e2e-bi.webp",
       title: "E2E (End-to-End) Business Intelligence",
       summary: "Assumimos todo o setor de BI da sua empresa, de ponta a ponta — da extração dos dados brutos até a inteligência estratégica.",
       fullDescription: "Assumimos todo o setor de BI da sua empresa, de ponta a ponta. Da extração dos dados brutos até a inteligência estratégica que transforma decisões. Você mantém o controle estratégico enquanto cuidamos de ferramentas, equipe especializada e análises modernas. Sem preocupação com rotatividade de profissionais ou atualização de tecnologias a cada semestre. Ideal para agências publicitárias e empresas que buscam modernizar sua operação de dados sem ampliar o custo estrutural.",
@@ -46,6 +46,7 @@ export const ProductsSection = () => {
                       src={product.image}
                       alt={product.title}
                       className="w-full h-full object-cover"
+                      loading="lazy"
                     />
                   </div>
                 ) : (

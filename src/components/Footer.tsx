@@ -14,7 +14,7 @@ export const Footer = () => {
     href: "#contato"
   }];
   return <footer className="relative text-white py-12 overflow-hidden">
-      <img src="/footer-bg.svg" alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
+      <img src="/footer-bg.webp" alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
       <div className="absolute inset-0 bg-primary/60" />
       <div className="container mx-auto px-4 relative z-10">
         <div className="grid md:grid-cols-3 gap-8">
