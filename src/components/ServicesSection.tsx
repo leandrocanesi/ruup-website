@@ -23,7 +23,7 @@ export const ServicesSection = () => {
       description: "Soluções tecnológicas adaptadas ao estágio e às necessidades do seu negócio, com foco em resultado e adoção real.",
     },
     {
-      image: "",
+      image: "/servicos/inteligencia-artificial.svg",
       title: "Aplicações de Inteligência Artificial",
       description: "IA aplicada de forma ética e estratégica, apenas quando realmente faz sentido para o contexto da sua empresa.",
     },
