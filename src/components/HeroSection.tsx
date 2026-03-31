@@ -2,21 +2,21 @@ import { Button } from "@/components/ui/button";
 
 export const HeroSection = () => {
   return (
-    <section className="relative w-full min-h-screen flex flex-col overflow-hidden">
-      {/* Background Image - full cover */}
-      <div className="absolute inset-0">
-        <img
-          src="/inicio_final.svg"
-          alt="Profissional RUUP representando transformação digital e inteligência de dados"
-          className="w-full h-full object-cover object-[50%_20%] sm:object-[50%_15%] md:object-[50%_10%] lg:object-top"
-        />
-      </div>
+    <section className="relative w-full h-screen flex flex-col overflow-hidden">
+      {/* Background Image using CSS background for better responsive control */}
+      <div
+        className="absolute inset-0 bg-no-repeat bg-cover bg-[center_top]"
+        style={{ backgroundImage: 'url(/inicio_final.svg)' }}
+      />
 
-      {/* Gradient overlay - starts higher to ensure text never overlaps the image subject */}
-      <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/85 to-transparent" style={{ top: '30%' }} />
+      {/* Gradient overlay */}
+      <div className="absolute bottom-0 left-0 right-0 h-[55%] bg-gradient-to-t from-primary via-primary/85 to-transparent" />
 
-      {/* Content at the bottom */}
-      <div className="relative z-10 mt-auto pb-8 sm:pb-10 md:pb-14">
+      {/* Spacer to push content down - ensures image area stays visible */}
+      <div className="flex-1 min-h-0" />
+
+      {/* Content pinned to bottom */}
+      <div className="relative z-10 pb-8 sm:pb-10 md:pb-14">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-4xl mx-auto">
             <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4 leading-tight">
