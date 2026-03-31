@@ -22,6 +22,7 @@ export const AboutSection = () => {
                   src="/about-image.webp"
                   alt="Equipe RUUP em ação"
                   className="h-full w-full object-cover"
+                  loading="lazy"
                 />
               </div>
             </div>

@@ -42,6 +42,7 @@ export const BenefitsSection = () => {
                   src="/benefits-image.webp"
                   alt="Benefícios RUUP"
                   className="h-full w-full object-cover"
+                  loading="lazy"
                 />
               </div>
             </div>
