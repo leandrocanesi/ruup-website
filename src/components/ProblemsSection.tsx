@@ -58,6 +58,6 @@ export const ProblemsSection = () => {
           </div>
         </div>
       </div>
-    </Section>
+    </section>
   );
 };
