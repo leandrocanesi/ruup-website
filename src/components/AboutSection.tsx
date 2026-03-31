@@ -45,7 +45,7 @@ export const AboutSection = () => {
               análises inteligentes para transformar dados em valor.
             </p>
             
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-col items-center gap-3 md:flex-row md:flex-wrap md:items-start">
               {differentials.map((differential, index) => (
                 <Badge 
                   key={index}
