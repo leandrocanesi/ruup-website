@@ -3,25 +3,25 @@ import { Button } from "@/components/ui/button";
 export const HeroSection = () => {
   return (
     <section className="relative overflow-hidden bg-primary">
-      <div className="px-4 pb-8 pt-20 md:hidden">
-        <div className="overflow-hidden rounded-[2rem] border border-primary-foreground/10 bg-gradient-to-b from-primary-light/20 via-primary to-primary shadow-card">
-          <div className="relative aspect-[1044/696] w-full overflow-hidden">
+      <div className="pb-10 md:hidden">
+        <div className="bg-primary">
+          <div className="relative aspect-[3/4] w-full overflow-hidden">
             <img
               src="/inicio_final.svg"
               alt=""
               aria-hidden="true"
-              className="h-full w-full object-cover object-left-top"
+              className="h-full w-full object-cover object-[25%_0%]"
             />
-            <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-primary via-primary/75 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-primary via-primary/80 to-transparent" />
           </div>
 
-          <div className="px-6 pb-8 pt-6 text-center">
-            <h1 className="mb-4 text-3xl font-bold leading-tight text-primary-foreground sm:text-4xl">
+          <div className="-mt-8 relative z-10 px-5 pb-8 text-center">
+            <h1 className="mb-4 text-[1.75rem] font-bold leading-tight text-primary-foreground sm:text-4xl">
               Transformamos dados em{" "}
               <span className="text-accent">decisões estratégicas</span>
             </h1>
 
-            <p className="mx-auto mb-6 max-w-sm text-base leading-relaxed text-primary-foreground/90 sm:mb-8 sm:text-lg">
+            <p className="mx-auto mb-6 max-w-sm text-sm leading-relaxed text-primary-foreground/85 sm:mb-8 sm:text-base">
               Soluções digitais, Business Intelligence, Diagnósticos Estratégicos,
               Roadmaps Práticos e Consultoria Especializada em Tecnologia e Inovação
               para sua empresa.
