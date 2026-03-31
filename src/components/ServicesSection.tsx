@@ -18,7 +18,7 @@ export const ServicesSection = () => {
       description: "Eliminação de processos manuais através de automação inteligente, liberando tempo e reduzindo erros operacionais.",
     },
     {
-      image: "/servicos/transformacao-digital.svg",
+      image: "/servicos/transformacao-digital.webp",
       title: "Transformação Digital sob medida",
       description: "Soluções tecnológicas adaptadas ao estágio e às necessidades do seu negócio, com foco em resultado e adoção real.",
     },
