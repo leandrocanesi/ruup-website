@@ -5,7 +5,7 @@ export const HeroSection = () => {
     <section className="relative overflow-hidden bg-primary">
       <div className="relative flex min-h-screen min-h-[100svh] flex-col lg:hidden">
         <img
-          src="/inicio_mobile.svg"
+          src="/inicio_mobile.webp"
           alt=""
           aria-hidden="true"
           className="absolute inset-0 h-full w-full object-cover"
