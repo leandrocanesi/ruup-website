@@ -1,4 +1,3 @@
-import { Section } from "@/components/ui/section";
 import { Card, CardContent } from "@/components/ui/card";
 import { AlertCircle, Clock, HelpCircle, Settings } from "lucide-react";
 
@@ -29,6 +28,7 @@ export const ProblemsSection = () => {
   return (
     <section className="relative py-16 md:py-24" style={{ backgroundImage: 'url(/problems-bg.svg)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
       <div className="absolute inset-0 bg-background/60" />
+      <div className="container mx-auto px-4 relative z-10">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
