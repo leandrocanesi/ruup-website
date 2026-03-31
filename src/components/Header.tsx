@@ -37,6 +37,7 @@ export const Header = () => {
         backgroundImage: 'url(/header-bg.svg)',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
+        opacity: 0.92,
       } : undefined}
     >
       <div className="w-full px-6 md:px-10 lg:px-16">
