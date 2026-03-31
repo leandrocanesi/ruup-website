@@ -3,23 +3,19 @@ import { Button } from "@/components/ui/button";
 export const HeroSection = () => {
   return (
     <section className="relative overflow-hidden bg-primary">
-      <div className="md:hidden">
-        <div className="px-4 pt-20">
-          <div className="overflow-hidden rounded-[2rem] bg-primary-light/15 shadow-card">
-            <div className="relative aspect-[4/5] min-h-[420px] w-full bg-gradient-to-b from-primary-light/20 to-primary">
-              <img
-                src="/inicio_final.svg"
-                alt=""
-                aria-hidden="true"
-                className="h-full w-full object-contain object-left-top"
-              />
-              <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-primary via-primary/90 to-transparent" />
-            </div>
+      <div className="px-4 pb-8 pt-20 md:hidden">
+        <div className="overflow-hidden rounded-[2rem] border border-primary-foreground/10 bg-gradient-to-b from-primary-light/20 via-primary to-primary shadow-card">
+          <div className="relative aspect-[1044/696] w-full overflow-hidden">
+            <img
+              src="/inicio_final.svg"
+              alt=""
+              aria-hidden="true"
+              className="h-full w-full object-cover object-left-top"
+            />
+            <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-primary via-primary/75 to-transparent" />
           </div>
-        </div>
 
-        <div className="px-4 pb-8 pt-6">
-          <div className="mx-auto max-w-md text-center">
+          <div className="px-6 pb-8 pt-6 text-center">
             <h1 className="mb-4 text-3xl font-bold leading-tight text-primary-foreground sm:text-4xl">
               Transformamos dados em{" "}
               <span className="text-accent">decisões estratégicas</span>
