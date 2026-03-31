@@ -8,23 +8,23 @@ export const HeroSection = () => {
         <img
           src="/inicio_final.svg"
           alt="Profissional RUUP representando transformação digital e inteligência de dados"
-          className="w-full h-full object-cover object-top"
+          className="w-full h-full object-cover object-[50%_20%] sm:object-[50%_15%] md:object-[50%_10%] lg:object-top"
         />
       </div>
 
-      {/* Gradient overlay on bottom portion for text readability */}
-      <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/80 to-transparent" style={{ top: '40%' }} />
+      {/* Gradient overlay - starts higher to ensure text never overlaps the image subject */}
+      <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/85 to-transparent" style={{ top: '30%' }} />
 
-      {/* Content positioned at the bottom */}
-      <div className="relative z-10 mt-auto pb-10 md:pb-14">
+      {/* Content at the bottom */}
+      <div className="relative z-10 mt-auto pb-8 sm:pb-10 md:pb-14">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-4xl mx-auto">
-            <h1 className="text-2xl md:text-4xl lg:text-5xl font-bold text-white mb-4 leading-tight">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4 leading-tight">
               Transformamos dados em{" "}
               <span className="text-accent">decisões estratégicas</span>
             </h1>
 
-            <p className="text-lg md:text-xl text-white/90 mb-8 max-w-3xl mx-auto leading-relaxed">
+            <p className="text-base sm:text-lg md:text-xl text-white/90 mb-6 sm:mb-8 max-w-3xl mx-auto leading-relaxed">
               Soluções digitais, Business Intelligence, Diagnósticos Estratégicos,
               Roadmaps Práticos e Consultoria Especializada em Tecnologia e Inovação
               para sua empresa.
