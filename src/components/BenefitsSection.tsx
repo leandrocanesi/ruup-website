@@ -63,8 +63,8 @@ export const BenefitsSection = () => {
           </div>
 
           {/* Imagem à direita */}
-          <div className="w-full md:w-1/2 relative">
-            <div className="rounded-xl overflow-hidden shadow-lg">
+          <div className="w-full md:w-5/12 relative">
+            <div className="rounded-xl overflow-hidden shadow-lg max-w-sm mx-auto">
               <img
                 src="/benefits-image.svg"
                 alt="Benefícios RUUP"
