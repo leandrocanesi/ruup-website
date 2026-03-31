@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 export const HeroSection = () => {
   return (
     <section className="relative overflow-hidden bg-primary">
-      <div className="pb-10 md:hidden">
+      <div className="md:hidden">
         <div className="bg-primary">
           <div className="relative aspect-[3/4] w-full overflow-hidden">
             <img
@@ -15,7 +15,7 @@ export const HeroSection = () => {
             <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-primary via-primary/80 to-transparent" />
           </div>
 
-          <div className="-mt-8 relative z-10 px-5 pb-8 text-center">
+          <div className="-mt-12 relative z-10 px-5 pb-8 text-center">
             <h1 className="mb-4 text-[1.75rem] font-bold leading-tight text-primary-foreground sm:text-4xl">
               Transformamos dados em{" "}
               <span className="text-accent">decisões estratégicas</span>
