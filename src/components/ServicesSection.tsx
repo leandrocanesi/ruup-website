@@ -28,7 +28,7 @@ export const ServicesSection = () => {
       description: "IA aplicada de forma ética e estratégica, apenas quando realmente faz sentido para o contexto da sua empresa.",
     },
     {
-      image: "",
+      image: "/servicos/solucoes-digitais.svg",
       title: "Desenvolvimento de Soluções Digitais",
       description: "Criação de aplicações web personalizadas para atender demandas específicas do seu negócio.",
     },
