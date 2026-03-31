@@ -13,7 +13,9 @@ export const Footer = () => {
     name: "Contato",
     href: "#contato"
   }];
-  return <footer className="bg-primary text-white py-12">
+  return <footer className="relative text-white py-12 overflow-hidden">
+      <img src="/footer-bg.svg" alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
+      <div className="absolute inset-0 bg-primary/60" />
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-3 gap-8">
           {/* Logo and Description */}
