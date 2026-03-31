@@ -33,32 +33,44 @@ export const BenefitsSection = () => {
   return (
     <Section className="bg-background">
       <div className="container mx-auto px-4">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+        <div className="flex flex-col md:flex-row items-center gap-12 md:gap-16">
+          {/* Conteúdo à esquerda */}
+          <div className="w-full md:w-1/2 text-left">
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-8">
               Benefícios
             </h2>
+
+            <div className="space-y-6">
+              {benefits.map((benefit, index) => {
+                const IconComponent = benefit.icon;
+                return (
+                  <div key={index} className="flex items-start space-x-4 group">
+                    <div className="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:bg-accent group-hover:text-accent-foreground transition-all duration-300">
+                      <IconComponent className="w-6 h-6 text-accent group-hover:text-accent-foreground" />
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-foreground mb-1 text-lg">
+                        {benefit.title}
+                      </h3>
+                      <p className="text-muted-foreground leading-relaxed">
+                        {benefit.description}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
-          
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {benefits.map((benefit, index) => {
-              const IconComponent = benefit.icon;
-              return (
-                <div key={index} className="flex items-start space-x-4 group">
-                  <div className="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:bg-accent group-hover:text-accent-foreground transition-all duration-300">
-                    <IconComponent className="w-6 h-6 text-accent group-hover:text-accent-foreground" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-foreground mb-2 text-lg">
-                      {benefit.title}
-                    </h3>
-                    <p className="text-muted-foreground leading-relaxed">
-                      {benefit.description}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
+
+          {/* Imagem à direita */}
+          <div className="w-full md:w-1/2 relative">
+            <div className="rounded-xl overflow-hidden shadow-lg">
+              <img
+                src="/benefits-image.svg"
+                alt="Benefícios RUUP"
+                className="w-full h-auto object-cover"
+              />
+            </div>
           </div>
         </div>
       </div>
