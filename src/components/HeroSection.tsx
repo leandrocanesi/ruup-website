@@ -50,7 +50,7 @@ export const HeroSection = () => {
 
         {/* Logo on the right side */}
         <img
-          src="/ruup_logo_hero.png"
+          src="/ruup_logo_hero.webp"
           alt="RUUP"
           className="absolute -right-12 -top-[5%] z-10 w-[48rem] xl:w-[56rem] 2xl:w-[64rem] opacity-90"
         />

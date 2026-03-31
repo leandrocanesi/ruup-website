@@ -33,7 +33,7 @@ export const ServicesSection = () => {
       description: "Criação de aplicações web personalizadas para atender demandas específicas do seu negócio.",
     },
     {
-      image: "/servicos/diagnosticos.svg",
+      image: "/servicos/diagnosticos.webp",
       title: "Diagnósticos",
       description: "Entenda como a sua empresa está quanto ao uso de dados, ferramentas e capacidade de interpretação. Descubra o próximo passo para evoluir com clareza e estratégia.",
     },

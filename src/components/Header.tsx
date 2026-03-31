@@ -34,7 +34,7 @@ export const Header = () => {
         scrolled ? "backdrop-blur-sm shadow-lg" : "bg-transparent"
       }`}
       style={scrolled ? {
-        backgroundImage: 'url(/header-bg.svg)',
+        backgroundImage: 'url(/header-bg.webp)',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         opacity: 0.92,
