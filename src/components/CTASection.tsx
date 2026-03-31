@@ -320,15 +320,15 @@ export const CTASection = () => {
   );
 
   return (
-    <Section className="bg-gradient-to-br from-primary to-primary-light text-white relative overflow-hidden" id="contato">
-      {/* Background Pattern */}
-      <div className="absolute inset-0 opacity-5">
-        <img 
-          src="/lovable-uploads/d88b36df-fd4d-4ec2-9384-aee3acf83bcc.png" 
-          alt="" 
-          className="w-full h-full object-cover"
-        />
-      </div>
+    <Section className="relative overflow-hidden text-white" id="contato">
+      {/* Background Image */}
+      <img
+        src="/cta-bg.svg"
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 h-full w-full object-cover"
+      />
+      <div className="absolute inset-0 bg-primary/70" />
       
       <div className="container mx-auto px-4 relative z-10">
         <div className="max-w-4xl mx-auto">
