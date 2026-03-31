@@ -39,7 +39,7 @@ export const Header = () => {
         backgroundPosition: 'center',
       } : undefined}
     >
-      <div className="container mx-auto px-4">
+      <div className="w-full px-6 md:px-10 lg:px-16">
         <div className="flex items-center justify-between h-16">
           {/* Logo - only when scrolled */}
           <div className={`transition-opacity duration-300 ${scrolled ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
