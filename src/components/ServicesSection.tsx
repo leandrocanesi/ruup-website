@@ -3,7 +3,7 @@ import { Section } from "@/components/ui/section";
 export const ServicesSection = () => {
   const services = [
     {
-      image: "/servicos/consultoria-dados.svg",
+      image: "/servicos/consultoria-dados.webp",
       title: "Consultoria em Inteligência de Dados",
       description: "Estratégias completas para coleta, limpeza e análise de dados empresariais. Traga governança e organização para os seus dados, seja em ambiente cloud ou on-premises, garantindo segurança, rastreabilidade e decisões mais inteligentes.",
     },
