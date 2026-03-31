@@ -13,31 +13,33 @@ export const AboutSection = () => {
   return (
     <Section className="bg-background" id="sobre">
       <div className="container mx-auto px-4">
-        <div className="flex flex-col md:flex-row items-center gap-12 md:gap-16">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-8 md:flex-row md:gap-12 lg:gap-16">
           {/* Imagem à esquerda */}
-          <div className="w-full md:w-1/2 relative">
-            <div className="rounded-xl overflow-hidden shadow-lg">
-              <img
-                src="/about-image.svg"
-                alt="Equipe RUUP em ação"
-                className="w-full h-auto object-cover"
-              />
+          <div className="w-full md:w-1/2">
+            <div className="mx-auto max-w-xl overflow-hidden rounded-[1.5rem] shadow-card">
+              <div className="aspect-[4/3] sm:aspect-[16/11] md:aspect-[4/3]">
+                <img
+                  src="/about-image.svg"
+                  alt="Equipe RUUP em ação"
+                  className="h-full w-full object-cover"
+                />
+              </div>
             </div>
           </div>
 
           {/* Texto à direita */}
           <div className="w-full md:w-1/2 text-left">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">
+            <h2 className="mb-6 text-3xl font-bold text-foreground md:text-4xl">
               Quem somos
             </h2>
             
-            <p className="text-lg text-muted-foreground leading-relaxed mb-4">
+            <p className="mb-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
               A RUUP é uma consultoria em inteligência de dados e transformação digital que desenvolve 
               soluções personalizadas para empresas que buscam tomar decisões com mais clareza, eficiência 
               e impacto.
             </p>
 
-            <p className="text-lg text-muted-foreground leading-relaxed mb-8">
+            <p className="mb-8 text-base leading-relaxed text-muted-foreground sm:text-lg">
               Atuamos na interseção entre tecnologia, automação de processos e análise estratégica, 
               sempre com foco em resultados reais. Combinamos inovação com propósito, design funcional e 
               análises inteligentes para transformar dados em valor.

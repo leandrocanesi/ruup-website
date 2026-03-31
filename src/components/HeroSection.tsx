@@ -2,29 +2,25 @@ import { Button } from "@/components/ui/button";
 
 export const HeroSection = () => {
   return (
-    <section className="relative w-full h-screen flex flex-col overflow-hidden">
-      {/* Background Image using CSS background for better responsive control */}
-      <div
-        className="absolute inset-0 bg-no-repeat bg-cover bg-[center_top]"
-        style={{ backgroundImage: 'url(/inicio_final.svg)' }}
+    <section className="relative isolate flex min-h-screen min-h-[100svh] w-full overflow-hidden">
+      <img
+        src="/inicio_final.svg"
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 h-full w-full object-cover object-[72%_12%] sm:object-[74%_12%] md:object-[68%_10%] lg:object-[center_10%] xl:object-[center_8%]"
       />
 
-      {/* Gradient overlay */}
-      <div className="absolute bottom-0 left-0 right-0 h-[55%] bg-gradient-to-t from-primary via-primary/85 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/90 via-35% to-primary/10" />
 
-      {/* Spacer to push content down - ensures image area stays visible */}
-      <div className="flex-1 min-h-0" />
-
-      {/* Content pinned to bottom */}
-      <div className="relative z-10 pb-8 sm:pb-10 md:pb-14">
-        <div className="container mx-auto px-4">
-          <div className="text-center max-w-4xl mx-auto">
-            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4 leading-tight">
+      <div className="relative z-10 flex min-h-screen min-h-[100svh] w-full items-end">
+        <div className="container mx-auto w-full px-4 sm:px-6 lg:px-8 pt-28 sm:pt-32 md:pt-36 pb-8 sm:pb-10 md:pb-14">
+          <div className="mx-auto max-w-4xl text-center">
+            <h1 className="mb-4 text-3xl font-bold leading-tight text-primary-foreground sm:text-4xl md:text-5xl lg:text-6xl">
               Transformamos dados em{" "}
               <span className="text-accent">decisões estratégicas</span>
             </h1>
 
-            <p className="text-base sm:text-lg md:text-xl text-white/90 mb-6 sm:mb-8 max-w-3xl mx-auto leading-relaxed">
+            <p className="mx-auto mb-6 max-w-3xl text-base leading-relaxed text-primary-foreground/90 sm:mb-8 sm:text-lg md:text-xl">
               Soluções digitais, Business Intelligence, Diagnósticos Estratégicos,
               Roadmaps Práticos e Consultoria Especializada em Tecnologia e Inovação
               para sua empresa.
