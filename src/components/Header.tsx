@@ -40,8 +40,8 @@ export const Header = () => {
         opacity: 0.92,
       } : undefined}
     >
-      <div className="w-full px-6 md:px-10 lg:px-16">
-        <div className="flex items-center justify-between h-16">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex h-16 items-center justify-between">
           {/* Logo - only when scrolled */}
           <div className={`transition-opacity duration-300 ${scrolled ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
             <img
@@ -68,7 +68,7 @@ export const Header = () => {
           <NavigationMenu className="md:hidden">
             <NavigationMenuList>
               <NavigationMenuItem>
-                <NavigationMenuTrigger className="bg-transparent text-white hover:text-accent hover:bg-white/10 data-[state=open]:bg-white/10 border border-white/30 rounded-md px-2 py-1.5">
+                <NavigationMenuTrigger className="rounded-md border border-primary-foreground/30 bg-transparent px-3 py-2 text-primary-foreground hover:bg-primary-foreground/10 hover:text-accent data-[state=open]:bg-primary-foreground/10">
                   <Menu size={24} />
                 </NavigationMenuTrigger>
                 <NavigationMenuContent>

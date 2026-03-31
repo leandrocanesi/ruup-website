@@ -33,37 +33,39 @@ export const BenefitsSection = () => {
   return (
     <Section className="bg-background">
       <div className="container mx-auto px-4">
-        <div className="flex flex-col md:flex-row items-center gap-12 md:gap-16">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-8 md:flex-row md:gap-12 lg:gap-16">
           {/* Imagem à esquerda */}
-          <div className="w-full md:w-1/2 relative">
-            <div className="rounded-xl overflow-hidden shadow-lg">
-              <img
-                src="/benefits-image.svg"
-                alt="Benefícios RUUP"
-                className="w-full h-auto object-cover"
-              />
+          <div className="w-full md:w-1/2">
+            <div className="mx-auto max-w-xl overflow-hidden rounded-[1.5rem] shadow-card">
+              <div className="aspect-[4/3] sm:aspect-[16/11] md:aspect-[4/3]">
+                <img
+                  src="/benefits-image.svg"
+                  alt="Benefícios RUUP"
+                  className="h-full w-full object-cover"
+                />
+              </div>
             </div>
           </div>
 
           {/* Conteúdo à direita */}
           <div className="w-full md:w-1/2 text-left">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-8">
+            <h2 className="mb-8 text-3xl font-bold text-foreground md:text-4xl">
               Benefícios
             </h2>
 
-            <div className="space-y-6">
+            <div className="space-y-5 sm:space-y-6">
               {benefits.map((benefit, index) => {
                 const IconComponent = benefit.icon;
                 return (
                   <div key={index} className="flex items-start space-x-4 group">
-                    <div className="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:bg-accent group-hover:text-accent-foreground transition-all duration-300">
+                    <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-lg bg-accent/10 transition-all duration-300 group-hover:bg-accent group-hover:text-accent-foreground sm:h-12 sm:w-12">
                       <IconComponent className="w-6 h-6 text-accent group-hover:text-accent-foreground" />
                     </div>
                     <div>
-                      <h3 className="font-semibold text-foreground mb-1 text-lg">
+                      <h3 className="mb-1 text-base font-semibold text-foreground sm:text-lg">
                         {benefit.title}
                       </h3>
-                      <p className="text-muted-foreground leading-relaxed">
+                      <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
                         {benefit.description}
                       </p>
                     </div>
