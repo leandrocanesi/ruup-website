@@ -52,7 +52,7 @@ export const HeroSection = () => {
         <img
           src="/ruup_logo_hero.png"
           alt="RUUP"
-          className="absolute right-4 top-[5%] z-10 w-[48rem] xl:w-[56rem] 2xl:w-[64rem] opacity-90"
+          className="absolute -right-4 top-[2%] z-10 w-[48rem] xl:w-[56rem] 2xl:w-[64rem] opacity-90"
         />
 
         <div className="relative z-10 w-full">
