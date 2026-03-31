@@ -13,7 +13,7 @@ export const ServicesSection = () => {
       description: "Painéis visuais personalizados que transformam dados complexos em insights claros e acionáveis para o seu negócio.",
     },
     {
-      image: "",
+      image: "/servicos/automacao-relatorios.svg",
       title: "Automação de Relatórios",
       description: "Eliminação de processos manuais através de automação inteligente, liberando tempo e reduzindo erros operacionais.",
     },
