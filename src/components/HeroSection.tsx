@@ -48,6 +48,13 @@ export const HeroSection = () => {
 
         <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/90 via-35% to-primary/10" />
 
+        {/* Logo on the right side */}
+        <img
+          src="/ruup_logo_hero.svg"
+          alt="RUUP"
+          className="absolute right-12 top-1/3 z-10 w-48 xl:w-56 2xl:w-64 opacity-90"
+        />
+
         <div className="relative z-10 w-full">
           <div className="container mx-auto w-full px-6 lg:px-8 pb-10 lg:pb-14 pt-32 lg:pt-36">
             <div className="mx-auto max-w-4xl text-center">
