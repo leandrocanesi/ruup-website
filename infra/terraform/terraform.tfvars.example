@@ -1,0 +1,6 @@
+# Copie este arquivo para terraform.tfvars e preencha os valores
+# NUNCA commite o terraform.tfvars (já está no .gitignore)
+
+project_id = "SEU_PROJECT_ID_AQUI"
+region     = "us-central1"
+site_id    = "ruup-website"
